@@ -339,6 +339,46 @@ body.edition-bedrock .settingsGroup:has(#settingAutoJump) .settingsToggle:first-
 body.edition-bedrock #mine{border-color:#e4c26d}
 
 body.edition-bedrock.bedrock-crosshair #crosshair{display:block!important}
+
+/* Android APK-only compact survival HUD */
+body.bm-android-app #logo,
+body.bm-android-app #stats,
+body.bm-android-app #armorHud,
+body.bm-android-app #experienceHud,
+body.bm-android-app #temperatureHud,
+body.bm-android-app #worldEventHud,
+body.bm-android-app #bossHud,
+body.bm-android-app #toolBeltHud,
+body.bm-android-app #pickBlock,
+body.bm-android-app #mine,
+body.bm-android-app #place,
+body.bm-android-app #use,
+body.bm-android-app #mode,
+body.bm-android-app #skylandsPortalPanel,
+body.bm-android-app #currentBiome,
+body.bm-android-app #inventoryTogglePlaceholder{display:none!important}
+body.bm-android-app #survivalHud{position:fixed;inset: max(8px,env(safe-area-inset-top)) 8px auto 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+body.bm-android-app #survivalHud .survivalStat{display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;border:1px solid #ffffff55;border-radius:9px;background:#102019dc;box-shadow:0 2px 8px #0006;font-size:10px}
+body.bm-android-app #survivalHud .survivalStat:first-child{margin-right:auto}
+body.bm-android-app #survivalHud .survivalStat:last-child{margin-left:auto}
+body.bm-android-app #survivalHud .survivalTrack{width:64px}
+body.bm-android-app #coordinatePanel{position:fixed;left:8px;right:auto;top:calc(max(8px,env(safe-area-inset-top)) + 48px);padding:5px 8px;background:#102019dc;border:1px solid #ffffff44;border-radius:8px;font-size:10px}
+body.bm-android-app #coordinatePanel small{display:none!important}
+body.bm-android-app #bmAppDay{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 52px);right:10px;padding:5px 8px;border-radius:8px;background:#102019dc;border:1px solid #ffffff44;color:#fff;font:800 10px system-ui;pointer-events:none}
+body.bm-android-app #hotbar{bottom:calc(8px + env(safe-area-inset-bottom));left:50%;max-width:calc(100vw - 16px);z-index:12}
+body.bm-android-app #mobile{display:block!important}
+body.bm-android-app #stick{left:14px;bottom:calc(88px + env(safe-area-inset-bottom));width:116px;height:116px}
+body.bm-android-app #nub{left:35px;top:35px;width:42px;height:42px}
+body.bm-android-app #buttons{right:14px;left:auto;bottom:calc(104px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+body.bm-android-app #buttons button{width:62px;height:62px}
+body.bm-android-app #buttons #jump{display:grid!important}
+body.bm-android-app #buttons #run{display:grid!important;border-color:#a8d98a;background:linear-gradient(145deg,#476b39,#203b25);font-weight:1000}
+body.bm-android-app #buttons #run.running{filter:brightness(1.35);box-shadow:0 0 0 3px #b4ef8b66,0 4px 12px #0008}
+body.bm-android-app #toast{top:calc(max(8px,env(safe-area-inset-top)) + 100px);max-width:85vw}
+body.bm-android-app #mineProgress{top:58%}
+body.bm-android-app #fatal{top:calc(max(8px,env(safe-area-inset-top)) + 110px);z-index:120}
+@media(max-width:430px){body.bm-android-app #survivalHud .survivalTrack{width:48px}body.bm-android-app #stick{width:108px;height:108px}body.bm-android-app #nub{left:32px;top:32px}}
+
 </style>
 </head>
 <body>
@@ -450,7 +490,7 @@ body.edition-bedrock.bedrock-crosshair #crosshair{display:block!important}
 <div aria-live="polite" id="loadingScreen"><div id="loadingCard"><div id="loadingTitle">PREPARING YOUR WORLD</div><div id="loadingDetail">Building nearby terrain…</div><div id="loadingTrack"><div id="loadingFill"></div></div></div></div>
 <div id="hud">
 <div class="panel" id="logo"><div>▦ BLOCKMANIA <small>5.31.0 · BLOCK LIBRARY · 1,048,576×1,048,576</small></div><div id="logoActions"><button aria-label="World settings" id="settingsButton" title="World settings" type="button">⚙</button><button aria-label="World map" id="bmWorldMapButton" title="World map" type="button">MAP</button><button aria-label="Enter fullscreen" id="fullscreen" title="Fullscreen" type="button">⛶</button></div></div>
-<div id="stats"><div class="panel">🪵 <span id="wood">0</span></div><div class="panel">🪨 <span id="stone">0</span></div><div class="panel">🧩 <span id="chunkCount">0</span>/<span id="chunkLimit">25</span></div><div class="panel">☀️ DAY <span id="day">1</span> <small id="clock">09:00</small></div></div>
+<div id="bmAppDay" aria-live="polite">DAY 1</div><div id="stats"><div class="panel">🪵 <span id="wood">0</span></div><div class="panel">🪨 <span id="stone">0</span></div><div class="panel">🧩 <span id="chunkCount">0</span>/<span id="chunkLimit">25</span></div><div class="panel">☀️ DAY <span id="day">1</span> <small id="clock">09:00</small></div></div>
 <div class="panel" id="coordinatePanel">XYZ  <b id="coordinates">1536 / 6 / 1536</b><small id="currentBiome" style="display:block;font-size:9px;opacity:.85;margin-top:3px">PLAINS</small></div>
 <div aria-label="Health and hunger" class="panel" id="survivalHud"><div class="survivalStat"><b>♥</b><div><span id="healthText">20 / 20</span><div class="survivalTrack"><i id="healthFill"></i></div></div></div><div class="survivalStat"><b>🍗</b><div><span id="hungerText">20 / 20</span><div class="survivalTrack food"><i id="hungerFill"></i></div></div></div></div>
 <div id="crosshair">＋</div><div id="armorHud"></div><div id="experienceHud">LV 0 · XP 0/20</div><div id="temperatureHud">TEMP <span id="temperatureValue">21</span>°C · NORMAL</div><div id="worldEventHud"></div><div id="bossHud"><div id="bossName">ANCIENT DRAGON</div><div id="bossTrack"><div id="bossFill"></div></div></div><div id="combatFlash"></div>
@@ -476,6 +516,7 @@ body.edition-bedrock.bedrock-crosshair #crosshair{display:block!important}
 <button aria-label="Use or interact" id="use" title="Use or interact" type="button">
 <svg aria-hidden="true" class="controlIcon" viewbox="0 0 48 48"><path d="M13 25V13a3 3 0 0 1 6 0v9-13a3 3 0 0 1 6 0v13-10a3 3 0 0 1 6 0v12-7a3 3 0 0 1 6 0v13c0 8-5 13-13 13h-2c-5 0-8-3-11-7l-6-8a3.5 3.5 0 0 1 5-5l4 4Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" transform="translate(0 -3)"></path></svg>
 </button>
+<button aria-label="Hold to run" id="run" title="Hold to run" type="button"><span style="font-size:24px">»</span></button>
 </div>
 </div>
 <div aria-hidden="true" id="inventoryOverlay">
@@ -930,6 +971,7 @@ function updateDayNight(dt){
 
  const totalMinutes=Math.floor(dayPhase*24*60),hh=String(Math.floor(totalMinutes/60)).padStart(2,'0'),mm=String(totalMinutes%60).padStart(2,'0');
  document.querySelector('#day').textContent=dayNumber;
+ const appDay=document.querySelector('#bmAppDay');if(appDay)appDay.textContent='DAY '+dayNumber;
  document.querySelector('#clock').textContent=hh+':'+mm;
  const coord=document.querySelector('#coordinates');
  if(coord)coord.textContent=`${Math.floor(player.x)} / ${Math.floor(player.y)} / ${Math.floor(player.z)}`;
@@ -938,7 +980,7 @@ function updateDayNight(dt){
 }
 
 
-const WORLD_SIZE=1048576, BIOME_SIZE=32768, CHUNK_SIZE=16, CHUNK_RADIUS=isTouchDevice?2:5, CHUNK_DETAIL_RADIUS=isTouchDevice?1:2, WORLD_BOTTOM=-96;
+const WORLD_SIZE=1048576, BIOME_SIZE=32768, CHUNK_SIZE=16, CHUNK_RADIUS=window.BM_ANDROID_APP?4:(isTouchDevice?2:5), CHUNK_DETAIL_RADIUS=isTouchDevice?1:2, WORLD_BOTTOM=-96;
 document.querySelector('#chunkLimit').textContent=(CHUNK_RADIUS*2+1)**2;document.querySelector('#chunkLimit').title=`${CHUNK_RADIUS*2+1} × ${CHUNK_RADIUS*2+1} visible chunks; near-field detail ${CHUNK_DETAIL_RADIUS*2+1} × ${CHUNK_DETAIL_RADIUS*2+1}`;
 const WORLD_CENTER=WORLD_SIZE/2, SPAWN_X=WORLD_CENTER+.5, SPAWN_Z=WORLD_CENTER+.5;
 const WORLD_MAX=WORLD_SIZE-1;
@@ -5482,6 +5524,9 @@ const meshBuildQueue=[];
 const meshBuildPending=new Set();
 const chunkGenerationQueue=[];
 const chunkGenerationPending=new Set();
+const bmChunkGenerationRetries=new Map();
+const bmChunkMeshRetries=new Map();
+const BM_CHUNK_MAX_RETRIES=3;
 const lodTerrainMaterial=new THREE.MeshBasicMaterial({vertexColors:true,fog:true});
 function generateLodChunk(cx,cz){
  const ck=chunkKey(cx,cz);if(chunks.has(ck))return chunks.get(ck);
@@ -5525,16 +5570,49 @@ function queueChunkMesh(chunkKeyValue){
  const existing=chunks.get(chunkKeyValue);if(existing&&existing.lodOnly)return;
  if(!meshBuildPending.has(chunkKeyValue)){meshBuildPending.add(chunkKeyValue);meshBuildQueue.push(chunkKeyValue);}
 }
+function bmRetryChunkGeneration(item,error){
+ const ck=chunkKey(item.cx,item.cz),attempt=(bmChunkGenerationRetries.get(ck)||0)+1;
+ bmChunkGenerationRetries.set(ck,attempt);
+ bmReportCoreError('chunk-generation-retry',error,{cx:item.cx,cz:item.cz,attempt});
+ if(attempt<=BM_CHUNK_MAX_RETRIES&&!chunkGenerationPending.has(ck)){
+  chunkGenerationPending.add(ck);
+  chunkGenerationQueue.push({...item,retry:attempt});
+  return true;
+ }
+ const pcx=Math.floor(player.x/CHUNK_SIZE),pcz=Math.floor(player.z/CHUNK_SIZE);
+ if(window.BM_ANDROID_APP&&Math.max(Math.abs(item.cx-pcx),Math.abs(item.cz-pcz))<=CHUNK_DETAIL_RADIUS){
+  window.__bmShowFatal?.('Nearby terrain chunk '+ck+' failed after '+BM_CHUNK_MAX_RETRIES+' retries. Error: '+String(error&&error.message||error));
+ }
+ return false;
+}
+function bmRetryChunkMesh(chunk,error){
+ const ck=chunk.key,attempt=(bmChunkMeshRetries.get(ck)||0)+1;
+ bmChunkMeshRetries.set(ck,attempt);
+ bmReportCoreError('chunk-mesh-retry',error,{chunk:ck,attempt});
+ if(attempt<=BM_CHUNK_MAX_RETRIES&&!meshBuildPending.has(ck)){
+  meshBuildPending.add(ck);meshBuildQueue.push(ck);return true;
+ }
+ const pcx=Math.floor(player.x/CHUNK_SIZE),pcz=Math.floor(player.z/CHUNK_SIZE),parts=ck.split(',').map(Number);
+ if(window.BM_ANDROID_APP&&parts.length===2&&Math.max(Math.abs(parts[0]-pcx),Math.abs(parts[1]-pcz))<=CHUNK_DETAIL_RADIUS){
+  window.__bmShowFatal?.('Nearby terrain mesh '+ck+' failed after '+BM_CHUNK_MAX_RETRIES+' retries. Error: '+String(error&&error.message||error));
+ }
+ return false;
+}
+function bmChunkPriority(item,pcx,pcz){
+ const dx=item.cx-pcx,dz=item.cz-pcz,dist=Math.hypot(dx,dz);
+ const speed=Math.hypot(player.vx||0,player.vz||0);
+ const fx=speed>.35?(player.vx||0)/speed:-Math.sin(player.yaw);
+ const fz=speed>.35?(player.vz||0)/speed:-Math.cos(player.yaw);
+ const dot=dist?((dx*fx+dz*fz)/dist):0;
+ // Strongly prioritize a three-chunk-deep forward corridor, then near chunks.
+ const forwardBonus=dot>.45&&dist<=3.25?2.4:dot>.2&&dist<=4?1.1:0;
+ return dist-forwardBonus;
+}
 function processChunkGenerationQueue(limit=1){
  const pcxNow=Math.floor(player.x/CHUNK_SIZE),pczNow=Math.floor(player.z/CHUNK_SIZE);
  if(chunkGenerationQueue.length>1){
   const fx=-Math.sin(player.yaw),fz=-Math.cos(player.yaw);
-  chunkGenerationQueue.sort((a,b)=>{
-   const ax=a.cx-pcxNow,az=a.cz-pczNow,bx=b.cx-pcxNow,bz=b.cz-pczNow;
-   const da=Math.hypot(ax,az),db=Math.hypot(bx,bz);
-   const sa=da-(da?((ax*fx+az*fz)/da)*.72:0),sb=db-(db?((bx*fx+bz*fz)/db)*.72:0);
-   return sa-sb;
-  });
+  chunkGenerationQueue.sort((a,b)=>bmChunkPriority(a,pcxNow,pczNow)-bmChunkPriority(b,pcxNow,pczNow));
  }
  for(let i=0;i<limit&&chunkGenerationQueue.length;i++){
   const item=chunkGenerationQueue.shift();
@@ -5546,12 +5624,13 @@ function processChunkGenerationQueue(limit=1){
   const dx=Math.abs(item.cx-pcx),dz=Math.abs(item.cz-pcz);
   if(dx>CHUNK_RADIUS||dz>CHUNK_RADIUS)continue;
   if(Math.max(dx,dz)>CHUNK_DETAIL_RADIUS){
-   try{generateLodChunk(item.cx,item.cz);}catch(error){const partial=chunks.get(ck);if(partial){for(const mesh of partial.meshes||[]){try{scene.remove(mesh);mesh.geometry?.dispose?.();}catch(_){}}chunks.delete(ck);}bmReportCoreError('lod-generation',error,{cx:item.cx,cz:item.cz});}
+   try{generateLodChunk(item.cx,item.cz);bmChunkGenerationRetries.delete(ck);}catch(error){const partial=chunks.get(ck);if(partial){for(const mesh of partial.meshes||[]){try{scene.remove(mesh);mesh.geometry?.dispose?.();}catch(_){}}chunks.delete(ck);}if(!bmRetryChunkGeneration(item,error))bmReportCoreError('lod-generation-failed',error,{cx:item.cx,cz:item.cz,retries:BM_CHUNK_MAX_RETRIES});}
    continue;
   }
   let chunk=null;
   try{
    chunk=generateChunk(item.cx,item.cz);
+   bmChunkGenerationRetries.delete(ck);
    if(!chunk||!Array.isArray(chunk.voxelKeys))throw new Error('Chunk generator returned an invalid chunk');
    queueChunkMesh(chunk.key);
    queueChunkMesh(chunkKey(item.cx-1,item.cz));queueChunkMesh(chunkKey(item.cx+1,item.cz));
@@ -5559,7 +5638,7 @@ function processChunkGenerationQueue(limit=1){
   }catch(error){
    chunk=chunk||chunks.get(ck)||null;
    if(chunk){for(const voxelKey of chunk.voxelKeys||[])voxelMap.delete(voxelKey);for(const mesh of chunk.meshes||[]){try{scene.remove(mesh);mesh.geometry?.dispose?.();}catch(_){}}if(chunk.waterMesh){try{scene.remove(chunk.waterMesh);chunk.waterMesh.geometry?.dispose?.();}catch(_){}}chunks.delete(ck);}
-   bmReportCoreError('chunk-generation',error,{cx:item.cx,cz:item.cz});
+   if(!bmRetryChunkGeneration(item,error))bmReportCoreError('chunk-generation-failed',error,{cx:item.cx,cz:item.cz,retries:BM_CHUNK_MAX_RETRIES});
   }
  }
 }
@@ -5573,7 +5652,7 @@ function processMeshBuildQueue(limit=1){
  });
  for(let i=0;i<limit&&meshBuildQueue.length;i++){
   const ck=meshBuildQueue.shift();meshBuildPending.delete(ck);
-  const chunk=chunks.get(ck);if(chunk){try{buildChunkMesh(chunk);}catch(error){bmReportCoreError('chunk-mesh',error,{chunk:ck});chunk.meshReady=false;}}
+  const chunk=chunks.get(ck);if(chunk){try{buildChunkMesh(chunk);bmChunkMeshRetries.delete(ck);}catch(error){chunk.meshReady=false;if(!bmRetryChunkMesh(chunk,error))bmReportCoreError('chunk-mesh-failed',error,{chunk:ck,retries:BM_CHUNK_MAX_RETRIES});}}
  }
  const loading=document.querySelector('#loadingScreen');
  if(loading&&loading.classList.contains('visible')){
@@ -5589,6 +5668,14 @@ function processMeshBuildQueue(limit=1){
   for(let dx=-CHUNK_DETAIL_RADIUS;dx<=CHUNK_DETAIL_RADIUS;dx++)for(let dz=-CHUNK_DETAIL_RADIUS;dz<=CHUNK_DETAIL_RADIUS;dz++){
    const ch=chunks.get(chunkKey(pcx+dx,pcz+dz));
    if(!ch||ch.lodOnly||!ch.meshReady)spawnReady=false;
+  }
+  if(!remaining&&!spawnReady){
+   for(let dx=-CHUNK_DETAIL_RADIUS;dx<=CHUNK_DETAIL_RADIUS;dx++)for(let dz=-CHUNK_DETAIL_RADIUS;dz<=CHUNK_DETAIL_RADIUS;dz++){
+    const cx=pcx+dx,cz=pcz+dz,ck=chunkKey(cx,cz),ch=chunks.get(ck);
+    if(!ch&&!chunkGenerationPending.has(ck)){chunkGenerationPending.add(ck);chunkGenerationQueue.push({cx,cz,retry:0});}
+    else if(ch&&!ch.lodOnly&&!ch.meshReady&&!meshBuildPending.has(ck))queueChunkMesh(ck);
+   }
+   if(detail)detail.textContent='Recovering nearby terrain…';
   }
   if(!remaining&&spawnReady){if(fill)fill.style.width='100%';if(detail)detail.textContent='World ready';loading.classList.remove('visible');}
  }
@@ -8865,6 +8952,15 @@ useButton.addEventListener('click',e=>{
  if(!interactUseTarget())notify('Aim at a crop, animal, villager, Crafter, Bed or Chest');
 });
 
+
+const runButton=document.querySelector('#run');
+if(runButton){
+ const setRun=on=>{keys.ShiftLeft=!!on;runButton.classList.toggle('running',!!on);};
+ runButton.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();setRun(true);runButton.setPointerCapture?.(e.pointerId);},{passive:false});
+ for(const eventName of ['pointerup','pointercancel','lostpointercapture'])runButton.addEventListener(eventName,()=>setRun(false));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)setRun(false);});
+}
+
 // Mobile joystick
 const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');
 let stickId=null;
@@ -8880,26 +8976,33 @@ stick.addEventListener('pointerup',joyEnd);stick.addEventListener('pointercancel
 
 // Touch-drag on the right half controls the camera.
 renderer.domElement.style.touchAction='none';
-let bedrockTouchStart=null,bedrockTouchMoved=false;
+let bedrockTouchStart=null,bedrockTouchMoved=false,bedrockMineHoldTimer=0;
 renderer.domElement.addEventListener('pointerdown',e=>{
  if(window.BM_EDITION!=='bedrock'||e.pointerType!=='touch'||lookTouch!==null)return;
- bedrockTouchStart={x:e.clientX,y:e.clientY};bedrockTouchMoved=false;
+ bedrockTouchStart={x:e.clientX,y:e.clientY,time:performance.now()};bedrockTouchMoved=false;
  const directAim=window.BM_BEDROCK_AIM_MODE!=='crosshair';
  bedrockAimNDC=directAim?new THREE.Vector2((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1):null;
  lookTouch=e.pointerId;lastTouch={x:e.clientX,y:e.clientY};
- if(directAim)startMining();
+ if(!window.BM_ANDROID_APP&&directAim)startMining();
+ if(window.BM_ANDROID_APP&&directAim){clearTimeout(bedrockMineHoldTimer);bedrockMineHoldTimer=setTimeout(()=>{if(lookTouch===e.pointerId&&bedrockTouchStart&&!bedrockTouchMoved)startMining();},320);}
  try{renderer.domElement.setPointerCapture(e.pointerId);}catch(_){}
 });
 renderer.domElement.addEventListener('pointermove',e=>{
  if(lookTouch===e.pointerId&&lastTouch){
   const dx=e.clientX-lastTouch.x,dy=e.clientY-lastTouch.y;
   if(bedrockTouchStart&&!bedrockTouchMoved&&Math.hypot(e.clientX-bedrockTouchStart.x,e.clientY-bedrockTouchStart.y)>9){bedrockTouchMoved=true;if(window.BM_BEDROCK_AIM_MODE!=='crosshair')stopMining();bedrockAimNDC=null;}
-  if(bedrockTouchMoved){player.yaw-=dx*.006*mouseSensitivityScale;player.pitch-=dy*.006*mouseSensitivityScale;player.pitch=Math.max(-1.48,Math.min(1.48,player.pitch));}
+  if(bedrockTouchMoved){clearTimeout(bedrockMineHoldTimer);player.yaw-=dx*.006*mouseSensitivityScale;player.pitch-=dy*.006*mouseSensitivityScale;player.pitch=Math.max(-1.48,Math.min(1.48,player.pitch));}
   lastTouch={x:e.clientX,y:e.clientY};
  }
 });
-function endLook(e){if(e.pointerId===lookTouch){if(window.BM_EDITION==='bedrock'&&window.BM_BEDROCK_AIM_MODE!=='crosshair')stopMining();lookTouch=null;lastTouch=null;bedrockTouchStart=null;bedrockTouchMoved=false;}}
-renderer.domElement.addEventListener('pointerup',endLook);renderer.domElement.addEventListener('pointercancel',endLook);
+function endLook(e,wasCancelled=false){if(e.pointerId===lookTouch){
+ const wasTap=!wasCancelled&&window.BM_ANDROID_APP&&window.BM_EDITION==='bedrock'&&bedrockTouchStart&&!bedrockTouchMoved;
+ const duration=bedrockTouchStart?performance.now()-(bedrockTouchStart.time||performance.now()):0;
+ if(window.BM_EDITION==='bedrock'&&window.BM_BEDROCK_AIM_MODE!=='crosshair')stopMining();
+ clearTimeout(bedrockMineHoldTimer);if(wasTap&&duration<320){if(!interactUseTarget())place();}
+ lookTouch=null;lastTouch=null;bedrockTouchStart=null;bedrockTouchMoved=false;
+}}
+renderer.domElement.addEventListener('pointerup',e=>endLook(e,false));renderer.domElement.addEventListener('pointercancel',e=>endLook(e,true));
 
 
 const settingsButton=document.querySelector('#settingsButton'),settingsMenuButton=document.querySelector('#openWorldSettingsMenu');
