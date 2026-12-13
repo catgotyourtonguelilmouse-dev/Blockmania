@@ -33,3 +33,11 @@ Transfer `app-debug.apk` to the Android phone, allow installation from that sour
 - Fullscreen and landscape are enabled. Android WebView/Chrome versions and GPU drivers can still affect WebGL performance.
 - The first build needs internet to obtain the pinned Three.js module and resolve Gradle dependencies. The installed APK is designed to run without internet.
 - No APK is included in this source package because the current build environment has no Android SDK/Gradle toolchain. Use Android Studio or the included GitHub Actions workflow to compile it.
+
+## Version 5.101.2 Android gameplay update
+
+This build adds an Android-only 81-chunk streaming window with a forward-prioritized three-chunk corridor, bounded retries for failed terrain/mesh work, and a visible fatal diagnostic instead of an endless spawn spinner. The Android-only HUD is simplified to health, hunger, coordinates, day count, joystick, hotbar, jump, and hold-to-run. Short screen taps interact/use or place; a hold mines; dragging looks around. The old mine/place/use/camera/pick buttons and the visible dimension portal board are hidden in the APK only. Dimension/realm switching logic remains in the game for a future access interface.
+
+The browser/desktop presentation is unchanged. The APK continues to load Three.js from the bundled local `three.module.js`, so gameplay does not require internet after installation.
+
+Run both `python3 scripts/verify_project.py` and `python3 scripts/verify_android_update.py` before building. Then use the existing GitHub Actions workflow to create the debug APK.
