@@ -5,6 +5,11 @@ s=p.read_text()
 checks={
  'android app marker': "document.body.classList.add('bm-android-app');window.BM_ANDROID_APP=true;" in (Path(__file__).resolve().parents[1]/'app/src/main/java/com/blockmania/bedrock/MainActivity.kt').read_text(),
  '81 chunk radius': 'CHUNK_RADIUS=window.BM_ANDROID_APP?4' in s,
+ 'early Android marker': s.index('id="bm-android-early-bootstrap"') < s.index('CHUNK_RADIUS=window.BM_ANDROID_APP?4'),
+ 'cached LOD height samples': 'const sampleWidth=CHUNK_SIZE+2' in s,
+ 'LOD tree silhouettes': 'if(!treeAt(tx,tz))continue;' in s[s.index('function generateLodChunk'):s.index('function queueChunkMesh')],
+ 'LOD landmark silhouettes': 'worldStructureDescriptor(gx,gz)' in s[s.index('function generateLodChunk'):s.index('function queueChunkMesh')],
+ 'unneeded LOD normals removed': 'geo.computeVertexNormals()' not in s[s.index('function generateLodChunk'):s.index('function queueChunkMesh')],
  '3 chunk prefetch priority': 'dist<=3.25' in s,
  'chunk generation retries': 'BM_CHUNK_MAX_RETRIES=3' in s,
  'mesh retry': 'bmRetryChunkMesh' in s,

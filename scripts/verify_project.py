@@ -12,12 +12,24 @@ assert 'cdn.jsdelivr.net/npm/three' not in html and 'unpkg.com/three' not in htm
 assert 'android.permission.INTERNET' not in manifest, 'Offline APK should not request internet permission.'
 assert 'WebViewAssetLoader' in activity and 'appassets.androidplatform.net/assets/index.html' in activity
 assert 'domStorageEnabled = true' in activity, 'localStorage/IndexedDB origin storage must be enabled.'
-assert 'minSdk = 23' in gradle and 'versionName = "5.101.2"' in gradle
+assert 'ActivityResultContracts.OpenDocument()' in activity and 'onShowFileChooser' in activity, 'Android system file picker is not wired.'
+assert 'ActivityResultContracts.CreateDocument' in activity and 'saveTextFile' in activity, 'Android Save As bridge is missing.'
+assert 'android.permission.READ_EXTERNAL_STORAGE' not in manifest and 'android.permission.WRITE_EXTERNAL_STORAGE' not in manifest, 'Broad storage permissions should not be requested.'
+assert 'bmAndroidSaveTextFile' in html and 'bm-android-file-cancelled' in html, 'Android export/cancel handling missing.'
+assert 'minSdk = 23' in gradle and 'versionName = "5.101.10"' in gradle
+assert 'navigator.storage.persist' in html and 'navigator.storage.estimate' in html, 'Durable storage/quota safeguards missing'
+assert 'Snapshot write could not be verified' in html and 'Could not verify the recovery journal' in html, 'Snapshot/journal verification missing'
+assert 'visibilitychange' in html and 'pagehide' in html, 'Lifecycle save flush hooks missing'
+assert 'value.entryCount!==entries.length' in html, 'Backup entry count validation missing'
 scripts = re.findall(r'<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script\s*>', html, re.I | re.S)
-assert len(scripts) == 6, f'Expected 6 inline game scripts, found {len(scripts)}'
+assert len(scripts) == 7, f'Expected 7 inline scripts including the early Android bootstrap, found {len(scripts)}'
+assert html.index('id="bm-android-early-bootstrap"') < html.index('CHUNK_RADIUS=window.BM_ANDROID_APP?4'), 'Android marker must run before chunk constants are initialized'
+assert 'const sampleWidth=CHUNK_SIZE+2' in html and 'const heightAt=(x,z)=>heights[sampleIndex(x,z)]' in html, 'LOD halo height cache missing'
+assert 'geo.computeVertexNormals()' not in html[html.index('function generateLodChunk'):html.index('function queueChunkMesh')], 'Unneeded LOD normal computation remains'
+assert 'worldStructureDescriptor(gx,gz)' in html[html.index('function generateLodChunk'):html.index('function queueChunkMesh')], 'Distant structure silhouettes missing'
 print('PASS: Bedrock HTML is packaged as app assets')
 print('PASS: Three.js runtime import is local (offline runtime design)')
 print('PASS: Manifest requests no INTERNET permission')
 print('PASS: WebViewAssetLoader and persistent web storage are configured')
-print('PASS: Android minSdk 23 / app version 5.101.2')
-print('PASS: six inline game scripts retained')
+print('PASS: Android minSdk 23 / app version 5.101.10')
+print('PASS: six game scripts plus early Android bootstrap retained')
