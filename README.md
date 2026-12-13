@@ -1,4 +1,4 @@
-# Blockmania Bedrock for Android — 5.101.1
+# Blockmania Bedrock for Android — 5.101.10
 
 This project wraps the **Bedrock 5.101.1** HTML build in a native Android WebView app. It is configured for landscape, immersive full-screen play, persistent WebView storage, and offline runtime after Three.js is bundled.
 
@@ -29,15 +29,62 @@ Transfer `app-debug.apk` to the Android phone, allow installation from that sour
 ## Notes and limitations
 
 - This is a WebView wrapper, not a rewrite of the game engine into native Kotlin.
-- The source game is version 5.101.1. This project does not claim that every gameplay bug has been fixed.
+- The packaged game engine is Bedrock 5.101.1; the Android wrapper is version 5.101.3. The source was reconciled against the separately saved 5.32.0 Swamp Mist build. The 5.101.1 engine is retained because it is the more complete feature line and already contains the BM-032 Swamp Mist implementation. See `docs/SOURCE_SYNC_AUDIT_5_101_3.md`. This project does not claim that every gameplay bug has been fixed.
 - Fullscreen and landscape are enabled. Android WebView/Chrome versions and GPU drivers can still affect WebGL performance.
 - The first build needs internet to obtain the pinned Three.js module and resolve Gradle dependencies. The installed APK is designed to run without internet.
 - No APK is included in this source package because the current build environment has no Android SDK/Gradle toolchain. Use Android Studio or the included GitHub Actions workflow to compile it.
 
-## Version 5.101.2 Android gameplay update
+## Version 5.101.3 Android gameplay update
 
 This build adds an Android-only 81-chunk streaming window with a forward-prioritized three-chunk corridor, bounded retries for failed terrain/mesh work, and a visible fatal diagnostic instead of an endless spawn spinner. The Android-only HUD is simplified to health, hunger, coordinates, day count, joystick, hotbar, jump, and hold-to-run. Short screen taps interact/use or place; a hold mines; dragging looks around. The old mine/place/use/camera/pick buttons and the visible dimension portal board are hidden in the APK only. Dimension/realm switching logic remains in the game for a future access interface.
 
 The browser/desktop presentation is unchanged. The APK continues to load Three.js from the bundled local `three.module.js`, so gameplay does not require internet after installation.
 
-Run both `python3 scripts/verify_project.py` and `python3 scripts/verify_android_update.py` before building. Then use the existing GitHub Actions workflow to create the debug APK.
+Run `python3 scripts/verify_project.py`, `python3 scripts/verify_android_update.py`, and `python3 scripts/verify_source_sync.py` before building. Then use the existing GitHub Actions workflow to create the debug APK.
+
+
+## Android file import and export — app 5.101.4
+
+The Android wrapper now uses the system Storage Access Framework for game file operations. JSON world backups, local snapshot exports, and add-on package exports open the Android Save As picker. JSON backup imports, add-on imports, and Bedrock `.mcstructure` imports use the Android document picker through WebView's file chooser callback. No broad storage permission is requested, and files remain in locations chosen by the player.
+
+World restore still validates the backup and asks for confirmation before replacing save entries; it creates a local safety snapshot first and rolls back if verification fails. Android Save As currently targets JSON exports. Browser/desktop downloads remain unchanged.
+
+Android wrapper version: 5.101.10 (versionCode 51020). Embedded game engine version remains 5.101.1. Static checks do not replace testing on a physical Android device; verify picker cancellation, JSON restore, add-on import/export, `.mcstructure` import, and Save As destination writing on-device.
+
+Detailed implementation and verification boundary: `docs/ANDROID_FILE_IMPORT_EXPORT_5_101_4.md`.
+
+
+## World save and recovery — 5.101.5
+
+World backup and recovery now verifies save flushes, IndexedDB snapshot read-back, recovery journal writes, UTF-8 backup size, and backup entry counts. It requests persistent browser storage where supported, monitors quota, and performs best-effort save flushes when the app is backgrounded or paged away. See `docs/WORLD_SAVE_RECOVERY_5_101_5.md`. The embedded Bedrock engine remains 5.101.1.
+
+
+## Terrain and chunk streaming — 5.101.6
+
+Distant full-detail chunks are now demoted to low-detail terrain through the existing prioritised chunk-generation queue instead of building their LOD meshes synchronously during player movement. This prevents a single chunk-boundary update from triggering a burst of expensive terrain mesh work. Android retains its conservative one-generation/one-mesh work budget per rendered frame; nearby detailed chunks remain prioritised and player-edited chunks are not demoted. See `docs/TERRAIN_CHUNK_PERFORMANCE_5_101_6.md`. The embedded Bedrock engine remains 5.101.1.
+
+
+## Android touch controls and HUD — 5.101.7
+
+Touch controls now use the joystick's actual rendered dimensions, recover cleanly from pointer cancellation or app focus loss, and keep user-positioned HUD elements within the visible screen after rotation/resizing. Android Bedrock Crosshair mode exposes explicit Mine, Place and Use buttons; Direct Touch remains the compact default. Short landscape layouts receive a tighter control arrangement. See `docs/ANDROID_TOUCH_HUD_5_101_7.md`. The embedded Bedrock engine remains 5.101.1.
+
+
+## Android lifecycle and audio — 5.101.8 (previous wrapper)
+
+The Android wrapper now explicitly notifies the game when its Activity pauses or resumes. Backgrounding flushes supported world/player state, releases held movement inputs, resets simulation timing and suspends active audio contexts. Returning to the game resets frame/physics clocks, resumes audio only when its corresponding setting is enabled, and refreshes nearby chunk scheduling. The WebView renderer crash callback reloads the local bundled game document; normal world recovery relies on the existing verified local snapshot/journal system. The wrapper clears the keep-screen-on flag while paused and restores immersive mode on resume.
+
+
+## Graphics and memory optimisation — 5.101.9
+
+The Android renderer now uses a conservative GPU profile on touch devices reporting limited memory or CPU threads, requests a low-power graphics preference on phones, and applies one consistent adaptive-quality path. Adaptive quality no longer overrides the Mobile preset's shadow restrictions. Pixel-ratio caps, shadow policy, fog and cloud detail are recomputed together whenever the graphics quality changes. Block atlas anisotropy is capped more tightly on conservative devices. `window.BM_GRAPHICS_DIAGNOSTICS()` exposes local renderer counters (pixel ratio, shadows, geometries, textures, draw calls and triangles) for QA; it does not transmit telemetry.
+
+The embedded Bedrock engine remains 5.101.1. Android wrapper version is 5.101.9 (`versionCode` 51019).
+
+
+## APK signing and release preparation — 5.101.10
+
+The Android project now has a dedicated release signing configuration. Release builds require the owner's private keystore through `BLOCKMANIA_KEYSTORE_PATH`, `BLOCKMANIA_KEYSTORE_PASSWORD`, `BLOCKMANIA_KEY_ALIAS`, and `BLOCKMANIA_KEY_PASSWORD`; the build fails closed if any value is missing. No keystore or password is included in this repository or ZIP. Debug builds remain available without release credentials.
+
+GitHub Actions continues to build a debug APK on pushes. A manually dispatched workflow can additionally build a signed release APK when `build_release` is enabled and the four `BLOCKMANIA_*` signing secrets are configured. The workflow verifies the APK signature and removes the temporary keystore from the runner. See `docs/RELEASE_SIGNING_5_101_10.md` before creating or configuring your permanent signing key.
+
+The package ID remains `com.blockmania.bedrock`; Android wrapper version is 5.101.10 (`versionCode` 51020). The embedded Bedrock engine remains 5.101.1. This source-only preparation does not include a compiled APK or signing key.
