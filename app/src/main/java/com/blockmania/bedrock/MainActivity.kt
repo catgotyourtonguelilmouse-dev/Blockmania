@@ -38,18 +38,6 @@ class MainActivity : ComponentActivity() {
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
 
-        gameView.webViewClient = object : WebViewClient() {
-            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
-                assetLoader.shouldInterceptRequest(request.url)
-
-            @Suppress("DEPRECATION")
-            override fun shouldInterceptRequest(view: WebView, url: String) =
-                assetLoader.shouldInterceptRequest(android.net.Uri.parse(url))
-
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
-                request.url.host != "appassets.androidplatform.net"
-        }
-
         gameView.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(message: ConsoleMessage): Boolean {
                 android.util.Log.d("BlockmaniaWeb", "${message.message()} (${message.sourceId()}:${message.lineNumber()})")
@@ -58,6 +46,18 @@ class MainActivity : ComponentActivity() {
         }
 
         setContentView(gameView)
+        gameView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String) {
+                view.evaluateJavascript("document.body.classList.add('bm-android-app');window.BM_ANDROID_APP=true;", null)
+            }
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
+                assetLoader.shouldInterceptRequest(request.url)
+            @Suppress("DEPRECATION")
+            override fun shouldInterceptRequest(view: WebView, url: String) =
+                assetLoader.shouldInterceptRequest(android.net.Uri.parse(url))
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
+                request.url.host != "appassets.androidplatform.net"
+        }
         gameView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
