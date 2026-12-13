@@ -12,12 +12,12 @@ assert 'cdn.jsdelivr.net/npm/three' not in html and 'unpkg.com/three' not in htm
 assert 'android.permission.INTERNET' not in manifest, 'Offline APK should not request internet permission.'
 assert 'WebViewAssetLoader' in activity and 'appassets.androidplatform.net/assets/index.html' in activity
 assert 'domStorageEnabled = true' in activity, 'localStorage/IndexedDB origin storage must be enabled.'
-assert 'minSdk = 23' in gradle and 'versionName = "5.101.1"' in gradle
+assert 'minSdk = 23' in gradle and 'versionName = "5.101.2"' in gradle
 scripts = re.findall(r'<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script\s*>', html, re.I | re.S)
 assert len(scripts) == 6, f'Expected 6 inline game scripts, found {len(scripts)}'
 print('PASS: Bedrock HTML is packaged as app assets')
 print('PASS: Three.js runtime import is local (offline runtime design)')
 print('PASS: Manifest requests no INTERNET permission')
 print('PASS: WebViewAssetLoader and persistent web storage are configured')
-print('PASS: Android minSdk 23 / app version 5.101.1')
+print('PASS: Android minSdk 23 / app version 5.101.2')
 print('PASS: six inline game scripts retained')
