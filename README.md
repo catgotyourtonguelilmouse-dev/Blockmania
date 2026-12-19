@@ -1,4 +1,4 @@
-# Blockmania Bedrock for Android — 5.101.10
+# Blockmania Bedrock for Android — 5.101.11
 
 This project wraps the **Bedrock 5.101.1** HTML build in a native Android WebView app. It is configured for landscape, immersive full-screen play, persistent WebView storage, and offline runtime after Three.js is bundled.
 
@@ -40,7 +40,7 @@ This build adds an Android-only 81-chunk streaming window with a forward-priorit
 
 The browser/desktop presentation is unchanged. The APK continues to load Three.js from the bundled local `three.module.js`, so gameplay does not require internet after installation.
 
-Run `python3 scripts/verify_project.py`, `python3 scripts/verify_android_update.py`, and `python3 scripts/verify_source_sync.py` before building. Then use the existing GitHub Actions workflow to create the debug APK.
+Run `python3 scripts/verify_project.py`, `python3 scripts/verify_android_update.py`, `python3 scripts/verify_source_sync.py`, and `python3 scripts/verify_texture_atlas_integration.py` before building. Then use the existing GitHub Actions workflow to create the debug APK.
 
 
 ## Android file import and export — app 5.101.4
@@ -49,9 +49,13 @@ The Android wrapper now uses the system Storage Access Framework for game file o
 
 World restore still validates the backup and asks for confirmation before replacing save entries; it creates a local safety snapshot first and rolls back if verification fails. Android Save As currently targets JSON exports. Browser/desktop downloads remain unchanged.
 
-Android wrapper version: 5.101.10 (versionCode 51020). Embedded game engine version remains 5.101.1. Static checks do not replace testing on a physical Android device; verify picker cancellation, JSON restore, add-on import/export, `.mcstructure` import, and Save As destination writing on-device.
+Android wrapper version: 5.101.11 (versionCode 51021). Embedded game engine version remains 5.101.1. This release integrates the manual v69 block texture pack into the runtime atlas: 192 block IDs now have top, side and bottom tiles; one side tile is reused for all four vertical faces. The 19 additional manual variants (including biome-specific grass, leaves, planks and logs) are registered in the block library. The 22 intentionally empty pack folders are left untouched. Static checks do not replace testing on a physical Android device; verify picker cancellation, JSON restore, add-on import/export, `.mcstructure` import, and Save As destination writing on-device.
 
 Detailed implementation and verification boundary: `docs/ANDROID_FILE_IMPORT_EXPORT_5_101_4.md`.
+
+## Manual texture atlas integration — 5.101.11
+
+The v69 manual texture pack is embedded into the Bedrock game atlas. 192 block IDs use supplied top, side and bottom images; the same side image is assigned to all four vertical faces. Seven biome-specific grass variants, dedicated biome foliage/plank variants, and Silverbirch/Mycoria log IDs are registered. The atlas now uses a 64-column layout (2048 × 1856 px for 609 registered block types) to keep the six-face atlas under a 2048-pixel maximum texture dimension. All 172 populated source texture groups are mapped or verified byte-identical duplicates; 22 intentionally empty texture folders remain untouched. See `docs/TEXTURE_ATLAS_INTEGRATION_5_101_11.md` and the per-file manifest JSON.
 
 
 ## World save and recovery — 5.101.5
@@ -81,10 +85,10 @@ The Android renderer now uses a conservative GPU profile on touch devices report
 The embedded Bedrock engine remains 5.101.1. Android wrapper version is 5.101.9 (`versionCode` 51019).
 
 
-## APK signing and release preparation — 5.101.10
+## APK signing and release preparation — 5.101.11
 
 The Android project now has a dedicated release signing configuration. Release builds require the owner's private keystore through `BLOCKMANIA_KEYSTORE_PATH`, `BLOCKMANIA_KEYSTORE_PASSWORD`, `BLOCKMANIA_KEY_ALIAS`, and `BLOCKMANIA_KEY_PASSWORD`; the build fails closed if any value is missing. No keystore or password is included in this repository or ZIP. Debug builds remain available without release credentials.
 
 GitHub Actions continues to build a debug APK on pushes. A manually dispatched workflow can additionally build a signed release APK when `build_release` is enabled and the four `BLOCKMANIA_*` signing secrets are configured. The workflow verifies the APK signature and removes the temporary keystore from the runner. See `docs/RELEASE_SIGNING_5_101_10.md` before creating or configuring your permanent signing key.
 
-The package ID remains `com.blockmania.bedrock`; Android wrapper version is 5.101.10 (`versionCode` 51020). The embedded Bedrock engine remains 5.101.1. This source-only preparation does not include a compiled APK or signing key.
+The package ID remains `com.blockmania.bedrock`; Android wrapper version is 5.101.11 (`versionCode` 51020). The embedded Bedrock engine remains 5.101.1. This source-only preparation does not include a compiled APK or signing key.
