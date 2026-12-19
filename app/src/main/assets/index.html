@@ -5765,18 +5765,27 @@ function processMeshBuildQueue(limit=1){
  const loading=document.querySelector('#loadingScreen');
  if(loading&&loading.classList.contains('visible')){
   const remaining=chunkGenerationQueue.length+meshBuildQueue.length;
-  const expected=(CHUNK_RADIUS*2+1)**2;
-  const readyCount=[...chunks.values()].filter(ch=>ch.meshReady).length;
   const fill=document.querySelector('#loadingFill'),detail=document.querySelector('#loadingDetail');
-  const progress=Math.min(95,readyCount/Math.max(1,expected)*95);
-  if(fill)fill.style.width=progress+'%';
-  if(detail)detail.textContent=chunkGenerationQueue.length?`Generating nearby terrain · ${chunkGenerationQueue.length} queued`:meshBuildQueue.length?`Finishing terrain meshes · ${meshBuildQueue.length} queued`:'Checking spawn area…';
-  let spawnReady=true;
   const pcx=Math.floor(player.x/CHUNK_SIZE),pcz=Math.floor(player.z/CHUNK_SIZE);
+  // The player only needs the near-field detailed 3×3 (or configured detail
+  // radius) to begin safely. Do not make the first playable frame wait for all
+  // 81 visible chunks: distant LOD terrain continues streaming in the render loop.
+  let expectedSpawnChunks=0,readySpawnChunks=0;
+  const chunksPerAxis=WORLD_SIZE/CHUNK_SIZE;
   for(let dx=-CHUNK_DETAIL_RADIUS;dx<=CHUNK_DETAIL_RADIUS;dx++)for(let dz=-CHUNK_DETAIL_RADIUS;dz<=CHUNK_DETAIL_RADIUS;dz++){
-   const ch=chunks.get(chunkKey(pcx+dx,pcz+dz));
-   if(!ch||ch.lodOnly||!ch.meshReady)spawnReady=false;
+   const cx=pcx+dx,cz=pcz+dz;
+   // World-edge spawn areas legitimately contain fewer than nine chunks.
+   if(cx<0||cz<0||cx>=chunksPerAxis||cz>=chunksPerAxis)continue;
+   expectedSpawnChunks++;
+   const ch=chunks.get(chunkKey(cx,cz));
+   if(ch&&!ch.lodOnly&&ch.meshReady)readySpawnChunks++;
   }
+  const spawnReady=expectedSpawnChunks>0&&readySpawnChunks===expectedSpawnChunks;
+  const progress=Math.min(95,readySpawnChunks/Math.max(1,expectedSpawnChunks)*95);
+  if(fill)fill.style.width=progress+'%';
+  if(detail)detail.textContent=spawnReady
+   ?(remaining?`Nearby terrain ready · streaming ${remaining} surrounding tasks`:'Checking world state…')
+   :chunkGenerationQueue.length?`Generating nearby terrain · ${chunkGenerationQueue.length} queued`:meshBuildQueue.length?`Finishing nearby terrain meshes · ${meshBuildQueue.length} queued`:'Checking spawn area…';
   if(!remaining&&!spawnReady){
    for(let dx=-CHUNK_DETAIL_RADIUS;dx<=CHUNK_DETAIL_RADIUS;dx++)for(let dz=-CHUNK_DETAIL_RADIUS;dz<=CHUNK_DETAIL_RADIUS;dz++){
     const cx=pcx+dx,cz=pcz+dz,ck=chunkKey(cx,cz),ch=chunks.get(ck);
@@ -5785,7 +5794,11 @@ function processMeshBuildQueue(limit=1){
    }
    if(detail)detail.textContent='Recovering nearby terrain…';
   }
-  if(!remaining&&spawnReady){if(fill)fill.style.width='100%';if(detail)detail.textContent='World ready';loading.classList.remove('visible');}
+  if(spawnReady){
+   if(fill)fill.style.width='100%';
+   if(detail)detail.textContent='Nearby terrain ready · surroundings continue loading';
+   loading.classList.remove('visible');
+  }
  }
 }
 function updateChunks(force=false){
@@ -6820,7 +6833,7 @@ function bmRenderCustomRecipes(){
   const detail=document.createElement('small');detail.textContent=r.cost.map(([t,n])=>`${t.startsWith('tag:')?'#'+t.slice(4):(ITEM_META[t]?.name||t)} ×${n}`).join(' + ')+` → ${r.amount} ${ITEM_META[r.output].name}`;
   info.append(title,detail);
   const button=document.createElement('button');button.className='craftAction recipeCraft';button.type='button';button.textContent='CRAFT';
-  button.addEventListener('click',()=>craftAtStation(id,document.querySelector('#craftQuantity')?.value||1));
+  button.addEventListener('click',()=>craftAtStation(id,bmReadCraftQuantity()));
   const max=document.createElement('button');max.className='craftAction craftMaxAction';max.type='button';max.textContent='MAX';max.addEventListener('click',()=>craftAtStation(id,Infinity));
   row.append(icon,info,button,max);panel.appendChild(row);
  }
@@ -6933,6 +6946,28 @@ document.querySelector('#bmImportAddon')?.addEventListener('click',()=>document.
 document.querySelector('#bmAddonFileInput')?.addEventListener('change',e=>{
  const file=e.currentTarget.files?.[0];bmImportAddonFile(file);e.currentTarget.value='';
 });
+
+function bmReadCraftQuantity(){
+ const input=document.querySelector('#craftQuantity');
+ if(!input)return 1;
+ const raw=String(input.value??'').trim();
+ const parsed=raw===''?1:Number(raw);
+ const safe=Number.isFinite(parsed)?Math.max(1,Math.min(999,Math.floor(parsed))):1;
+ input.value=String(safe);
+ return safe;
+}
+const bmCraftQuantityInput=document.querySelector('#craftQuantity');
+if(bmCraftQuantityInput){
+ bmCraftQuantityInput.addEventListener('input',()=>{
+  const raw=String(bmCraftQuantityInput.value||'').trim();
+  if(raw==='')return;
+  const parsed=Number(raw);
+  if(Number.isFinite(parsed)&&parsed>999)bmCraftQuantityInput.value='999';
+  else if(!Number.isFinite(parsed))bmCraftQuantityInput.value='1';
+ });
+ bmCraftQuantityInput.addEventListener('change',bmReadCraftQuantity);
+ bmCraftQuantityInput.addEventListener('blur',bmReadCraftQuantity);
+}
 
 function craftAtStation(recipe,quantity=1){
  const recipes={treasure_map:{cost:[['paper',6],['ancient_coin',1],['redstone_dust',1]],output:'treasure_map',amount:1,label:'Treasure Map'},
@@ -7047,9 +7082,11 @@ bucket:{cost:[['iron_ingot',3]],output:'bucket',amount:1,label:'Empty Bucket'},
  recipes.archaeology_brush={cost:[['sticks',2],['string',2]],output:'archaeology_brush',amount:1,label:'Archaeology Brush'};
  recipes.fishing_rod={cost:[['sticks',3],['string',2]],output:'fishing_rod',amount:1,label:'Fishing Rod'};
  Object.assign(recipes,bmCustomRecipes);
- const r=recipes[recipe];if(!r)return;
+ const r=recipes[recipe];if(!r)return false;
  const matches=(itemType,requiredType)=>requiredType==='wood_any'?WOOD_TYPES.includes(itemType):requiredType.startsWith('tag:')?(bmTags[requiredType.slice(4)]||[]).includes(itemType):itemType===requiredType;
- const target=quantity===Infinity?999:Math.max(1,Math.min(999,Math.floor(Number(quantity)||1)));let crafted=0,missing=null;
+ const requested=quantity===Infinity?999:Number(quantity);
+ if(!Number.isFinite(requested)||requested<1){notify('Enter a valid crafting quantity from 1 to 999');return false;}
+ const target=Math.min(999,Math.floor(requested));let crafted=0,missing=null;
  while(crafted<target){
   let enough=true;
   for(const [type,count] of r.cost){const available=inventory.reduce((sum,item)=>sum+(item&&matches(item.type,type)?item.count:0),0);if(available<count){enough=false;missing=type;break;}}
@@ -7066,6 +7103,7 @@ bucket:{cost:[['iron_ingot',3]],output:'bucket',amount:1,label:'Empty Bucket'},
  if(crafted){bmRecordAchievementEvent('craft');saveInventory();saveBackpack();renderHotbar();renderInventoryUI();if(avatarRigGroup)refreshAvatarHeldItem();updateStats();notify(`Crafted ${crafted} × ${r.label}`);}
  else if(missing)notify(`Need more ${missing==='wood_any'?'Wood':ITEM_META[missing]?.name||missing}`);
  else notify('No inventory space for the crafted item');
+ return crafted>0;
 }
 let crafterOpen=false;
 function setCrafterOpen(open){
@@ -7080,7 +7118,7 @@ document.querySelector('#crafterClose').addEventListener('click',e=>{e.stopPropa
 document.querySelector('#crafterOverlay').addEventListener('click',e=>{
  if(e.target.id==='crafterOverlay')setCrafterOpen(false);
 });
-document.querySelectorAll('.recipeCraft').forEach(btn=>btn.addEventListener('click',()=>craftAtStation(btn.dataset.recipe,document.querySelector('#craftQuantity')?.value||1)));
+document.querySelectorAll('.recipeCraft').forEach(btn=>btn.addEventListener('click',()=>craftAtStation(btn.dataset.recipe,bmReadCraftQuantity())));
 document.querySelectorAll('.recipeCraft').forEach(btn=>{const max=document.createElement('button');max.type='button';max.className='craftAction craftMaxAction';max.textContent='MAX';max.title='Craft as many as your materials and inventory allow';max.addEventListener('click',()=>craftAtStation(btn.dataset.recipe,Infinity));btn.insertAdjacentElement('afterend',max);});
 
 function pickTargetBlock(){const hit=targetBlock();if(!hit||!hit.face){notify('Aim at a block within reach');return false;}const p=blockPositionFromHit(hit),type=voxelAt(p.x,p.y,p.z);if(!type||!ITEM_META[type]){notify('That block cannot be picked');return false;}const current=inventory[activeHotbar],limit=itemLimit(type);if(current&&current.type===type&&current.count<limit)current.count++;else inventory[activeHotbar]=ensureToolDurability({type,count:1});saveInventory();renderHotbar();if(inventoryOpen)renderInventoryUI();notify('Picked '+ITEM_META[type].name);return true;}
@@ -7118,6 +7156,7 @@ addEventListener('orientationchange',()=>requestAnimationFrame(()=>{applyTouchHu
 function releaseMobileInputs(){if(stickId!==null){try{stick.releasePointerCapture(stickId);}catch(_){}}stickId=null;joy.x=joy.y=0;nub.style.transform='';clearTimeout(bedrockMineHoldTimer);stopMining();keys.ShiftLeft=false;runButton?.classList.remove('running');}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseMobileInputs();});
 addEventListener('blur',releaseMobileInputs);
+addEventListener('pagehide',releaseMobileInputs);
 loadTouchHud();
 
 loadInventory();loadBackpack();loadOffhand();loadEquippedArmor();loadSurvival();renderSurvival();renderHotbar();renderInventoryUI();updateStats();renderArmorHud();renderArmorEquipment();renderOffhand();renderExperienceHud();if(avatarRigGroup)refreshAvatarHeldItem();
@@ -7209,7 +7248,8 @@ function saveWorldDrops(){if(window.__bmRecoveryInProgress)return;
  }catch(_){}
 }
 function spawnWorldDrop(type,count,x,y,z,impulse=true,itemData=null){
- if(!ITEM_META[type]||count<1)return false;
+ count=Number(count);
+ if(!ITEM_META[type]||!Number.isSafeInteger(count)||count<1||![x,y,z].every(Number.isFinite))return false;
  const nearby=worldDrops.find(d=>d.type===type&&Math.hypot(d.x-x,d.y-y,d.z-z)<.65&&d.count+count<=itemLimit(type));
  if(nearby){nearby.count+=count;saveWorldDrops();return true;}
  if(worldDrops.length>=500){
@@ -7269,8 +7309,13 @@ function updateWorldDrops(dt){
   }
   if(d.age>.35&&dist2<4.41&&Math.abs(dy)<2){
    if(canFitItem(d.type,d.count)){
-    addItem(d.type,d.count,{durability:d.durability,enchantments:d.enchantments});bmRecordAchievementEvent('pickup');if(d.mesh)scene.remove(d.mesh);worldDrops.splice(i,1);saveWorldDrops();
-    notify('Picked up '+(ITEM_META[d.type]?.name||d.type)+(d.count>1?' × '+d.count:''));
+    // Keep the world drop until the inventory mutation confirms success. This
+    // avoids losing a pickup if capacity changes or a corrupted stack is found.
+    const pickedUp=addItem(d.type,d.count,{durability:d.durability,enchantments:d.enchantments});
+    if(pickedUp){
+     bmRecordAchievementEvent('pickup');if(d.mesh)scene.remove(d.mesh);worldDrops.splice(i,1);saveWorldDrops();
+     notify('Picked up '+(ITEM_META[d.type]?.name||d.type)+(d.count>1?' × '+d.count:''));
+    }
    }
   }
  }
@@ -9641,7 +9686,7 @@ for(const [name,cost,id,ico] of extraCraftRows){
  const row=document.createElement('div');row.className='craftRecipe';
  row.innerHTML=`<div class="recipeIcon" style="background:#85603d">${ico}</div><div class="recipeText"><b>${name}</b><small>${cost}</small></div><button class="craftAction recipeCraft" data-recipe="${id}" type="button">CRAFT</button>`;
  document.querySelector('#crafterPanel')?.appendChild(row);
- row.querySelector('button').addEventListener('click',()=>craftAtStation(id,document.querySelector('#craftQuantity')?.value||1));const max=document.createElement('button');max.type='button';max.className='craftAction craftMaxAction';max.textContent='MAX';max.addEventListener('click',()=>craftAtStation(id,Infinity));row.appendChild(max);
+ row.querySelector('button').addEventListener('click',()=>craftAtStation(id,bmReadCraftQuantity()));const max=document.createElement('button');max.type='button';max.className='craftAction craftMaxAction';max.textContent='MAX';max.addEventListener('click',()=>craftAtStation(id,Infinity));row.appendChild(max);
 }
 
 // Wolves and horses use the existing lightweight voxel animal framework.
