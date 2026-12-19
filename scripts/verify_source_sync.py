@@ -8,7 +8,7 @@ manifest = (root / 'app/src/main/AndroidManifest.xml').read_text(encoding='utf-8
 
 checks = {
     'embedded engine remains Bedrock 5.101.1': '<title>BLOCKMANIA 5.101.1 — Bedrock Edition</title>' in html,
-    'Android wrapper version is 5.101.10': 'versionName = "5.101.10"' in gradle,
+    'Android wrapper version is 5.101.11': 'versionName = "5.101.11"' in gradle,
     'Persistent storage requested': 'navigator.storage.persist' in html,
     'Storage quota monitored': 'navigator.storage.estimate' in html,
     'Snapshot read-back verification': 'Snapshot write could not be verified' in html,

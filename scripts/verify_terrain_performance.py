@@ -5,7 +5,7 @@ html = (root / 'app/src/main/assets/index.html').read_text(encoding='utf-8')
 gradle = (root / 'app/build.gradle.kts').read_text(encoding='utf-8')
 update = html[html.index('function updateChunks(force=false)'):html.index('function rebuildTouched(')]
 checks = {
-    'Android wrapper is 5.101.10': 'versionName = "5.101.10"' in gradle and 'versionCode = 51020' in gradle,
+    'Android wrapper is 5.101.11': 'versionName = "5.101.11"' in gradle and 'versionCode = 51021' in gradle,
     'LOD demotion is queued rather than generated synchronously': 'generateLodChunk(cx,cz)' not in update and 'chunkGenerationQueue.push({cx,cz,retry:0,lodDemotion:true})' in update,
     'LOD demotion deduplicates pending work': 'if(!chunkGenerationPending.has(ck))' in update,
     'queue processor still creates distant LOD chunks': 'generateLodChunk(item.cx,item.cz)' in html,
