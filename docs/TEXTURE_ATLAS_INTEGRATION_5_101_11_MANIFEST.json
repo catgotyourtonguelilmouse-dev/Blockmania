@@ -1,0 +1,2469 @@
+{
+  "pack": "Blockmania manual texture pack v69",
+  "android_version": "5.101.11",
+  "atlas_source_size": "16x16 RGBA per face; nearest-neighbour upscale to 32x32 atlas cell",
+  "face_mapping": {
+    "top": "Top view",
+    "bottom": "Bottom view",
+    "side": "Side view reused on all four vertical faces"
+  },
+  "mapped_game_block_ids": [
+    "acacia_leaves",
+    "acacia_log",
+    "acacia_planks",
+    "acacia_wood",
+    "amethyst_block",
+    "ancient_debris",
+    "andesite",
+    "baobab_leaves",
+    "baobab_log",
+    "baobab_planks",
+    "baobab_wood",
+    "basalt",
+    "birch_leaves",
+    "birch_log",
+    "birch_planks",
+    "birch_wood",
+    "blackstone",
+    "blackstone_bricks",
+    "bloomwhisper_grass",
+    "bloomwhisper_meadow_leaves",
+    "bloomwhisper_meadow_planks",
+    "blue_ice",
+    "bone_block",
+    "bricks",
+    "bricks_block",
+    "calcite",
+    "cherry_leaves",
+    "cherry_log",
+    "cherry_planks",
+    "cherry_wood",
+    "chiseled_stone_bricks",
+    "clay",
+    "coal_block",
+    "coarse_dirt",
+    "cobbled_deepslate",
+    "cobblestone",
+    "copper_block",
+    "cracked_deepslate_bricks",
+    "cracked_deepslate_tiles",
+    "cracked_nether_bricks",
+    "cracked_polished_blackstone_bricks",
+    "cracked_stone_bricks",
+    "crying_obsidian",
+    "dark_dirt",
+    "dark_grass",
+    "dark_oak_leaves",
+    "dark_oak_log",
+    "dark_oak_planks",
+    "dark_oak_wood",
+    "deepslate",
+    "deepslate_bricks",
+    "deepslate_coal_ore",
+    "deepslate_copper_ore",
+    "deepslate_diamond_ore",
+    "deepslate_emerald_ore",
+    "deepslate_gold_ore",
+    "deepslate_iron_ore",
+    "deepslate_lapis_ore",
+    "deepslate_redstone_ore",
+    "deepslate_tiles",
+    "diamond_block",
+    "diorite",
+    "dirt",
+    "dirt_dark",
+    "dirt_light",
+    "dirt_orange",
+    "dirt_pink",
+    "dripstone_block",
+    "emberwood_forest_planks",
+    "emerald_block",
+    "end_stone",
+    "end_stone_bricks",
+    "gold_block",
+    "granite",
+    "grass",
+    "gravel",
+    "ice",
+    "iron_block",
+    "jungle_leaves",
+    "jungle_log",
+    "jungle_planks",
+    "jungle_wood",
+    "lapis_block",
+    "leaves",
+    "leaves_acacia",
+    "leaves_birch",
+    "leaves_dark",
+    "leaves_jungle",
+    "leaves_light",
+    "leaves_orange",
+    "leaves_pink",
+    "leaves_redwood",
+    "leaves_swamp",
+    "light_dirt",
+    "light_grass",
+    "magma_block",
+    "mangrove_leaves",
+    "mangrove_log",
+    "mangrove_planks",
+    "mangrove_wood",
+    "mossy_cobblestone",
+    "mossy_stone_bricks",
+    "mud",
+    "mud_bricks",
+    "mycelium",
+    "mycoria_grass",
+    "mycoria_grove_leaves",
+    "mycoria_grove_planks",
+    "mycoria_log",
+    "nether_gold_ore",
+    "nether_quartz_ore",
+    "netherite_block",
+    "netherrack",
+    "oak_leaves",
+    "oak_log",
+    "oak_planks",
+    "oak_wood",
+    "obsidian",
+    "orange_dirt",
+    "orange_grass",
+    "packed_ice",
+    "packed_mud",
+    "pale_oak_leaves",
+    "pale_oak_log",
+    "pale_oak_planks",
+    "pale_oak_wood",
+    "palm_leaves",
+    "palm_log",
+    "palm_planks",
+    "palm_wood",
+    "pink_dirt",
+    "pink_grass",
+    "planks",
+    "podzol",
+    "polished_andesite",
+    "polished_basalt",
+    "polished_blackstone",
+    "polished_blackstone_bricks",
+    "polished_deepslate",
+    "polished_diorite",
+    "polished_granite",
+    "polished_tuff",
+    "powder_snow",
+    "prismarine",
+    "prismspire_highlands_leaves",
+    "prismspire_highlands_planks",
+    "purple_ground",
+    "quartz_block",
+    "raw_copper_block",
+    "raw_gold_block",
+    "raw_iron_block",
+    "red_nether_bricks",
+    "red_sand",
+    "red_sandstone",
+    "redstone_block",
+    "redwood_grass",
+    "rooted_dirt",
+    "sand",
+    "sandstone",
+    "silverbirch_grass",
+    "silverbirch_log",
+    "silverleaf_grass",
+    "silverleaf_grove_leaves",
+    "silverleaf_grove_planks",
+    "smooth_basalt",
+    "smooth_stone",
+    "snow",
+    "soul_sand",
+    "soul_soil",
+    "sponge",
+    "spruce_leaves",
+    "spruce_log",
+    "spruce_planks",
+    "spruce_wood",
+    "stone",
+    "stone_bricks",
+    "swamp_grass",
+    "tuff",
+    "tuff_bricks",
+    "wet_sponge",
+    "wildvine_grass",
+    "wood",
+    "wood_acacia",
+    "wood_birch",
+    "wood_dark",
+    "wood_jungle",
+    "wood_light",
+    "wood_orange",
+    "wood_pink",
+    "wood_redwood",
+    "wood_swamp",
+    "yellow_ground"
+  ],
+  "new_block_library_ids": [
+    "blackstone_bricks",
+    "bloomwhisper_meadow_leaves",
+    "mycoria_grove_leaves",
+    "prismspire_highlands_leaves",
+    "silverleaf_grove_leaves",
+    "bloomwhisper_meadow_planks",
+    "emberwood_forest_planks",
+    "mycoria_grove_planks",
+    "prismspire_highlands_planks",
+    "silverleaf_grove_planks",
+    "silverbirch_log",
+    "mycoria_log",
+    "bloomwhisper_grass",
+    "redwood_grass",
+    "swamp_grass",
+    "mycoria_grass",
+    "silverbirch_grass",
+    "silverleaf_grass",
+    "wildvine_grass"
+  ],
+  "mappings": [
+    {
+      "id": "acacia_leaves",
+      "name": "Acacia Leaves",
+      "source_folder": "Sunspire Savanna/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunspire Savanna/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Sunspire Savanna/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Sunspire Savanna/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "acacia_log",
+      "name": "Acacia Log",
+      "source_folder": "Sunspire Savanna/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunspire Savanna/Wood/Top view/Sunspire Acacia Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Sunspire Savanna/Wood/Side view/Sunspire Acacia Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Sunspire Savanna/Wood/Bottom view/Sunspire Acacia Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "acacia_planks",
+      "name": "Acacia Planks",
+      "source_folder": "Sunspire Savanna/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunspire Savanna/Planks/Top view/Sunspire Acacia Planks - All Views.png",
+        "Side view": "Blockmania manual texture pack/Sunspire Savanna/Planks/Side view/Sunspire Acacia Planks - All Views.png",
+        "Bottom view": "Blockmania manual texture pack/Sunspire Savanna/Planks/Bottom view/Sunspire Acacia Planks - All Views.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "acacia_wood",
+      "name": "Acacia Wood",
+      "source_folder": "Sunspire Savanna/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunspire Savanna/Wood/Top view/Sunspire Acacia Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Sunspire Savanna/Wood/Side view/Sunspire Acacia Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Sunspire Savanna/Wood/Bottom view/Sunspire Acacia Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "amethyst_block",
+      "name": "Amethyst Block",
+      "source_folder": "Terrain & stone/Amethyst",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Amethyst/Top view/amethyst.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Amethyst/Side view/amethyst.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Amethyst/Bottom view/amethyst.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "ancient_debris",
+      "name": "Ancient Debris",
+      "source_folder": "Ores/Ancient Debris",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Ancient Debris/Top view/Ancient Debris.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Ancient Debris/Side view/Ancient Debris.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Ancient Debris/Bottom view/Ancient Debris.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "andesite",
+      "name": "Andesite",
+      "source_folder": "Terrain & stone/Andesite",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Andesite/Top view/Andesite.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Andesite/Side view/Andesite.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Andesite/Bottom view/Andesite.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "baobab_leaves",
+      "name": "baobab_leaves",
+      "source_folder": "Violetreach/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Violetreach/Leaves/Top view/baobab_leaves_top.png",
+        "Side view": "Blockmania manual texture pack/Violetreach/Leaves/Side view/baobab_leaves_side.png",
+        "Bottom view": "Blockmania manual texture pack/Violetreach/Leaves/Bottom view/baobab_leaves_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "baobab_log",
+      "name": "Baobab Log",
+      "source_folder": "Violetreach/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Violetreach/Wood/Top view/baobab_top.png",
+        "Side view": "Blockmania manual texture pack/Violetreach/Wood/Side view/baobab_side.png",
+        "Bottom view": "Blockmania manual texture pack/Violetreach/Wood/Bottom view/baobab_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "baobab_planks",
+      "name": "Baobab Planks",
+      "source_folder": "Violetreach/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Violetreach/Planks/Top view/violetreach_planks_top.png",
+        "Side view": "Blockmania manual texture pack/Violetreach/Planks/Side view/violetreach_planks_side.png",
+        "Bottom view": "Blockmania manual texture pack/Violetreach/Planks/Bottom view/violetreach_planks_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "baobab_wood",
+      "name": "baobab_wood",
+      "source_folder": "Violetreach/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Violetreach/Wood/Top view/baobab_top.png",
+        "Side view": "Blockmania manual texture pack/Violetreach/Wood/Side view/baobab_side.png",
+        "Bottom view": "Blockmania manual texture pack/Violetreach/Wood/Bottom view/baobab_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "basalt",
+      "name": "Basalt",
+      "source_folder": "Terrain & stone/Basalt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Basalt/Top view/Basalt.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Basalt/Side view/Basalt.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Basalt/Bottom view/Basalt.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "birch_leaves",
+      "name": "Birch Leaves",
+      "source_folder": "Silverbirch Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Silverbirch Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Silverbirch Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Silverbirch Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "birch_log",
+      "name": "Birch Log",
+      "source_folder": "Silverbirch Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Silverbirch Forest/Wood/Top view/Silverbirch Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Silverbirch Forest/Wood/Side view/Silverbirch Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Silverbirch Forest/Wood/Bottom view/Silverbirch Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "birch_planks",
+      "name": "Birch Planks",
+      "source_folder": "Silverbirch Forest/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Silverbirch Forest/Planks/Top view/Silverbirch Planks - Top View.png",
+        "Side view": "Blockmania manual texture pack/Silverbirch Forest/Planks/Side view/Silverbirch Planks - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Silverbirch Forest/Planks/Bottom view/Silverbirch Planks - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "birch_wood",
+      "name": "Birch Wood",
+      "source_folder": "Silverbirch Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Silverbirch Forest/Wood/Top view/Silverbirch Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Silverbirch Forest/Wood/Side view/Silverbirch Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Silverbirch Forest/Wood/Bottom view/Silverbirch Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "blackstone",
+      "name": "Blackstone",
+      "source_folder": "Terrain & stone/Blackstone",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Blackstone/Top view/Blackstone.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Blackstone/Side view/Blackstone.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Blackstone/Bottom view/Blackstone.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "blackstone_bricks",
+      "name": "Blackstone Bricks",
+      "source_folder": "Terrain & stone/Blackstone Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Blackstone Bricks/Top view/Blackstone Bricks.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Blackstone Bricks/Side view/Blackstone Bricks.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Blackstone Bricks/Bottom view/Blackstone Bricks.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "bloomwhisper_grass",
+      "name": "Bloomwhisper Meadow Grass",
+      "source_folder": "Bloomwhisper Meadow/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Bloomwhisper Meadow/Grass/Top view/Grass.png",
+        "Side view": "Blockmania manual texture pack/Bloomwhisper Meadow/Grass/Side view/Grass.png",
+        "Bottom view": "Blockmania manual texture pack/Bloomwhisper Meadow/Grass/Bottom view/Grass.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "bloomwhisper_meadow_leaves",
+      "name": "Bloomwhisper Meadow Leaves",
+      "source_folder": "Bloomwhisper Meadow/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Bloomwhisper Meadow/Leaves/Top view/meadow_leaves_top.png",
+        "Side view": "Blockmania manual texture pack/Bloomwhisper Meadow/Leaves/Side view/meadow_leaves_side.png",
+        "Bottom view": "Blockmania manual texture pack/Bloomwhisper Meadow/Leaves/Bottom view/meadow_leaves_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "bloomwhisper_meadow_planks",
+      "name": "Bloomwhisper Meadow Planks",
+      "source_folder": "Bloomwhisper Meadow/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Bloomwhisper Meadow/Planks/Top view/bloomwhisper_meadow_planks_top.png",
+        "Side view": "Blockmania manual texture pack/Bloomwhisper Meadow/Planks/Side view/bloomwhisper_meadow_planks_side.png",
+        "Bottom view": "Blockmania manual texture pack/Bloomwhisper Meadow/Planks/Bottom view/bloomwhisper_meadow_planks_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "blue_ice",
+      "name": "Blue Ice",
+      "source_folder": "Terrain & stone/Blue Ice",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Blue Ice/Top view/Blue Ice.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Blue Ice/Side view/Blue Ice.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Blue Ice/Bottom view/Blue Ice.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "bone_block",
+      "name": "Bone Block",
+      "source_folder": "Terrain & stone/Bone Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Bone Block/Top view/Bone Block.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Bone Block/Side view/Bone Block.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Bone Block/Bottom view/Bone Block.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "bricks",
+      "name": "bricks",
+      "source_folder": "Terrain & stone/Stone Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Stone Bricks/Top view/Bricks.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Stone Bricks/Side view/Bricks.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Stone Bricks/Bottom view/Bricks.webp"
+      },
+      "note": "The Bricks.webp files are stored alongside Stone Bricks, but are the separate red Bricks texture."
+    },
+    {
+      "id": "bricks_block",
+      "name": "Bricks Block",
+      "source_folder": "Terrain & stone/Stone Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Stone Bricks/Top view/Bricks.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Stone Bricks/Side view/Bricks.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Stone Bricks/Bottom view/Bricks.webp"
+      },
+      "note": "The Bricks.webp files are stored alongside Stone Bricks, but are the separate red Bricks texture."
+    },
+    {
+      "id": "calcite",
+      "name": "Calcite",
+      "source_folder": "Terrain & stone/Calcite",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Calcite/Top view/Calcite.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Calcite/Side view/Calcite.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Calcite/Bottom view/Calcite.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "cherry_leaves",
+      "name": "Cherry Leaves",
+      "source_folder": "Blossomheart Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Blossomheart Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Blossomheart Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Blossomheart Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "cherry_log",
+      "name": "Cherry Log",
+      "source_folder": "Blossomheart Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Blossomheart Forest/Wood/Top view/Blossomheart Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Blossomheart Forest/Wood/Side view/Blossomheart Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Blossomheart Forest/Wood/Bottom view/Blossomheart Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "cherry_planks",
+      "name": "Cherry Planks",
+      "source_folder": "Blossomheart Forest/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Blossomheart Forest/Planks/Top view/Blossomheart Planks - All Views.png",
+        "Side view": "Blockmania manual texture pack/Blossomheart Forest/Planks/Side view/Blossomheart Planks - All Views.png",
+        "Bottom view": "Blockmania manual texture pack/Blossomheart Forest/Planks/Bottom view/Blossomheart Planks - All Views.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "cherry_wood",
+      "name": "Cherry Wood",
+      "source_folder": "Blossomheart Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Blossomheart Forest/Wood/Top view/Blossomheart Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Blossomheart Forest/Wood/Side view/Blossomheart Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Blossomheart Forest/Wood/Bottom view/Blossomheart Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "chiseled_stone_bricks",
+      "name": "Chiseled Stone Bricks",
+      "source_folder": "Terrain & stone/Chiseled Stone Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Chiseled Stone Bricks/Top view/Chiseled Stone Bricks.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Chiseled Stone Bricks/Side view/Chiseled Stone Bricks.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Chiseled Stone Bricks/Bottom view/Chiseled Stone Bricks.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "source_folder": "Terrain & stone/Clay",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Clay/Top view/Clay.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Clay/Side view/Clay.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Clay/Bottom view/Clay.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "coal_block",
+      "name": "Coal Block",
+      "source_folder": "Ores/Block of Coal",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Block of Coal/Top view/block_of_coal.png",
+        "Side view": "Blockmania manual texture pack/Ores/Block of Coal/Side view/block_of_coal.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Block of Coal/Bottom view/block_of_coal.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "coarse_dirt",
+      "name": "Coarse Dirt",
+      "source_folder": "Terrain & stone/Coarse Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Coarse Dirt/Top view/Coarse Dirt.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Coarse Dirt/Side view/Coarse Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Coarse Dirt/Bottom view/Coarse Dirt.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "cobbled_deepslate",
+      "name": "Cobbled Deepslate",
+      "source_folder": "Terrain & stone/Cobbled Deepslate",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Cobbled Deepslate/Top view/Cobbled Deepslate.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Cobbled Deepslate/Side view/Cobbled Deepslate.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Cobbled Deepslate/Bottom view/Cobbled Deepslate.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "cobblestone",
+      "name": "Cobblestone",
+      "source_folder": "Terrain & stone/Cobblestone",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Cobblestone/Top view/Cobblestone.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Cobblestone/Side view/Cobblestone.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Cobblestone/Bottom view/Cobblestone.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "copper_block",
+      "name": "Copper Block",
+      "source_folder": "Ores/Copper Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Copper Block/Top view/copper_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Copper Block/Side view/copper_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Copper Block/Bottom view/copper_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "cracked_deepslate_bricks",
+      "name": "Cracked Deepslate Bricks",
+      "source_folder": "Terrain & stone/Cracked Deepslate Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Cracked Deepslate Bricks/Top view/Cracked Deepslate Bricks.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Cracked Deepslate Bricks/Side view/Cracked Deepslate Bricks.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Cracked Deepslate Bricks/Bottom view/Cracked Deepslate Bricks.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "cracked_deepslate_tiles",
+      "name": "Cracked Deepslate Tiles",
+      "source_folder": "Terrain & stone/Cracked Deepslate Tiles",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Cracked Deepslate Tiles/Top view/Cracked Deepslate Tiles.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Cracked Deepslate Tiles/Side view/Cracked Deepslate Tiles.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Cracked Deepslate Tiles/Bottom view/Cracked Deepslate Tiles.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "cracked_nether_bricks",
+      "name": "Cracked Nether Bricks",
+      "source_folder": "Terrain & stone/Cracked Nether Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Cracked Nether Bricks/Top view/Cracked Nether Bricks.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Cracked Nether Bricks/Side view/Cracked Nether Bricks.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Cracked Nether Bricks/Bottom view/Cracked Nether Bricks.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "cracked_polished_blackstone_bricks",
+      "name": "Cracked Polished Blackstone Bricks",
+      "source_folder": "Terrain & stone/Cracked Polished Blackstone Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Cracked Polished Blackstone Bricks/Top view/Cracked Polished Blackstone Bricks.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Cracked Polished Blackstone Bricks/Side view/Cracked Polished Blackstone Bricks.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Cracked Polished Blackstone Bricks/Bottom view/Cracked Polished Blackstone Bricks.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "cracked_stone_bricks",
+      "name": "Cracked Stone Bricks",
+      "source_folder": "Terrain & stone/Cracked Stone Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Cracked Stone Bricks/Top view/Cracked Stone Bricks.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Cracked Stone Bricks/Side view/Cracked Stone Bricks.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Cracked Stone Bricks/Bottom view/Cracked Stone Bricks.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "crying_obsidian",
+      "name": "Crying Obsidian",
+      "source_folder": "Terrain & stone/Crying Obsidian",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Crying Obsidian/Top view/Crying Obsidian.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Crying Obsidian/Side view/Crying Obsidian.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Crying Obsidian/Bottom view/Crying Obsidian.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "dark_dirt",
+      "name": "dark_dirt",
+      "source_folder": "Oaklands/Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Dirt/Top view/Universal_Dirt.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Dirt/Side view/Universal_Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Dirt/Bottom view/Universal_Dirt.png"
+      },
+      "note": "Universal Dirt is deliberately shared across all biomes; ignore the extra file-ID duplicate."
+    },
+    {
+      "id": "dark_grass",
+      "name": "dark_grass",
+      "source_folder": "Duskwillow Forest/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Duskwillow Forest/Grass/Top view/file_000000005cec8211a269ddfaff934fce.png",
+        "Side view": "Blockmania manual texture pack/Duskwillow Forest/Grass/Side view/file_00000000bb5c821191444e08b95a0f3d.png",
+        "Bottom view": "Blockmania manual texture pack/Duskwillow Forest/Grass/Bottom view/file_000000009e18821184d75b92effa4c3e.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "dark_oak_leaves",
+      "name": "Dark Oak Leaves",
+      "source_folder": "Ironwood Redwood Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ironwood Redwood Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Ironwood Redwood Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Ironwood Redwood Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "dark_oak_log",
+      "name": "Dark Oak Log",
+      "source_folder": "Ironwood Redwood Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ironwood Redwood Forest/Wood/Top view/Ironwood Redwood Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Ironwood Redwood Forest/Wood/Side view/Ironwood Redwood Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Ironwood Redwood Forest/Wood/Bottom view/Ironwood Redwood Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "dark_oak_planks",
+      "name": "Dark Oak Planks",
+      "source_folder": "Ironwood Redwood Forest/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ironwood Redwood Forest/Planks/Top view/Ironwood Redwood Planks - Top View.png",
+        "Side view": "Blockmania manual texture pack/Ironwood Redwood Forest/Planks/Side view/Ironwood Redwood Planks - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Ironwood Redwood Forest/Planks/Bottom view/Ironwood Redwood Planks - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "dark_oak_wood",
+      "name": "Dark Oak Wood",
+      "source_folder": "Ironwood Redwood Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ironwood Redwood Forest/Wood/Top view/Ironwood Redwood Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Ironwood Redwood Forest/Wood/Side view/Ironwood Redwood Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Ironwood Redwood Forest/Wood/Bottom view/Ironwood Redwood Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate",
+      "name": "Deepslate",
+      "source_folder": "Terrain & stone/Deepslate",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Deepslate/Top view/Deepslate.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Deepslate/Side view/Deepslate.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Deepslate/Bottom view/Deepslate.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate_bricks",
+      "name": "Deepslate Bricks",
+      "source_folder": "Terrain & stone/Deepslate Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Deepslate Bricks/Top view/Deepslate Bricks.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Deepslate Bricks/Side view/Deepslate Bricks.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Deepslate Bricks/Bottom view/Deepslate Bricks.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate_coal_ore",
+      "name": "Deepslate Coal Ore",
+      "source_folder": "Ores/Deepslate Coal Ore",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Deepslate Coal Ore/Top view/Deepslate Coal Ore.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Deepslate Coal Ore/Side view/Deepslate Coal Ore.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Deepslate Coal Ore/Bottom view/Deepslate Coal Ore.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate_copper_ore",
+      "name": "Deepslate Copper Ore",
+      "source_folder": "Ores/Deepslate Copper Ore",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Deepslate Copper Ore/Top view/Deepslate Copper Ore.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Deepslate Copper Ore/Side view/Deepslate Copper Ore.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Deepslate Copper Ore/Bottom view/Deepslate Copper Ore.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate_diamond_ore",
+      "name": "Deepslate Diamond Ore",
+      "source_folder": "Ores/Deepslate Diamond Ore",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Deepslate Diamond Ore/Top view/Deepslate Diamond Ore.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Deepslate Diamond Ore/Side view/Deepslate Diamond Ore.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Deepslate Diamond Ore/Bottom view/Deepslate Diamond Ore.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate_emerald_ore",
+      "name": "Deepslate Emerald Ore",
+      "source_folder": "Ores/Deepslate Emerald Ore",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Deepslate Emerald Ore/Top view/Deepslate Emerald Ore.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Deepslate Emerald Ore/Side view/Deepslate Emerald Ore.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Deepslate Emerald Ore/Bottom view/Deepslate Emerald Ore.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate_gold_ore",
+      "name": "Deepslate Gold Ore",
+      "source_folder": "Ores/Deepslate Gold Ore",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Deepslate Gold Ore/Top view/Deepslate Gold Ore.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Deepslate Gold Ore/Side view/Deepslate Gold Ore.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Deepslate Gold Ore/Bottom view/Deepslate Gold Ore.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate_iron_ore",
+      "name": "Deepslate Iron Ore",
+      "source_folder": "Ores/Deepslate Iron Ore",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Deepslate Iron Ore/Top view/Deepslate Iron Ore.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Deepslate Iron Ore/Side view/Deepslate Iron Ore.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Deepslate Iron Ore/Bottom view/Deepslate Iron Ore.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate_lapis_ore",
+      "name": "Deepslate Lapis Ore",
+      "source_folder": "Ores/Deepslate Lapis Ore",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Deepslate Lapis Ore/Top view/Deepslate Lapis Ore.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Deepslate Lapis Ore/Side view/Deepslate Lapis Ore.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Deepslate Lapis Ore/Bottom view/Deepslate Lapis Ore.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate_redstone_ore",
+      "name": "Deepslate Redstone Ore",
+      "source_folder": "Ores/Deepslate Redstone Ore",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Deepslate Redstone Ore/Top view/Deepslate Redstone Ore.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Deepslate Redstone Ore/Side view/Deepslate Redstone Ore.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Deepslate Redstone Ore/Bottom view/Deepslate Redstone Ore.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "deepslate_tiles",
+      "name": "Deepslate Tiles",
+      "source_folder": "Terrain & stone/Deepslate Tiles",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Deepslate Tiles/Top view/Deepslate Tiles.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Deepslate Tiles/Side view/Deepslate Tiles.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Deepslate Tiles/Bottom view/Deepslate Tiles.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "diamond_block",
+      "name": "Diamond Block",
+      "source_folder": "Ores/Diamond Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Diamond Block/Top view/diamond_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Diamond Block/Side view/diamond_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Diamond Block/Bottom view/diamond_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "diorite",
+      "name": "Diorite",
+      "source_folder": "Terrain & stone/Diorite",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Diorite/Top view/Diorite.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Diorite/Side view/Diorite.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Diorite/Bottom view/Diorite.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "dirt",
+      "name": "dirt",
+      "source_folder": "Oaklands/Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Dirt/Top view/Universal_Dirt.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Dirt/Side view/Universal_Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Dirt/Bottom view/Universal_Dirt.png"
+      },
+      "note": "Universal Dirt is deliberately shared across all biomes; ignore the extra file-ID duplicate."
+    },
+    {
+      "id": "dirt_dark",
+      "name": "dirt_dark",
+      "source_folder": "Oaklands/Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Dirt/Top view/Universal_Dirt.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Dirt/Side view/Universal_Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Dirt/Bottom view/Universal_Dirt.png"
+      },
+      "note": "Universal Dirt is deliberately shared across all biomes; ignore the extra file-ID duplicate."
+    },
+    {
+      "id": "dirt_light",
+      "name": "dirt_light",
+      "source_folder": "Oaklands/Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Dirt/Top view/Universal_Dirt.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Dirt/Side view/Universal_Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Dirt/Bottom view/Universal_Dirt.png"
+      },
+      "note": "Universal Dirt is deliberately shared across all biomes; ignore the extra file-ID duplicate."
+    },
+    {
+      "id": "dirt_orange",
+      "name": "dirt_orange",
+      "source_folder": "Oaklands/Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Dirt/Top view/Universal_Dirt.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Dirt/Side view/Universal_Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Dirt/Bottom view/Universal_Dirt.png"
+      },
+      "note": "Universal Dirt is deliberately shared across all biomes; ignore the extra file-ID duplicate."
+    },
+    {
+      "id": "dirt_pink",
+      "name": "dirt_pink",
+      "source_folder": "Oaklands/Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Dirt/Top view/Universal_Dirt.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Dirt/Side view/Universal_Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Dirt/Bottom view/Universal_Dirt.png"
+      },
+      "note": "Universal Dirt is deliberately shared across all biomes; ignore the extra file-ID duplicate."
+    },
+    {
+      "id": "dripstone_block",
+      "name": "Dripstone Block",
+      "source_folder": "Terrain & stone/Dripstone Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Dripstone Block/Top view/Dripstone Block.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Dripstone Block/Side view/Dripstone Block.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Dripstone Block/Bottom view/Dripstone Block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "emberwood_forest_planks",
+      "name": "Emberwood Forest Planks",
+      "source_folder": "Emberwood Forest/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Emberwood Forest/Planks/Top view/Emberwood Planks - Top View.webp",
+        "Side view": "Blockmania manual texture pack/Emberwood Forest/Planks/Side view/Emberwood Planks - Side View.webp",
+        "Bottom view": "Blockmania manual texture pack/Emberwood Forest/Planks/Bottom view/Emberwood Planks - Bottom View.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "emerald_block",
+      "name": "Emerald Block",
+      "source_folder": "Ores/Emerald Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Emerald Block/Top view/emerald_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Emerald Block/Side view/emerald_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Emerald Block/Bottom view/emerald_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "end_stone",
+      "name": "End Stone",
+      "source_folder": "Terrain & stone/End Stone",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/End Stone/Top view/End Stone.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/End Stone/Side view/End Stone.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/End Stone/Bottom view/End Stone.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "end_stone_bricks",
+      "name": "End Stone Bricks",
+      "source_folder": "Terrain & stone/End Stone Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/End Stone Bricks/Top view/End Stone Bricks.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/End Stone Bricks/Side view/End Stone Bricks.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/End Stone Bricks/Bottom view/End Stone Bricks.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "gold_block",
+      "name": "Gold Block",
+      "source_folder": "Ores/Gold Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Gold Block/Top view/gold_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Gold Block/Side view/gold_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Gold Block/Bottom view/gold_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "granite",
+      "name": "Granite",
+      "source_folder": "Terrain & stone/Granite",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Granite/Top view/Granite.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Granite/Side view/Granite.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Granite/Bottom view/Granite.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "grass",
+      "name": "grass",
+      "source_folder": "Oaklands/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Grass/Top view/file_000000009cd08211968efbbe7e05cd61.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Grass/Side view/file_00000000742082119c0ae97af1f1711b.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Grass/Bottom view/file_000000009e18821184d75b92effa4c3e.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "gravel",
+      "name": "Gravel",
+      "source_folder": "Terrain & stone/Gravel",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Gravel/Top view/Gravel.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Gravel/Side view/Gravel.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Gravel/Bottom view/Gravel.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "ice",
+      "name": "Ice",
+      "source_folder": "Terrain & stone/Ice",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Ice/Top view/Ice.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Ice/Side view/Ice.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Ice/Bottom view/Ice.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "iron_block",
+      "name": "Iron Block",
+      "source_folder": "Ores/Iron Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Iron Block/Top view/iron_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Iron Block/Side view/iron_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Iron Block/Bottom view/iron_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "jungle_leaves",
+      "name": "Jungle Leaves",
+      "source_folder": "Wildvine Jungle/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Wildvine Jungle/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Wildvine Jungle/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Wildvine Jungle/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "jungle_log",
+      "name": "Jungle Log",
+      "source_folder": "Wildvine Jungle/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Wildvine Jungle/Wood/Top view/Wildvine_Log_Top.png",
+        "Side view": "Blockmania manual texture pack/Wildvine Jungle/Wood/Side view/Wildvine_Log_Side.png",
+        "Bottom view": "Blockmania manual texture pack/Wildvine Jungle/Wood/Bottom view/Wildvine_Log_Bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "jungle_planks",
+      "name": "Jungle Planks",
+      "source_folder": "Wildvine Jungle/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Wildvine Jungle/Planks/Top view/Wildvine Planks - Top View.png",
+        "Side view": "Blockmania manual texture pack/Wildvine Jungle/Planks/Side view/Wildvine Planks - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Wildvine Jungle/Planks/Bottom view/Wildvine Planks - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "jungle_wood",
+      "name": "Jungle Wood",
+      "source_folder": "Wildvine Jungle/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Wildvine Jungle/Wood/Top view/Wildvine_Log_Top.png",
+        "Side view": "Blockmania manual texture pack/Wildvine Jungle/Wood/Side view/Wildvine_Log_Side.png",
+        "Bottom view": "Blockmania manual texture pack/Wildvine Jungle/Wood/Bottom view/Wildvine_Log_Bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "lapis_block",
+      "name": "Lapis Block",
+      "source_folder": "Ores/Lapis Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Lapis Block/Top view/lapis_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Lapis Block/Side view/lapis_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Lapis Block/Bottom view/lapis_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "leaves",
+      "name": "leaves",
+      "source_folder": "Oaklands/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "leaves_acacia",
+      "name": "leaves_acacia",
+      "source_folder": "Sunspire Savanna/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunspire Savanna/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Sunspire Savanna/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Sunspire Savanna/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "leaves_birch",
+      "name": "leaves_birch",
+      "source_folder": "Silverbirch Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Silverbirch Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Silverbirch Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Silverbirch Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "leaves_dark",
+      "name": "leaves_dark",
+      "source_folder": "Duskwillow Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Duskwillow Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Duskwillow Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Duskwillow Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "leaves_jungle",
+      "name": "leaves_jungle",
+      "source_folder": "Wildvine Jungle/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Wildvine Jungle/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Wildvine Jungle/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Wildvine Jungle/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "leaves_light",
+      "name": "leaves_light",
+      "source_folder": "Goldenbark Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Goldenbark Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Goldenbark Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Goldenbark Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "leaves_orange",
+      "name": "leaves_orange",
+      "source_folder": "Emberwood Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Emberwood Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Emberwood Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Emberwood Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "leaves_pink",
+      "name": "leaves_pink",
+      "source_folder": "Blossomheart Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Blossomheart Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Blossomheart Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Blossomheart Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "leaves_redwood",
+      "name": "leaves_redwood",
+      "source_folder": "Ironwood Redwood Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ironwood Redwood Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Ironwood Redwood Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Ironwood Redwood Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "leaves_swamp",
+      "name": "leaves_swamp",
+      "source_folder": "Mirewood Swamplands/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mirewood Swamplands/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Mirewood Swamplands/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Mirewood Swamplands/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "light_dirt",
+      "name": "light_dirt",
+      "source_folder": "Oaklands/Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Dirt/Top view/Universal_Dirt.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Dirt/Side view/Universal_Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Dirt/Bottom view/Universal_Dirt.png"
+      },
+      "note": "Universal Dirt is deliberately shared across all biomes; ignore the extra file-ID duplicate."
+    },
+    {
+      "id": "light_grass",
+      "name": "light_grass",
+      "source_folder": "Goldenbark Forest/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Goldenbark Forest/Grass/Top view/file_000000008fc08211acea867057bd4b74.png",
+        "Side view": "Blockmania manual texture pack/Goldenbark Forest/Grass/Side view/file_00000000128882119008970b8cbff6e4.png",
+        "Bottom view": "Blockmania manual texture pack/Goldenbark Forest/Grass/Bottom view/file_000000009e18821184d75b92effa4c3e.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "magma_block",
+      "name": "Magma Block",
+      "source_folder": "Terrain & stone/Magma Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Magma Block/Top view/Magma Block.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Magma Block/Side view/Magma Block.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Magma Block/Bottom view/Magma Block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mangrove_leaves",
+      "name": "Mangrove Leaves",
+      "source_folder": "Mirewood Swamplands/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mirewood Swamplands/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Mirewood Swamplands/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Mirewood Swamplands/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mangrove_log",
+      "name": "Mangrove Log",
+      "source_folder": "Mirewood Swamplands/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mirewood Swamplands/Wood/Top view/Mirewood Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Mirewood Swamplands/Wood/Side view/Mirewood Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Mirewood Swamplands/Wood/Bottom view/Mirewood Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mangrove_planks",
+      "name": "Mangrove Planks",
+      "source_folder": "Mirewood Swamplands/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mirewood Swamplands/Planks/Top view/Mirewood Planks - Top View.png",
+        "Side view": "Blockmania manual texture pack/Mirewood Swamplands/Planks/Side view/Mirewood Planks - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Mirewood Swamplands/Planks/Bottom view/Mirewood Planks - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mangrove_wood",
+      "name": "Mangrove Wood",
+      "source_folder": "Mirewood Swamplands/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mirewood Swamplands/Wood/Top view/Mirewood Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Mirewood Swamplands/Wood/Side view/Mirewood Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Mirewood Swamplands/Wood/Bottom view/Mirewood Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mossy_cobblestone",
+      "name": "Mossy Cobblestone",
+      "source_folder": "Terrain & stone/Mossy Cobblestone",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Mossy Cobblestone/Top view/Mossy Cobblestone.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Mossy Cobblestone/Side view/Mossy Cobblestone.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Mossy Cobblestone/Bottom view/Mossy Cobblestone.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mossy_stone_bricks",
+      "name": "Mossy Stone Bricks",
+      "source_folder": "Terrain & stone/Mossy Stone Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Mossy Stone Bricks/Top view/Mossy Stone Bricks.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Mossy Stone Bricks/Side view/Mossy Stone Bricks.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Mossy Stone Bricks/Bottom view/Mossy Stone Bricks.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mud",
+      "name": "Mud",
+      "source_folder": "Terrain & stone/Mud",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Mud/Top view/Mud.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Mud/Side view/Mud.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Mud/Bottom view/Mud.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mud_bricks",
+      "name": "Mud Bricks",
+      "source_folder": "Terrain & stone/Mud Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Mud Bricks/Top view/mud_bricks.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Mud Bricks/Side view/mud_bricks.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Mud Bricks/Bottom view/mud_bricks.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mycelium",
+      "name": "Mycelium",
+      "source_folder": "Terrain & stone/Mycelium",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Mycelium/Top view/Mycelium - Top View.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Mycelium/Side view/Mycelium - Side View.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Mycelium/Bottom view/Mycelium - Bottom View.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "mycoria_grass",
+      "name": "Mycoria Grove Grass",
+      "source_folder": "Mycoria Grove/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mycoria Grove/Grass/Top view/Grass.png",
+        "Side view": "Blockmania manual texture pack/Mycoria Grove/Grass/Side view/Grass.png",
+        "Bottom view": "Blockmania manual texture pack/Mycoria Grove/Grass/Bottom view/Grass.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mycoria_grove_leaves",
+      "name": "Mycoria Grove Leaves",
+      "source_folder": "Mycoria Grove/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mycoria Grove/Leaves/Top view/mycoria_leaves_top.png",
+        "Side view": "Blockmania manual texture pack/Mycoria Grove/Leaves/Side view/mycoria_leaves_side.png",
+        "Bottom view": "Blockmania manual texture pack/Mycoria Grove/Leaves/Bottom view/mycoria_leaves_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mycoria_grove_planks",
+      "name": "Mycoria Grove Planks",
+      "source_folder": "Mycoria Grove/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mycoria Grove/Planks/Top view/mycoria_grove_planks_top.png",
+        "Side view": "Blockmania manual texture pack/Mycoria Grove/Planks/Side view/mycoria_grove_planks_side.png",
+        "Bottom view": "Blockmania manual texture pack/Mycoria Grove/Planks/Bottom view/mycoria_grove_planks_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "mycoria_log",
+      "name": "Mycoria Log",
+      "source_folder": "Mycoria Grove/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mycoria Grove/Wood/Top view/blossomheart_top.png",
+        "Side view": "Blockmania manual texture pack/Mycoria Grove/Wood/Side view/blossomheart_side.png",
+        "Bottom view": "Blockmania manual texture pack/Mycoria Grove/Wood/Bottom view/blossomheart_bottom.png"
+      },
+      "note": "Dedicated Mycoria Grove log texture."
+    },
+    {
+      "id": "nether_gold_ore",
+      "name": "Nether Gold Ore",
+      "source_folder": "Ores/Nether Gold Ore",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Nether Gold Ore/Top view/Nether Gold Ore.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Nether Gold Ore/Side view/Nether Gold Ore.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Nether Gold Ore/Bottom view/Nether Gold Ore.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "nether_quartz_ore",
+      "name": "Nether Quartz Ore",
+      "source_folder": "Ores/Nether Quartz Ore",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Nether Quartz Ore/Top view/Nether Quartz Ore.webp",
+        "Side view": "Blockmania manual texture pack/Ores/Nether Quartz Ore/Side view/Nether Quartz Ore.webp",
+        "Bottom view": "Blockmania manual texture pack/Ores/Nether Quartz Ore/Bottom view/Nether Quartz Ore.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "netherite_block",
+      "name": "Netherite Block",
+      "source_folder": "Ores/Netherite Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Netherite Block/Top view/netherite_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Netherite Block/Side view/netherite_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Netherite Block/Bottom view/netherite_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "netherrack",
+      "name": "Netherrack",
+      "source_folder": "Terrain & stone/Netherrack",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Netherrack/Top view/Netherrack.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Netherrack/Side view/Netherrack.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Netherrack/Bottom view/Netherrack.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "oak_leaves",
+      "name": "Oak Leaves",
+      "source_folder": "Oaklands/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "oak_log",
+      "name": "Oak Log",
+      "source_folder": "Oaklands/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Wood/Top view/Oak Log - Top View.webp",
+        "Side view": "Blockmania manual texture pack/Oaklands/Wood/Side view/Oak Log - Side View.webp",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Wood/Bottom view/Oak Log - Bottom View.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "oak_planks",
+      "name": "Oak Planks",
+      "source_folder": "Oaklands/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Planks/Top view/Oak Planks - Top View.webp",
+        "Side view": "Blockmania manual texture pack/Oaklands/Planks/Side view/Oak Planks - Side View.webp",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Planks/Bottom view/Oak Planks - Bottom View.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "oak_wood",
+      "name": "Oak Wood",
+      "source_folder": "Oaklands/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Wood/Top view/Oak Log - Top View.webp",
+        "Side view": "Blockmania manual texture pack/Oaklands/Wood/Side view/Oak Log - Side View.webp",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Wood/Bottom view/Oak Log - Bottom View.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "source_folder": "Terrain & stone/Obsidian",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Obsidian/Top view/Obsidian.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Obsidian/Side view/Obsidian.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Obsidian/Bottom view/Obsidian.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "orange_dirt",
+      "name": "orange_dirt",
+      "source_folder": "Oaklands/Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Dirt/Top view/Universal_Dirt.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Dirt/Side view/Universal_Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Dirt/Bottom view/Universal_Dirt.png"
+      },
+      "note": "Universal Dirt is deliberately shared across all biomes; ignore the extra file-ID duplicate."
+    },
+    {
+      "id": "orange_grass",
+      "name": "orange_grass",
+      "source_folder": "Emberwood Forest/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Emberwood Forest/Grass/Top view/file_000000004c208211917409fa91426ebe.png",
+        "Side view": "Blockmania manual texture pack/Emberwood Forest/Grass/Side view/file_000000002dd88211903e1be0795bc87c.png",
+        "Bottom view": "Blockmania manual texture pack/Emberwood Forest/Grass/Bottom view/file_000000009e18821184d75b92effa4c3e.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "packed_ice",
+      "name": "Packed Ice",
+      "source_folder": "Terrain & stone/Packed Ice",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Packed Ice/Top view/Packed Ice.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Packed Ice/Side view/Packed Ice.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Packed Ice/Bottom view/Packed Ice.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "packed_mud",
+      "name": "Packed Mud",
+      "source_folder": "Terrain & stone/Packed Mud",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Packed Mud/Top view/Packed Mud.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Packed Mud/Side view/Packed Mud.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Packed Mud/Bottom view/Packed Mud.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "pale_oak_leaves",
+      "name": "Pale Oak Leaves",
+      "source_folder": "Goldenbark Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Goldenbark Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Goldenbark Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Goldenbark Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "pale_oak_log",
+      "name": "Pale Oak Log",
+      "source_folder": "Goldenbark Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Goldenbark Forest/Wood/Top view/Goldenbark Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Goldenbark Forest/Wood/Side view/Goldenbark Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Goldenbark Forest/Wood/Bottom view/Goldenbark Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "pale_oak_planks",
+      "name": "Pale Oak Planks",
+      "source_folder": "Goldenbark Forest/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Goldenbark Forest/Planks/Top view/Goldenbark Planks - All Views.png",
+        "Side view": "Blockmania manual texture pack/Goldenbark Forest/Planks/Side view/Goldenbark Planks - All Views.png",
+        "Bottom view": "Blockmania manual texture pack/Goldenbark Forest/Planks/Bottom view/Goldenbark Planks - All Views.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "pale_oak_wood",
+      "name": "Pale Oak Wood",
+      "source_folder": "Goldenbark Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Goldenbark Forest/Wood/Top view/Goldenbark Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Goldenbark Forest/Wood/Side view/Goldenbark Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Goldenbark Forest/Wood/Bottom view/Goldenbark Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "palm_leaves",
+      "name": "palm_leaves",
+      "source_folder": "Sunscorch Dunes/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunscorch Dunes/Leaves/Top view/palm_leaves_top.png",
+        "Side view": "Blockmania manual texture pack/Sunscorch Dunes/Leaves/Side view/palm_leaves_side.png",
+        "Bottom view": "Blockmania manual texture pack/Sunscorch Dunes/Leaves/Bottom view/palm_leaves_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "palm_log",
+      "name": "Palm Log",
+      "source_folder": "Sunscorch Dunes/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunscorch Dunes/Wood/Top view/palm_top.png",
+        "Side view": "Blockmania manual texture pack/Sunscorch Dunes/Wood/Side view/palm_side.png",
+        "Bottom view": "Blockmania manual texture pack/Sunscorch Dunes/Wood/Bottom view/palm_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "palm_planks",
+      "name": "Palm Planks",
+      "source_folder": "Sunscorch Dunes/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunscorch Dunes/Planks/Top view/sunscorch_dunes_planks_top.png",
+        "Side view": "Blockmania manual texture pack/Sunscorch Dunes/Planks/Side view/sunscorch_dunes_planks_side.png",
+        "Bottom view": "Blockmania manual texture pack/Sunscorch Dunes/Planks/Bottom view/sunscorch_dunes_planks_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "palm_wood",
+      "name": "palm_wood",
+      "source_folder": "Sunscorch Dunes/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunscorch Dunes/Wood/Top view/palm_top.png",
+        "Side view": "Blockmania manual texture pack/Sunscorch Dunes/Wood/Side view/palm_side.png",
+        "Bottom view": "Blockmania manual texture pack/Sunscorch Dunes/Wood/Bottom view/palm_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "pink_dirt",
+      "name": "pink_dirt",
+      "source_folder": "Oaklands/Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Dirt/Top view/Universal_Dirt.png",
+        "Side view": "Blockmania manual texture pack/Oaklands/Dirt/Side view/Universal_Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Dirt/Bottom view/Universal_Dirt.png"
+      },
+      "note": "Universal Dirt is deliberately shared across all biomes; ignore the extra file-ID duplicate."
+    },
+    {
+      "id": "pink_grass",
+      "name": "pink_grass",
+      "source_folder": "Blossomheart Forest/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Blossomheart Forest/Grass/Top view/file_0000000099c88211a44cfa55b1b043ec.png",
+        "Side view": "Blockmania manual texture pack/Blossomheart Forest/Grass/Side view/file_000000003ecc821187480741db30e371.png",
+        "Bottom view": "Blockmania manual texture pack/Blossomheart Forest/Grass/Bottom view/file_000000009e18821184d75b92effa4c3e.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "planks",
+      "name": "planks",
+      "source_folder": "Oaklands/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Planks/Top view/Oak Planks - Top View.webp",
+        "Side view": "Blockmania manual texture pack/Oaklands/Planks/Side view/Oak Planks - Side View.webp",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Planks/Bottom view/Oak Planks - Bottom View.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "podzol",
+      "name": "Podzol",
+      "source_folder": "Terrain & stone/Podzol",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Podzol/Top view/Podzol - Top View.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Podzol/Side view/Podzol - Side View.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Podzol/Bottom view/Podzol - Bottom View.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "polished_andesite",
+      "name": "Polished Andesite",
+      "source_folder": "Terrain & stone/Polished Andesite",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Polished Andesite/Top view/Polished Andesite.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Polished Andesite/Side view/Polished Andesite.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Polished Andesite/Bottom view/Polished Andesite.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "polished_basalt",
+      "name": "Polished Basalt",
+      "source_folder": "Terrain & stone/Polished Basalt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Polished Basalt/Top view/Polished Basalt.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Polished Basalt/Side view/Polished Basalt.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Polished Basalt/Bottom view/Polished Basalt.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "polished_blackstone",
+      "name": "Polished Blackstone",
+      "source_folder": "Terrain & stone/Polished Blackstone",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Polished Blackstone/Top view/Polished Blackstone.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Polished Blackstone/Side view/Polished Blackstone.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Polished Blackstone/Bottom view/Polished Blackstone.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "polished_blackstone_bricks",
+      "name": "Polished Blackstone Bricks",
+      "source_folder": "Terrain & stone/Polished Blackstone Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Polished Blackstone Bricks/Top view/polished_blackstone_bricks.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Polished Blackstone Bricks/Side view/polished_blackstone_bricks.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Polished Blackstone Bricks/Bottom view/polished_blackstone_bricks.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "polished_deepslate",
+      "name": "Polished Deepslate",
+      "source_folder": "Terrain & stone/Polished Deepslate",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Polished Deepslate/Top view/Polished Deepslate.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Polished Deepslate/Side view/Polished Deepslate.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Polished Deepslate/Bottom view/Polished Deepslate.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "polished_diorite",
+      "name": "Polished Diorite",
+      "source_folder": "Terrain & stone/Polished Diorite",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Polished Diorite/Top view/Polished Diorite.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Polished Diorite/Side view/Polished Diorite.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Polished Diorite/Bottom view/Polished Diorite.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "polished_granite",
+      "name": "Polished Granite",
+      "source_folder": "Terrain & stone/Polished Granite",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Polished Granite/Top view/Polished Granite.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Polished Granite/Side view/Polished Granite.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Polished Granite/Bottom view/Polished Granite.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "polished_tuff",
+      "name": "Polished Tuff",
+      "source_folder": "Terrain & stone/Polished Tuff",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Polished Tuff/Top view/Polished Tuff.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Polished Tuff/Side view/Polished Tuff.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Polished Tuff/Bottom view/Polished Tuff.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "powder_snow",
+      "name": "Powder Snow",
+      "source_folder": "Terrain & stone/Powder Snow",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Powder Snow/Top view/Powder Snow.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Powder Snow/Side view/Powder Snow.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Powder Snow/Bottom view/Powder Snow.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "prismarine",
+      "name": "Prismarine",
+      "source_folder": "Terrain & stone/Prismarine",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Prismarine/Top view/prismarine.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Prismarine/Side view/prismarine.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Prismarine/Bottom view/prismarine.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "prismspire_highlands_leaves",
+      "name": "Prismspire Highlands Leaves",
+      "source_folder": "Prismspire Highlands/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Prismspire Highlands/Leaves/Top view/crystal_leaves_top.png",
+        "Side view": "Blockmania manual texture pack/Prismspire Highlands/Leaves/Side view/crystal_leaves_side.png",
+        "Bottom view": "Blockmania manual texture pack/Prismspire Highlands/Leaves/Bottom view/crystal_leaves_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "prismspire_highlands_planks",
+      "name": "Prismspire Highlands Planks",
+      "source_folder": "Prismspire Highlands/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Prismspire Highlands/Planks/Top view/prismspire_highlands_planks_top.png",
+        "Side view": "Blockmania manual texture pack/Prismspire Highlands/Planks/Side view/prismspire_highlands_planks_side.png",
+        "Bottom view": "Blockmania manual texture pack/Prismspire Highlands/Planks/Bottom view/prismspire_highlands_planks_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "purple_ground",
+      "name": "purple_ground",
+      "source_folder": "Prismspire Highlands/Purple Ground",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Prismspire Highlands/Purple Ground/Top view/purple_ground_top.png",
+        "Side view": "Blockmania manual texture pack/Prismspire Highlands/Purple Ground/Side view/purple_ground_side.png",
+        "Bottom view": "Blockmania manual texture pack/Prismspire Highlands/Purple Ground/Bottom view/purple_ground_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "quartz_block",
+      "name": "Quartz Block",
+      "source_folder": "Terrain & stone/Quartz Blocks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Quartz Blocks/Top view/quartz_block.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Quartz Blocks/Side view/quartz_block.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Quartz Blocks/Bottom view/quartz_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "raw_copper_block",
+      "name": "Raw Copper Block",
+      "source_folder": "Ores/Raw Copper Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Raw Copper Block/Top view/raw_copper_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Raw Copper Block/Side view/raw_copper_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Raw Copper Block/Bottom view/raw_copper_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "raw_gold_block",
+      "name": "Raw Gold Block",
+      "source_folder": "Ores/Raw Gold Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Raw Gold Block/Top view/raw_gold_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Raw Gold Block/Side view/raw_gold_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Raw Gold Block/Bottom view/raw_gold_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "raw_iron_block",
+      "name": "Raw Iron Block",
+      "source_folder": "Ores/Raw Iron Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Raw Iron Block/Top view/raw_iron_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Raw Iron Block/Side view/raw_iron_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Raw Iron Block/Bottom view/raw_iron_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "red_nether_bricks",
+      "name": "Red Nether Bricks",
+      "source_folder": "Terrain & stone/Red Nether Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Red Nether Bricks/Top view/Nether Bricks.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Red Nether Bricks/Side view/Nether Bricks.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Red Nether Bricks/Bottom view/Nether Bricks.webp"
+      },
+      "note": "Selected WEBP as the vivid red variant from the duplicate Red Nether Bricks files."
+    },
+    {
+      "id": "red_sand",
+      "name": "Red Sand",
+      "source_folder": "Terrain & stone/Red Sand",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Red Sand/Top view/Red Sand.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Red Sand/Side view/Red Sand.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Red Sand/Bottom view/Red Sand.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "red_sandstone",
+      "name": "Red Sandstone",
+      "source_folder": "Terrain & stone/Red Sandstone",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Red Sandstone/Top view/red_sandstone.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Red Sandstone/Side view/red_sandstone.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Red Sandstone/Bottom view/red_sandstone.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "redstone_block",
+      "name": "Redstone Block",
+      "source_folder": "Ores/Redstone Block",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ores/Redstone Block/Top view/redstone_block.png",
+        "Side view": "Blockmania manual texture pack/Ores/Redstone Block/Side view/redstone_block.png",
+        "Bottom view": "Blockmania manual texture pack/Ores/Redstone Block/Bottom view/redstone_block.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "redwood_grass",
+      "name": "Ironwood Redwood Grass",
+      "source_folder": "Ironwood Redwood Forest/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ironwood Redwood Forest/Grass/Top view/Grass.png",
+        "Side view": "Blockmania manual texture pack/Ironwood Redwood Forest/Grass/Side view/Grass.png",
+        "Bottom view": "Blockmania manual texture pack/Ironwood Redwood Forest/Grass/Bottom view/Grass.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "rooted_dirt",
+      "name": "Rooted Dirt",
+      "source_folder": "Terrain & stone/Rooted Dirt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Rooted Dirt/Top view/Rooted Dirt.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Rooted Dirt/Side view/Rooted Dirt.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Rooted Dirt/Bottom view/Rooted Dirt.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "sand",
+      "name": "sand",
+      "source_folder": "Sunscorch Dunes/Sand",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunscorch Dunes/Sand/Top view/Sand.png",
+        "Side view": "Blockmania manual texture pack/Sunscorch Dunes/Sand/Side view/Sand.png",
+        "Bottom view": "Blockmania manual texture pack/Sunscorch Dunes/Sand/Bottom view/Sand.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "sandstone",
+      "name": "Sandstone",
+      "source_folder": "Terrain & stone/Sandstone",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Sandstone/Top view/sandstone.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Sandstone/Side view/sandstone.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Sandstone/Bottom view/sandstone.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "silverbirch_grass",
+      "name": "Silverbirch Forest Grass",
+      "source_folder": "Silverbirch Forest/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Silverbirch Forest/Grass/Top view/Grass.png",
+        "Side view": "Blockmania manual texture pack/Silverbirch Forest/Grass/Side view/Grass.png",
+        "Bottom view": "Blockmania manual texture pack/Silverbirch Forest/Grass/Bottom view/Grass.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "silverbirch_log",
+      "name": "Silverbirch Log",
+      "source_folder": "Bloomwhisper Meadow/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Bloomwhisper Meadow/Wood/Top view/silverbirch_top.png",
+        "Side view": "Blockmania manual texture pack/Bloomwhisper Meadow/Wood/Side view/silverbirch_side.png",
+        "Bottom view": "Blockmania manual texture pack/Bloomwhisper Meadow/Wood/Bottom view/silverbirch_bottom.png"
+      },
+      "note": "Shared by Bloomwhisper Meadow, Prismspire Highlands and Silverleaf Grove; those folders are byte-identical."
+    },
+    {
+      "id": "silverleaf_grass",
+      "name": "Silverleaf Grove Grass",
+      "source_folder": "Silverleaf Grove/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Silverleaf Grove/Grass/Top view/Grass.png",
+        "Side view": "Blockmania manual texture pack/Silverleaf Grove/Grass/Side view/Grass.png",
+        "Bottom view": "Blockmania manual texture pack/Silverleaf Grove/Grass/Bottom view/Grass.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "silverleaf_grove_leaves",
+      "name": "Silverleaf Grove Leaves",
+      "source_folder": "Silverleaf Grove/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Silverleaf Grove/Leaves/Top view/silverleaf_leaves_top.png",
+        "Side view": "Blockmania manual texture pack/Silverleaf Grove/Leaves/Side view/silverleaf_leaves_side.png",
+        "Bottom view": "Blockmania manual texture pack/Silverleaf Grove/Leaves/Bottom view/silverleaf_leaves_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "silverleaf_grove_planks",
+      "name": "Silverleaf Grove Planks",
+      "source_folder": "Silverleaf Grove/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Silverleaf Grove/Planks/Top view/silverleaf_grove_planks_top.png",
+        "Side view": "Blockmania manual texture pack/Silverleaf Grove/Planks/Side view/silverleaf_grove_planks_side.png",
+        "Bottom view": "Blockmania manual texture pack/Silverleaf Grove/Planks/Bottom view/silverleaf_grove_planks_bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "smooth_basalt",
+      "name": "Smooth Basalt",
+      "source_folder": "Terrain & stone/Smooth Basalt",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Smooth Basalt/Top view/Smooth Basalt.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Smooth Basalt/Side view/Smooth Basalt.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Smooth Basalt/Bottom view/Smooth Basalt.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "smooth_stone",
+      "name": "Smooth Stone",
+      "source_folder": "Terrain & stone/Smooth Stone",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Smooth Stone/Top view/Smooth Stone.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Smooth Stone/Side view/Smooth Stone.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Smooth Stone/Bottom view/Smooth Stone.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "snow",
+      "name": "snow",
+      "source_folder": "Frostveil Tundra/Snow",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Frostveil Tundra/Snow/Top view/Snow.webp",
+        "Side view": "Blockmania manual texture pack/Frostveil Tundra/Snow/Side view/Snow.webp",
+        "Bottom view": "Blockmania manual texture pack/Frostveil Tundra/Snow/Bottom view/Snow.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "soul_sand",
+      "name": "Soul Sand",
+      "source_folder": "Terrain & stone/Soul Sand",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Soul Sand/Top view/Soul Sand.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Soul Sand/Side view/Soul Sand.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Soul Sand/Bottom view/Soul Sand.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "soul_soil",
+      "name": "Soul Soil",
+      "source_folder": "Terrain & stone/Soul Soil",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Soul Soil/Top view/Soul Soil.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Soul Soil/Side view/Soul Soil.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Soul Soil/Bottom view/Soul Soil.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "sponge",
+      "name": "Sponge",
+      "source_folder": "Terrain & stone/Sponge",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Sponge/Top view/Sponge.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Sponge/Side view/Sponge.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Sponge/Bottom view/Sponge.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "spruce_leaves",
+      "name": "Spruce Leaves",
+      "source_folder": "Duskwillow Forest/Leaves",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Duskwillow Forest/Leaves/Top view/Leaves.png",
+        "Side view": "Blockmania manual texture pack/Duskwillow Forest/Leaves/Side view/Leaves.png",
+        "Bottom view": "Blockmania manual texture pack/Duskwillow Forest/Leaves/Bottom view/Leaves.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "spruce_log",
+      "name": "Spruce Log",
+      "source_folder": "Duskwillow Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Duskwillow Forest/Wood/Top view/Duskwillow Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Duskwillow Forest/Wood/Side view/Duskwillow Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Duskwillow Forest/Wood/Bottom view/Duskwillow Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "spruce_planks",
+      "name": "Spruce Planks",
+      "source_folder": "Duskwillow Forest/Planks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Duskwillow Forest/Planks/Top view/Duskwillow Planks - Top View.png",
+        "Side view": "Blockmania manual texture pack/Duskwillow Forest/Planks/Side view/Duskwillow Planks - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Duskwillow Forest/Planks/Bottom view/Duskwillow Planks - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "spruce_wood",
+      "name": "Spruce Wood",
+      "source_folder": "Duskwillow Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Duskwillow Forest/Wood/Top view/Duskwillow Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Duskwillow Forest/Wood/Side view/Duskwillow Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Duskwillow Forest/Wood/Bottom view/Duskwillow Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "stone",
+      "name": "stone",
+      "source_folder": "Frostveil Tundra/Stone",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Frostveil Tundra/Stone/Top view/stone.png",
+        "Side view": "Blockmania manual texture pack/Frostveil Tundra/Stone/Side view/stone.png",
+        "Bottom view": "Blockmania manual texture pack/Frostveil Tundra/Stone/Bottom view/stone.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "stone_bricks",
+      "name": "Stone Bricks",
+      "source_folder": "Terrain & stone/Stone Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Stone Bricks/Top view/Stone Bricks.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Stone Bricks/Side view/Stone Bricks.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Stone Bricks/Bottom view/Stone Bricks.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "swamp_grass",
+      "name": "Mirewood Swamplands Grass",
+      "source_folder": "Mirewood Swamplands/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mirewood Swamplands/Grass/Top view/Grass.png",
+        "Side view": "Blockmania manual texture pack/Mirewood Swamplands/Grass/Side view/Grass.png",
+        "Bottom view": "Blockmania manual texture pack/Mirewood Swamplands/Grass/Bottom view/Grass.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "tuff",
+      "name": "Tuff",
+      "source_folder": "Terrain & stone/Tuff",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Tuff/Top view/Tuff.png",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Tuff/Side view/Tuff.png",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Tuff/Bottom view/Tuff.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "tuff_bricks",
+      "name": "Tuff Bricks",
+      "source_folder": "Terrain & stone/Tuff Bricks",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Tuff Bricks/Top view/Tuff Bricks.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Tuff Bricks/Side view/Tuff Bricks.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Tuff Bricks/Bottom view/Tuff Bricks.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "wet_sponge",
+      "name": "Wet Sponge",
+      "source_folder": "Terrain & stone/Wet Sponge",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Terrain & stone/Wet Sponge/Top view/Wet Sponge.webp",
+        "Side view": "Blockmania manual texture pack/Terrain & stone/Wet Sponge/Side view/Wet Sponge.webp",
+        "Bottom view": "Blockmania manual texture pack/Terrain & stone/Wet Sponge/Bottom view/Wet Sponge.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "wildvine_grass",
+      "name": "Wildvine Jungle Grass",
+      "source_folder": "Wildvine Jungle/Grass",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Wildvine Jungle/Grass/Top view/Grass.png",
+        "Side view": "Blockmania manual texture pack/Wildvine Jungle/Grass/Side view/Grass.png",
+        "Bottom view": "Blockmania manual texture pack/Wildvine Jungle/Grass/Bottom view/Grass.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "wood",
+      "name": "wood",
+      "source_folder": "Oaklands/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Oaklands/Wood/Top view/Oak Log - Top View.webp",
+        "Side view": "Blockmania manual texture pack/Oaklands/Wood/Side view/Oak Log - Side View.webp",
+        "Bottom view": "Blockmania manual texture pack/Oaklands/Wood/Bottom view/Oak Log - Bottom View.webp"
+      },
+      "note": ""
+    },
+    {
+      "id": "wood_acacia",
+      "name": "wood_acacia",
+      "source_folder": "Sunspire Savanna/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Sunspire Savanna/Wood/Top view/Sunspire Acacia Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Sunspire Savanna/Wood/Side view/Sunspire Acacia Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Sunspire Savanna/Wood/Bottom view/Sunspire Acacia Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "wood_birch",
+      "name": "wood_birch",
+      "source_folder": "Silverbirch Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Silverbirch Forest/Wood/Top view/Silverbirch Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Silverbirch Forest/Wood/Side view/Silverbirch Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Silverbirch Forest/Wood/Bottom view/Silverbirch Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "wood_dark",
+      "name": "wood_dark",
+      "source_folder": "Duskwillow Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Duskwillow Forest/Wood/Top view/Duskwillow Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Duskwillow Forest/Wood/Side view/Duskwillow Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Duskwillow Forest/Wood/Bottom view/Duskwillow Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "wood_jungle",
+      "name": "wood_jungle",
+      "source_folder": "Wildvine Jungle/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Wildvine Jungle/Wood/Top view/Wildvine_Log_Top.png",
+        "Side view": "Blockmania manual texture pack/Wildvine Jungle/Wood/Side view/Wildvine_Log_Side.png",
+        "Bottom view": "Blockmania manual texture pack/Wildvine Jungle/Wood/Bottom view/Wildvine_Log_Bottom.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "wood_light",
+      "name": "wood_light",
+      "source_folder": "Goldenbark Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Goldenbark Forest/Wood/Top view/Goldenbark Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Goldenbark Forest/Wood/Side view/Goldenbark Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Goldenbark Forest/Wood/Bottom view/Goldenbark Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "wood_orange",
+      "name": "wood_orange",
+      "source_folder": "Emberwood Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Emberwood Forest/Wood/Top view/Emberwood Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Emberwood Forest/Wood/Side view/Emberwood Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Emberwood Forest/Wood/Bottom view/Emberwood Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "wood_pink",
+      "name": "wood_pink",
+      "source_folder": "Blossomheart Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Blossomheart Forest/Wood/Top view/Blossomheart Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Blossomheart Forest/Wood/Side view/Blossomheart Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Blossomheart Forest/Wood/Bottom view/Blossomheart Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "wood_redwood",
+      "name": "wood_redwood",
+      "source_folder": "Ironwood Redwood Forest/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Ironwood Redwood Forest/Wood/Top view/Ironwood Redwood Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Ironwood Redwood Forest/Wood/Side view/Ironwood Redwood Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Ironwood Redwood Forest/Wood/Bottom view/Ironwood Redwood Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "wood_swamp",
+      "name": "wood_swamp",
+      "source_folder": "Mirewood Swamplands/Wood",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Mirewood Swamplands/Wood/Top view/Mirewood Log - Top View.png",
+        "Side view": "Blockmania manual texture pack/Mirewood Swamplands/Wood/Side view/Mirewood Log - Side View.png",
+        "Bottom view": "Blockmania manual texture pack/Mirewood Swamplands/Wood/Bottom view/Mirewood Log - Bottom View.png"
+      },
+      "note": ""
+    },
+    {
+      "id": "yellow_ground",
+      "name": "yellow_ground",
+      "source_folder": "Amberfall Expanse/Yellow Ground",
+      "source_files": {
+        "Top view": "Blockmania manual texture pack/Amberfall Expanse/Yellow Ground/Top view/yellow_ground_top.png",
+        "Side view": "Blockmania manual texture pack/Amberfall Expanse/Yellow Ground/Side view/yellow_ground_side.png",
+        "Bottom view": "Blockmania manual texture pack/Amberfall Expanse/Yellow Ground/Bottom view/yellow_ground_bottom.png"
+      },
+      "note": ""
+    }
+  ],
+  "unmapped_empty_or_unavailable_folders": [],
+  "source_image_dimensions_frequency": {
+    "1536x1536": 438,
+    "1254x1254": 84,
+    "32x32": 54
+  },
+  "atlas_layout": {
+    "cell_size_px": 32,
+    "columns": 64,
+    "rows": 58,
+    "width_px": 2048,
+    "height_px": 1856,
+    "block_types": 609,
+    "face_cells_per_block": 6,
+    "reason": "Wide, short atlas layout keeps the complete 6-face atlas within 2048\u00d72048 texture limits while preserving the same 32\u00d732 pixel-art tiles."
+  },
+  "source_folder_audit": {
+    "populated_source_groups": 172,
+    "directly_mapped_source_groups": 152,
+    "byte_identical_duplicate_groups": 20,
+    "unmatched_populated_groups": 0,
+    "duplicate_groups": [
+      {
+        "folder": "Duskwillow Forest/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Goldenbark Forest/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Blossomheart Forest/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Emberwood Forest/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Silverbirch Forest/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Ironwood Redwood Forest/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Wildvine Jungle/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Mirewood Swamplands/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Bloomwhisper Meadow/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Silverleaf Grove/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Mycoria Grove/Dirt",
+        "identical_to": "Oaklands/Dirt"
+      },
+      {
+        "folder": "Prismspire Highlands/Wood",
+        "identical_to": "Bloomwhisper Meadow/Wood"
+      },
+      {
+        "folder": "Silverleaf Grove/Wood",
+        "identical_to": "Bloomwhisper Meadow/Wood"
+      },
+      {
+        "folder": "Amberfall Expanse/Sand",
+        "identical_to": "Sunscorch Dunes/Sand"
+      },
+      {
+        "folder": "Sunspire Savanna/Sand",
+        "identical_to": "Sunscorch Dunes/Sand"
+      },
+      {
+        "folder": "Violetreach/Purple Ground",
+        "identical_to": "Prismspire Highlands/Purple Ground"
+      },
+      {
+        "folder": "Sunspire Savanna/Yellow Ground",
+        "identical_to": "Amberfall Expanse/Yellow Ground"
+      },
+      {
+        "folder": "Prismspire Highlands/Stone",
+        "identical_to": "Frostveil Tundra/Stone"
+      },
+      {
+        "folder": "Stonefang Ridge/Stone",
+        "identical_to": "Frostveil Tundra/Stone"
+      },
+      {
+        "folder": "Violetreach/Stone",
+        "identical_to": "Frostveil Tundra/Stone"
+      }
+    ],
+    "empty_block_folders_preserved": [
+      "Bloomwhisper Meadow/Flowers",
+      "Bloomwhisper Meadow/Sapling",
+      "Blossomheart Forest/Sapling",
+      "Duskwillow Forest/Sapling",
+      "Emberwood Forest/Sapling",
+      "Goldenbark Forest/Sapling",
+      "Ironwood Redwood Forest/Sapling",
+      "Mirewood Swamplands/Sapling",
+      "Mycoria Grove/Mushrooms",
+      "Mycoria Grove/Sapling",
+      "Oaklands/Sapling",
+      "Prismspire Highlands/Sapling",
+      "Silverbirch Forest/Sapling",
+      "Silverleaf Grove/Sapling",
+      "Sunscorch Dunes/Coconut",
+      "Sunscorch Dunes/Sapling",
+      "Sunscorch Dunes/Water",
+      "Sunspire Savanna/Sapling",
+      "Terrain & stone/Pointed Dripstone",
+      "Terrain & stone/Snow Block",
+      "Violetreach/Sapling",
+      "Wildvine Jungle/Sapling"
+    ],
+    "image_files_verified": 525,
+    "corrupt_images": 0
+  }
+}
