@@ -1,4 +1,4 @@
-# Blockmania Bedrock for Android — 5.101.11
+# Blockmania Bedrock for Android — 5.101.12
 
 This project wraps the **Bedrock 5.101.1** HTML build in a native Android WebView app. It is configured for landscape, immersive full-screen play, persistent WebView storage, and offline runtime after Three.js is bundled.
 
@@ -49,7 +49,7 @@ The Android wrapper now uses the system Storage Access Framework for game file o
 
 World restore still validates the backup and asks for confirmation before replacing save entries; it creates a local safety snapshot first and rolls back if verification fails. Android Save As currently targets JSON exports. Browser/desktop downloads remain unchanged.
 
-Android wrapper version: 5.101.11 (versionCode 51021). Embedded game engine version remains 5.101.1. This release integrates the manual v69 block texture pack into the runtime atlas: 192 block IDs now have top, side and bottom tiles; one side tile is reused for all four vertical faces. The 19 additional manual variants (including biome-specific grass, leaves, planks and logs) are registered in the block library. The 22 intentionally empty pack folders are left untouched. Static checks do not replace testing on a physical Android device; verify picker cancellation, JSON restore, add-on import/export, `.mcstructure` import, and Save As destination writing on-device.
+Android wrapper version: 5.101.12 (versionCode 51022). Embedded game engine version remains 5.101.1. This release integrates the manual v69 block texture pack into the runtime atlas: 192 block IDs now have top, side and bottom tiles; one side tile is reused for all four vertical faces. The 19 additional manual variants (including biome-specific grass, leaves, planks and logs) are registered in the block library. The 22 intentionally empty pack folders are left untouched. Static checks do not replace testing on a physical Android device; verify picker cancellation, JSON restore, add-on import/export, `.mcstructure` import, and Save As destination writing on-device.
 
 Detailed implementation and verification boundary: `docs/ANDROID_FILE_IMPORT_EXPORT_5_101_4.md`.
 
@@ -91,4 +91,11 @@ The Android project now has a dedicated release signing configuration. Release b
 
 GitHub Actions continues to build a debug APK on pushes. A manually dispatched workflow can additionally build a signed release APK when `build_release` is enabled and the four `BLOCKMANIA_*` signing secrets are configured. The workflow verifies the APK signature and removes the temporary keystore from the runner. See `docs/RELEASE_SIGNING_5_101_10.md` before creating or configuring your permanent signing key.
 
-The package ID remains `com.blockmania.bedrock`; Android wrapper version is 5.101.11 (`versionCode` 51020). The embedded Bedrock engine remains 5.101.1. This source-only preparation does not include a compiled APK or signing key.
+The package ID remains `com.blockmania.bedrock`; Android wrapper version is 5.101.12 (`versionCode` 51022). The embedded Bedrock engine remains 5.101.1. This source-only preparation does not include a compiled APK or signing key.
+
+
+## Phase 1 stability fixes — 5.101.12
+
+This stability pass reduces first-playable startup delay by dismissing the loading overlay once every valid near-field detailed chunk is generated and meshed; surrounding chunks continue streaming. The spawn-area readiness calculation accounts for world-edge areas that legitimately contain fewer chunks. Crafting quantity input is normalized to a safe integer from 1 to 999, while the MAX action remains available. World-drop creation validates item counts and coordinates, and a drop is removed only after `addItem` confirms the inventory mutation succeeded. Mobile movement inputs are also released on `pagehide`. Existing world-coordinate, chunk-readiness and collision guards are retained.
+
+Static regression checks cover these changes. A physical Android/WebView run is still required to measure startup time, inspect terrain seams and verify interactions under real device load. This source package does not contain a newly compiled APK. See `docs/PHASE_1_STABILITY_FIXES_5_101_12.md`.
