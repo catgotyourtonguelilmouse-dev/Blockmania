@@ -4,7 +4,7 @@ root = Path(__file__).resolve().parents[1]
 html = (root / 'app/src/main/assets/index.html').read_text(encoding='utf-8')
 gradle = (root / 'app/build.gradle.kts').read_text(encoding='utf-8')
 checks = {
-    'Android wrapper version 5.101.11': 'versionName = "5.101.11"' in gradle and 'versionCode = 51021' in gradle,
+    'Android wrapper version 5.101.12': 'versionName = "5.101.12"' in gradle and 'versionCode = 51022' in gradle,
     'joystick radius follows rendered size': 'Math.min(r.width,r.height)*.32' in html,
     'joystick handles pointer cancellation and lost capture': "stick.addEventListener('pointercancel',joyEnd);stick.addEventListener('lostpointercapture',joyEnd)" in html,
     'HUD coordinates are validated and viewport-clamped': 'function boundedTouchHudPosition' in html and 'w-8-r.right' in html and 'h-8-r.bottom' in html,
