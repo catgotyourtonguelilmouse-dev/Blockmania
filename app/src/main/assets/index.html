@@ -4861,15 +4861,28 @@ waterMaterial.onBeforeCompile=shader=>{
 };
 waterMaterial.customProgramCacheKey=()=> 'blockmania-water-waves-v3-tessellated-5-1';
 
-function buildChunkMesh(chunk){
+
+function bmMergeGeometryAttribute(workerValues,mainValues){
+ const worker=workerValues&&workerValues.length?workerValues:null;
+ const main=mainValues&&mainValues.length?new Float32Array(mainValues):null;
+ if(!worker)return main||new Float32Array(0);
+ if(!main)return worker;
+ const merged=new Float32Array(worker.length+main.length);
+ merged.set(worker,0);merged.set(main,worker.length);
+ return merged;
+}
+
+function buildChunkMesh(chunk,preparedGeometry=null){
  chunk.meshReady=false;
  for(const mesh of chunk.meshes){scene.remove(mesh);mesh.geometry.dispose();}
  chunk.meshes=[];
  if(chunk.waterMesh){scene.remove(chunk.waterMesh);chunk.waterMesh.geometry.dispose();chunk.waterMesh=null;}
  const positions=[],normals=[],uvs=[],colors=[];
- for(const voxelKey of chunk.voxelKeys){
+ for(let voxelIndex=0;voxelIndex<chunk.voxelKeys.length;voxelIndex++){
+  const voxelKey=chunk.voxelKeys[voxelIndex];
   const [x,y,z]=voxelKey.split(',').map(Number);
   const type=voxelMap.get(voxelKey);if(!type||type==='torch')continue;
+  if(preparedGeometry&&bmWorker3IsFullCube(type))continue;
   const textureType=type.startsWith('door_')?'door':type.startsWith('vertical_slab_')?'vertical_slab':type.startsWith('concrete_')?'concrete':type.startsWith('terracotta_')?'terracotta':type.startsWith('lantern_')?'lantern':type;
   const ti=typeIndex.get(textureType);if(ti===undefined)continue;
   const bmPaintHex=type==='painted_block'?bmPaintedBlocks.get(voxelKey):null;
@@ -4942,11 +4955,13 @@ function buildChunkMesh(chunk){
   if(type==='lantern'||type==='lantern_decorative')shapeBounds=[{min:[.24,.15,.24],max:[.76,.78,.76]},{min:[.34,.78,.34],max:[.66,.9,.66]}];
   if(type==='lantern_wall')shapeBounds=[{min:[.08,.42,.42],max:[.35,.55,.58]},{min:[.28,.25,.28],max:[.72,.72,.72]},{min:[.34,.72,.34],max:[.66,.84,.66]}];
   if(type==='lantern_hanging')shapeBounds=[{min:[.46,.82,.46],max:[.54,1,.54]},{min:[.24,.18,.24],max:[.76,.78,.76]},{min:[.34,.78,.34],max:[.66,.88,.66]}];
+  const workerFaceMask=chunk.bmFaceMasks?chunk.bmFaceMasks[voxelIndex]:null;
   for(const bounds of shapeBounds)for(let fi=0;fi<faces.length;fi++){
+   if(workerFaceMask!==null&&workerFaceMask!==undefined&&!(workerFaceMask&(1<<fi)))continue;
    const f=faces[fi],nx=x+f.n[0],ny=y+f.n[1],nz=z+f.n[2];
-   const neighbor=voxelAt(nx,ny,nz);
+   const neighbor=workerFaceMask!==null&&workerFaceMask!==undefined?null:voxelAt(nx,ny,nz);
    const partialShape=['snow_layer','slab','vertical_slab_x','vertical_slab_z','concrete_slab','terracotta_slab','concrete_stairs','terracotta_stairs','concrete_wall','terracotta_wall','stairs','fence','gate','lantern','chest','anvil','brewing_stand','campfire','enchanting_table','mob_spawner'].includes(type);
-   if(neighbor&&!partialShape&&!type.startsWith('door_')&&!String(neighbor).startsWith('door_'))continue;
+   if(workerFaceMask===null||workerFaceMask===undefined){if(neighbor&&!partialShape&&!type.startsWith('door_')&&!String(neighbor).startsWith('door_'))continue;}
    const tint=faceTints[fi];
    for(const i of tri){
     const v=f.v[i];
@@ -4962,23 +4977,31 @@ function buildChunkMesh(chunk){
     const tile=0;
     const atlasUV=atlasUVForBlockFace(ti,fi,tile,localU,localV,ATLAS_ROWS);
     uvs.push(atlasUV.u,atlasUV.v);
-    const axes=faceAoAxes[fi],su=localU<.5?-1:1,sv=localV<.5?-1:1;
-    const ax=axes.u[0]*su,ay=axes.u[1]*su,az=axes.u[2]*su;
-    const bx=axes.v[0]*sv,by=axes.v[1]*sv,bz=axes.v[2]*sv;
-    const sideA=blockOccludesAO(x+f.n[0]+ax,y+f.n[1]+ay,z+f.n[2]+az);
-    const sideB=blockOccludesAO(x+f.n[0]+bx,y+f.n[1]+by,z+f.n[2]+bz);
-    const corner=blockOccludesAO(x+f.n[0]+ax+bx,y+f.n[1]+ay+by,z+f.n[2]+az+bz);
-    const ao=blockCornerAo(sideA,sideB,corner);
+    let ao;
+    if(chunk.bmFaceAo)ao=chunk.bmFaceAo[voxelIndex*24+fi*4+i]/255;
+    else{
+     const axes=faceAoAxes[fi],su=localU<.5?-1:1,sv=localV<.5?-1:1;
+     const ax=axes.u[0]*su,ay=axes.u[1]*su,az=axes.u[2]*su;
+     const bx=axes.v[0]*sv,by=axes.v[1]*sv,bz=axes.v[2]*sv;
+     const sideA=blockOccludesAO(x+f.n[0]+ax,y+f.n[1]+ay,z+f.n[2]+az);
+     const sideB=blockOccludesAO(x+f.n[0]+bx,y+f.n[1]+by,z+f.n[2]+bz);
+     const corner=blockOccludesAO(x+f.n[0]+ax+bx,y+f.n[1]+ay+by,z+f.n[2]+az+bz);
+     ao=blockCornerAo(sideA,sideB,corner);
+    }
     colors.push(tint.r*(bmPaintTint?bmPaintTint.r:1)*ao,tint.g*(bmPaintTint?bmPaintTint.g:1)*ao,tint.b*(bmPaintTint?bmPaintTint.b:1)*ao);
    }
   }
  }
- if(positions.length){
+ const mergedPositions=bmMergeGeometryAttribute(preparedGeometry&&preparedGeometry.positions,positions);
+ const mergedNormals=bmMergeGeometryAttribute(preparedGeometry&&preparedGeometry.normals,normals);
+ const mergedUvs=bmMergeGeometryAttribute(preparedGeometry&&preparedGeometry.uvs,uvs);
+ const mergedColors=bmMergeGeometryAttribute(preparedGeometry&&preparedGeometry.colors,colors);
+ if(mergedPositions.length){
   const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-  g.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
-  g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
-  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  g.setAttribute('position',new THREE.BufferAttribute(mergedPositions,3));
+  g.setAttribute('normal',new THREE.BufferAttribute(mergedNormals,3));
+  g.setAttribute('uv',new THREE.BufferAttribute(mergedUvs,2));
+  g.setAttribute('color',new THREE.BufferAttribute(mergedColors,3));
   g.computeBoundingSphere();
   const mesh=new THREE.Mesh(g,blockAtlasMaterial);mesh.frustumCulled=true;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={chunkKey:chunk.key};
   scene.add(mesh);chunk.meshes.push(mesh);
@@ -5030,6 +5053,8 @@ function buildChunkMesh(chunk){
  }
 
  chunk.meshReady=true;
+ // The visibility mask is a one-build snapshot; never reuse it after world edits.
+ chunk.bmFaceMasks=null;chunk.bmFaceAo=null;
 }
 
 // Sparse deterministic dungeon rooms are generated underground and stitched across chunk edges.
@@ -5438,23 +5463,43 @@ function generateEclipseSanctumInChunk(cx,cz,addGenerated){
  for(const [dx,dz] of [[-3,0],[3,0],[0,-3],[0,3]])addGenerated(x+dx,y+1,z+dz,'sea_lantern');
 }
 
-function generateChunk(cx,cz){
+function generateChunk(cx,cz,terrainData=null,vegetationPlan=null){
  if(!Number.isInteger(cx)||!Number.isInteger(cz)||cx<0||cz<0||cx>=WORLD_SIZE/CHUNK_SIZE||cz>=WORLD_SIZE/CHUNK_SIZE)throw new Error('Invalid chunk coordinates: '+cx+','+cz);
  const ck=chunkKey(cx,cz);if(chunks.has(ck))return chunks.get(ck);
  const chunk={cx,cz,key:ck,voxelKeys:[],meshes:[],hasPlayerEdits:false};chunks.set(ck,chunk);
  const x0=cx*CHUNK_SIZE,z0=cz*CHUNK_SIZE;
+ const terrainDimension=isEclipseDimension()?'eclipse':isSkylandsDimension()?'skylands':'overworld';
+ const hasTerrainColumns=!!(terrainData&&terrainData.chunkSize===CHUNK_SIZE&&
+  terrainData.dimension===terrainDimension&&terrainData.worldSeed===WORLD_SEED&&
+  terrainData.heights&&terrainData.heights.length===CHUNK_SIZE*CHUNK_SIZE&&
+  terrainData.biomeIndices&&terrainData.biomeIndices.length===CHUNK_SIZE*CHUNK_SIZE);
  for(let x=x0;x<x0+CHUNK_SIZE;x++)for(let z=z0;z<z0+CHUNK_SIZE;z++){
   if(x<0||z<0||x>=WORLD_SIZE||z>=WORLD_SIZE)continue;
-  const eclipseIsland=isEclipseDimension()?eclipseIslandAt(x,z):null;
-  const h=isEclipseDimension()?(eclipseIsland?eclipseIsland.top:-999):surfaceHeight(x,z);
-  const surfaceBiome=isEclipseDimension()?ECLIPSE_BIOME:blendedBiomeChoice(x,z,83);
+  const terrainIndex=(x-x0)*CHUNK_SIZE+(z-z0);
+  const eclipseIsland=terrainDimension==='eclipse'?
+   (hasTerrainColumns&&terrainData.islandMask&&terrainData.islandMask[terrainIndex]?
+    {top:terrainData.islandTop[terrainIndex],bottom:terrainData.islandBottom[terrainIndex],
+     edge:terrainData.islandEdge[terrainIndex],central:!!terrainData.islandCentral[terrainIndex]}:
+    eclipseIslandAt(x,z)):null;
+  const h=hasTerrainColumns?terrainData.heights[terrainIndex]:
+   (isEclipseDimension()?(eclipseIsland?eclipseIsland.top:-999):surfaceHeight(x,z));
+  const biomeName=hasTerrainColumns?BIOME_LIST[terrainData.biomeIndices[terrainIndex]]:null;
+  const surfaceBiome=isEclipseDimension()?ECLIPSE_BIOME:
+   (biomeName&&BIOMES[biomeName]?BIOMES[biomeName]:blendedBiomeChoice(x,z,83));
   for(let y=WORLD_BOTTOM;y<=h;y++){
    const type=baseTerrainType(x,y,z,h,surfaceBiome,eclipseIsland);
    if(!type)continue;
    const k=key(x,y,z);voxelMap.set(k,type);chunk.voxelKeys.push(k);
   }
  }
- // Generate tree trunks and canopies from nearby tree centers so chunk edges join cleanly.
+ // Worker 4 expands deterministic tree descriptors into trunk/canopy placements.
+ // Synchronous original path remains the fallback for unsupported/failed workers.
+ if(Array.isArray(vegetationPlan)){
+  for(const placement of vegetationPlan){
+   if(!Array.isArray(placement)||placement.length!==4)continue;
+   addGenerated(placement[0],placement[1],placement[2],placement[3]);
+  }
+ }else{
  for(let tx=Math.max(0,x0-3);tx<Math.min(WORLD_SIZE,x0+CHUNK_SIZE+3);tx++){
   for(let tz=Math.max(0,z0-3);tz<Math.min(WORLD_SIZE,z0+CHUNK_SIZE+3);tz++){
    if(!treeAt(tx,tz))continue;
@@ -5468,6 +5513,7 @@ function generateChunk(cx,cz){
     addGenerated(tx+dx,h+trunk-1+layer,tz+dz,biome.leavesType||'leaves');
    }
   }
+ }
  }
  // Populate the dimension with its own sanctuary structures and void crystals.
  buildChunkDecor(chunk);
@@ -5556,27 +5602,669 @@ function unloadChunk(chunk){
 }
 const meshBuildQueue=[];
 const meshBuildPending=new Set();
+const BM_CHUNK_FACE_ALWAYS_VISIBLE=new Set(['snow_layer','slab','vertical_slab_x','vertical_slab_z','concrete_slab','terracotta_slab','concrete_stairs','terracotta_stairs','concrete_wall','terracotta_wall','stairs','fence','gate','lantern','chest','anvil','brewing_stand','campfire','enchanting_table','mob_spawner']);
+let bmChunkFaceWorker=null,bmChunkFaceWorkerDisabled=false,bmChunkFaceWorkerBusy=false,bmChunkFaceWorkerJob=null,bmChunkFaceWorkerSeq=0;
+
+function bmEnsureChunkFaceWorker(){
+ if(bmChunkFaceWorkerDisabled||bmChunkFaceWorker)return !!bmChunkFaceWorker;
+ if(typeof Worker==='undefined'){bmChunkFaceWorkerDisabled=true;return false;}
+ try{
+  const workerUrl=new URL('workers/chunk-face-mask.worker.js',document.baseURI);
+  bmChunkFaceWorker=new Worker(workerUrl);
+  bmChunkFaceWorker.onmessage=bmHandleChunkFaceWorkerMessage;
+  bmChunkFaceWorker.onerror=bmHandleChunkFaceWorkerError;
+  return true;
+ }catch(error){
+  bmChunkFaceWorkerDisabled=true;
+  bmReportCoreError('chunk-face-worker-unavailable',error);
+  return false;
+ }
+}
+function bmChunkFaceFlags(type){
+ if(!type)return 0;
+ if(type==='torch')return 1|8;
+ const door=String(type).startsWith('door_');
+ const always=door||BM_CHUNK_FACE_ALWAYS_VISIBLE.has(type);
+ return 1|(always?2:0)|(door?4:0);
+}
+function bmCreateChunkFaceSnapshot(chunk){
+ const count=chunk.voxelKeys.length,coords=new Int32Array(count*3),flags=new Uint8Array(count);
+ const x0=chunk.cx*CHUNK_SIZE,z0=chunk.cz*CHUNK_SIZE,x1=x0+CHUNK_SIZE-1,z1=z0+CHUNK_SIZE-1;
+ let minY=Infinity,maxY=-Infinity;
+ for(let i=0;i<count;i++){
+  const voxelKey=chunk.voxelKeys[i],[x,y,z]=voxelKey.split(',').map(Number);
+  const type=voxelMap.get(voxelKey),offset=i*3;
+  coords[offset]=x;coords[offset+1]=y;coords[offset+2]=z;
+  flags[i]=bmChunkFaceFlags(type);
+  if(flags[i]&1){minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
+ }
+ // Snapshot only the one-voxel horizontal halo that can affect face culling
+ // and ambient occlusion. Read the already-generated voxel map rather than
+ // invoking procedural voxelAt() repeatedly on the main thread.
+ const external=new Map();
+ if(Number.isFinite(minY)&&Number.isFinite(maxY)){
+  const lowY=Math.max(WORLD_BOTTOM,minY-1),highY=maxY+1;
+  for(let y=lowY;y<=highY;y++){
+   for(let x=x0-1;x<=x1+1;x++){
+    for(let z=z0-1;z<=z1+1;z++){
+     if(x>=x0&&x<=x1&&z>=z0&&z<=z1)continue;
+     if(x<0||z<0||x>=WORLD_SIZE||z>=WORLD_SIZE)continue;
+     const voxelKey=key(x,y,z),type=voxelMap.get(voxelKey);
+     if(type)external.set(voxelKey,bmChunkFaceFlags(type));
+    }
+   }
+  }
+ }
+ const externalCoords=new Int32Array(external.size*3),externalFlags=new Uint8Array(external.size);
+ let i=0;
+ for(const [voxelKey,flag] of external){
+  const [x,y,z]=voxelKey.split(',').map(Number),offset=i*3;
+  externalCoords[offset]=x;externalCoords[offset+1]=y;externalCoords[offset+2]=z;
+  externalFlags[i]=flag;i++;
+ }
+ return {count,coords,flags,externalCoords,externalFlags};
+}
+function bmEnqueueChunkMesh(chunkKeyValue,bumpRevision=true){
+ const existing=chunks.get(chunkKeyValue);if(existing&&existing.lodOnly)return;
+ if(existing&&bumpRevision)existing._meshRevision=(existing._meshRevision||0)+1;
+ if(bmChunkFaceWorkerJob&&bmChunkFaceWorkerJob.chunkKey===chunkKeyValue)return;
+ if(!meshBuildPending.has(chunkKeyValue)){meshBuildPending.add(chunkKeyValue);meshBuildQueue.push(chunkKeyValue);}
+}
+
+// Worker 3: converts the common full-cube portion of a chunk into transferable
+// GPU attribute buffers. Special block shapes and all Three.js/GPU operations
+// remain on the main thread.
+let bmChunkGeometryWorker=null,bmChunkGeometryWorkerDisabled=false,bmChunkGeometryWorkerBusy=false;
+let bmChunkGeometryWorkerJob=null,bmChunkGeometryWorkerSeq=0;
+const bmChunkGeometryQueue=[];
+
+function bmWorker3IsFullCube(type){
+ if(!type||type==='torch')return false;
+ if(type==='slab'||type.endsWith('_slab')||type==='vertical_slab_x'||type==='vertical_slab_z')return false;
+ if(type==='bed'||type.startsWith('bed_')||type==='snow_layer'||type==='redstone_wire')return false;
+ if(type.startsWith('door_')||type==='stairs'||type.endsWith('_stairs'))return false;
+ if(type==='water_source'||type==='flowing_water'||type==='underground_water')return false;
+ if(type==='arch'||type==='pillar'||type==='beam_ns'||type==='beam_ew')return false;
+ if(type.startsWith('roof_')||type.startsWith('ladder_')||type.startsWith('vine_'))return false;
+ if(type.endsWith('_wall'))return false;
+ if(['chest','anvil','brewing_stand','campfire','enchanting_table','mob_spawner','fence','gate',
+     'lantern','lantern_decorative','lantern_wall','lantern_hanging'].includes(type))return false;
+ return true;
+}
+function bmEnsureChunkGeometryWorker(){
+ if(bmChunkGeometryWorkerDisabled)return false;
+ if(bmChunkGeometryWorker)return true;
+ if(typeof Worker==='undefined'){bmChunkGeometryWorkerDisabled=true;return false;}
+ try{
+  const workerUrl=new URL('workers/chunk-geometry.worker.js',document.baseURI);
+  bmChunkGeometryWorker=new Worker(workerUrl);
+  bmChunkGeometryWorker.onmessage=bmHandleChunkGeometryWorkerMessage;
+  bmChunkGeometryWorker.onerror=bmHandleChunkGeometryWorkerError;
+  return true;
+ }catch(error){
+  bmChunkGeometryWorkerDisabled=true;
+  bmReportCoreError('chunk-geometry-worker-unavailable',error);
+  return false;
+ }
+}
+function bmCreateChunkGeometrySnapshot(chunk,workerData){
+ if(!workerData||!workerData.masks||!workerData.aoValues||
+    workerData.masks.length!==chunk.voxelKeys.length||
+    workerData.aoValues.length!==chunk.voxelKeys.length*24)return null;
+ const candidates=[];
+ for(let voxelIndex=0;voxelIndex<chunk.voxelKeys.length;voxelIndex++){
+  const mask=workerData.masks[voxelIndex]&63;
+  if(!mask)continue;
+  const voxelKey=chunk.voxelKeys[voxelIndex],type=voxelMap.get(voxelKey);
+  if(!bmWorker3IsFullCube(type))continue;
+  const textureType=type.startsWith('door_')?'door':type.startsWith('vertical_slab_')?'vertical_slab':
+   type.startsWith('concrete_')?'concrete':type.startsWith('terracotta_')?'terracotta':
+   type.startsWith('lantern_')?'lantern':type;
+  const ti=typeIndex.get(textureType);if(ti===undefined||ti>65535)continue;
+  const xyz=voxelKey.split(',').map(Number);
+  if(xyz.length!==3||!xyz.every(Number.isFinite))continue;
+  let paint=[1,1,1];
+  if(type==='painted_block'){
+   const hex=bmPaintedBlocks.get(voxelKey);
+   if(hex){const tint=new THREE.Color(hex);paint=[tint.r,tint.g,tint.b];}
+  }
+  candidates.push({voxelIndex,x:xyz[0],y:xyz[1],z:xyz[2],ti,mask,paint});
+ }
+ if(!candidates.length)return null;
+ const count=candidates.length;
+ const coords=new Int32Array(count*3),textureIndices=new Uint16Array(count);
+ const faceMasks=new Uint8Array(count),paintTints=new Float32Array(count*3);
+ const aoValues=new Uint8Array(count*24);
+ for(let i=0;i<count;i++){
+  const c=candidates[i],p=i*3;
+  coords[p]=c.x;coords[p+1]=c.y;coords[p+2]=c.z;
+  textureIndices[i]=c.ti;faceMasks[i]=c.mask;
+  paintTints[p]=c.paint[0];paintTints[p+1]=c.paint[1];paintTints[p+2]=c.paint[2];
+  aoValues.set(workerData.aoValues.subarray(c.voxelIndex*24,c.voxelIndex*24+24),i*24);
+ }
+ return {count,coords,textureIndices,faceMasks,paintTints,aoValues};
+}
+function bmQueueChunkGeometryBuild(chunk,workerData){
+ if(!bmEnsureChunkGeometryWorker())return false;
+ const job={chunkKey:chunk.key,revision:chunk._meshRevision||0,workerData};
+ for(let i=bmChunkGeometryQueue.length-1;i>=0;i--){
+  if(bmChunkGeometryQueue[i].chunkKey===chunk.key)bmChunkGeometryQueue.splice(i,1);
+ }
+ bmChunkGeometryQueue.push(job);
+ bmPumpChunkGeometryQueue();
+ return true;
+}
+function bmPumpChunkGeometryQueue(){
+ if(bmChunkGeometryWorkerBusy||bmChunkGeometryWorkerDisabled||!bmChunkGeometryWorker)return;
+ if(bmChunkGeometryQueue.length>1){
+  const pcx=Math.floor(player.x/CHUNK_SIZE),pcz=Math.floor(player.z/CHUNK_SIZE);
+  bmChunkGeometryQueue.sort((a,b)=>{
+   const aa=a.chunkKey.split(',').map(Number),bb=b.chunkKey.split(',').map(Number);
+   return bmChunkPriority({cx:aa[0],cz:aa[1]},pcx,pcz)-bmChunkPriority({cx:bb[0],cz:bb[1]},pcx,pcz);
+  });
+ }
+ while(bmChunkGeometryQueue.length){
+  const job=bmChunkGeometryQueue.shift(),chunk=chunks.get(job.chunkKey);
+  if(!chunk)continue;
+  if((chunk._meshRevision||0)!==job.revision){bmEnqueueChunkMesh(job.chunkKey,false);continue;}
+  const snapshot=bmCreateChunkGeometrySnapshot(chunk,job.workerData);
+  if(!snapshot){
+   bmRunChunkMeshBuild(chunk,job.workerData,null,false);
+   continue;
+  }
+  const jobId=++bmChunkGeometryWorkerSeq;
+  bmChunkGeometryWorkerJob={...job,id:jobId};
+  bmChunkGeometryWorkerBusy=true;
+  const faceTintData=[];
+  for(const tint of faceTints)faceTintData.push(tint.r,tint.g,tint.b);
+  try{
+   bmChunkGeometryWorker.postMessage({
+    type:'build',jobId,count:snapshot.count,coords:snapshot.coords,
+    textureIndices:snapshot.textureIndices,faceMasks:snapshot.faceMasks,
+    paintTints:snapshot.paintTints,aoValues:snapshot.aoValues,
+    atlasCols:ATLAS_COLS,atlasRows:ATLAS_ROWS,faceTints:faceTintData
+   },[snapshot.coords.buffer,snapshot.textureIndices.buffer,snapshot.faceMasks.buffer,
+      snapshot.paintTints.buffer,snapshot.aoValues.buffer]);
+  }catch(error){
+   bmChunkGeometryWorkerBusy=false;bmChunkGeometryWorkerJob=null;
+   bmDisableChunkGeometryWorker(error,job);
+  }
+  return;
+ }
+}
+function bmDisableChunkGeometryWorker(error,activeJob=null){
+ bmChunkGeometryWorkerDisabled=true;
+ try{bmChunkGeometryWorker?.terminate();}catch(_){}
+ bmChunkGeometryWorker=null;bmChunkGeometryWorkerBusy=false;
+ bmChunkGeometryWorkerJob=null;
+ bmReportCoreError('chunk-geometry-worker-failed',error);
+ const fallback=[];
+ if(activeJob)fallback.push(activeJob);
+ while(bmChunkGeometryQueue.length)fallback.push(bmChunkGeometryQueue.shift());
+ for(const job of fallback){
+  const chunk=chunks.get(job.chunkKey);
+  if(!chunk)continue;
+  if((chunk._meshRevision||0)!==job.revision){bmEnqueueChunkMesh(job.chunkKey,false);continue;}
+  bmRunChunkMeshBuild(chunk,job.workerData,null,false);
+ }
+}
+function bmHandleChunkGeometryWorkerMessage(event){
+ const data=event.data||{},job=bmChunkGeometryWorkerJob;
+ if(!job||data.jobId!==job.id)return;
+ bmChunkGeometryWorkerJob=null;bmChunkGeometryWorkerBusy=false;
+ const chunk=chunks.get(job.chunkKey);
+ if(chunk){
+  if((chunk._meshRevision||0)!==job.revision){
+   bmEnqueueChunkMesh(job.chunkKey,false);
+  }else if(data.type!=='chunk-geometry'||!Number.isInteger(data.vertexCount)||data.vertexCount<0||
+    !data.positions||data.positions.length!==data.vertexCount*3||
+    !data.normals||data.normals.length!==data.vertexCount*3||
+    !data.uvs||data.uvs.length!==data.vertexCount*2||
+    !data.colors||data.colors.length!==data.vertexCount*3){
+   bmDisableChunkGeometryWorker(new Error(data.error||'Invalid chunk geometry result'),job);
+   return;
+  }else{
+   bmRunChunkMeshBuild(chunk,job.workerData,{
+    vertexCount:data.vertexCount,
+    positions:data.positions instanceof Float32Array?data.positions:new Float32Array(data.positions),
+    normals:data.normals instanceof Float32Array?data.normals:new Float32Array(data.normals),
+    uvs:data.uvs instanceof Float32Array?data.uvs:new Float32Array(data.uvs),
+    colors:data.colors instanceof Float32Array?data.colors:new Float32Array(data.colors)
+   },false);
+  }
+ }
+ bmPumpChunkGeometryQueue();
+}
+function bmHandleChunkGeometryWorkerError(event){
+ const active=bmChunkGeometryWorkerJob;
+ bmDisableChunkGeometryWorker(new Error(event&&event.message||'Chunk geometry worker crashed'),active);
+}
+
+function bmRunChunkMeshBuild(chunk,workerData=null,preparedGeometry=null,allowWorker3=true){
+ try{
+  chunk.bmFaceMasks=workerData?workerData.masks:null;
+  chunk.bmFaceAo=workerData?workerData.aoValues:null;
+  if(!preparedGeometry&&allowWorker3&&workerData&&bmQueueChunkGeometryBuild(chunk,workerData))return;
+  buildChunkMesh(chunk,preparedGeometry);
+  bmChunkMeshRetries.delete(chunk.key);
+ }catch(error){
+  chunk.meshReady=false;
+  if(!bmRetryChunkMesh(chunk,error))bmReportCoreError('chunk-mesh-failed',error,{chunk:chunk.key,retries:BM_CHUNK_MAX_RETRIES});
+ }
+}
+function bmHandleChunkFaceWorkerMessage(event){
+ const data=event.data||{},job=bmChunkFaceWorkerJob;
+ if(!job||data.jobId!==job.id)return;
+ bmChunkFaceWorkerJob=null;bmChunkFaceWorkerBusy=false;
+ const chunk=chunks.get(job.chunkKey);
+ if(!chunk)return;
+ if((chunk._meshRevision||0)!==job.revision){
+  bmEnqueueChunkMesh(job.chunkKey,false);
+  return;
+ }
+ if(data.error||!data.masks||data.masks.length!==chunk.voxelKeys.length||
+    !data.aoValues||data.aoValues.length!==chunk.voxelKeys.length*24){
+  bmReportCoreError('chunk-face-worker-result',new Error(data.error||'Invalid face/AO result'),{chunk:job.chunkKey});
+  bmChunkFaceWorkerDisabled=true;
+  try{bmChunkFaceWorker?.terminate();}catch(_){}
+  bmChunkFaceWorker=null;
+  bmRunChunkMeshBuild(chunk,null);
+  return;
+ }
+ bmRunChunkMeshBuild(chunk,{masks:new Uint8Array(data.masks),aoValues:new Uint8Array(data.aoValues)});
+}
+window.BM_WORKER_DIAGNOSTICS=()=>({
+ chunkFaceWorker:bmChunkFaceWorker?'ready':bmChunkFaceWorkerDisabled?'disabled':'not-started',
+ terrainWorker:bmTerrainWorkerReady?'ready':bmTerrainWorkerDisabled?'disabled':bmTerrainWorkerStarting?'starting':'not-started',
+ biomeVegetationWorker:bmVegetationWorker?'ready':bmVegetationWorkerDisabled?'disabled':bmVegetationWorkerBusy?'busy':'not-started',
+ distantLodWorker:bmLodWorkerReady?'ready':bmLodWorkerDisabled?'disabled':bmLodWorkerStarting?'starting':bmLodWorkerBusy?'busy':'not-started',
+ blockUpdateWorker:bmBlockUpdateWorker?'ready':bmBlockUpdateWorkerDisabled?'disabled':bmBlockUpdateWorkerBusy?'busy':'not-started',
+ activeJobs:(bmChunkFaceWorkerJob?1:0)+(bmChunkGeometryWorkerJob?1:0)+(bmTerrainWorkerJob?1:0)+(bmVegetationWorkerJob?1:0)+(bmBlockUpdateWorkerJob?1:0)+(bmLodWorkerJob?1:0),
+ activeChunk:bmChunkFaceWorkerJob?bmChunkFaceWorkerJob.chunkKey:bmChunkGeometryWorkerJob?bmChunkGeometryWorkerJob.chunkKey:bmTerrainWorkerJob?chunkKey(bmTerrainWorkerJob.item.cx,bmTerrainWorkerJob.item.cz):bmVegetationWorkerJob?chunkKey(bmVegetationWorkerJob.item.cx,bmVegetationWorkerJob.item.cz):bmLodWorkerJob?bmLodWorkerJob.chunkKey:null,
+ activeBlockUpdateBatch:bmBlockUpdateWorkerJob?bmBlockUpdateWorkerJob.updates.length:0,
+ queuedMeshChunks:meshBuildQueue.length,
+ queuedGeometryChunks:bmChunkGeometryQueue.length,
+ queuedTerrainChunks:chunkGenerationQueue.length,
+ queuedLodChunks:bmLodWorkerQueue.length,
+ queuedBlockUpdates:bmPendingBlockUpdates.size,
+ workerCount:(bmChunkFaceWorker?1:0)+(bmChunkGeometryWorker?1:0)+(bmTerrainWorker?1:0)+(bmVegetationWorker?1:0)+(bmBlockUpdateWorker?1:0)+(bmLodWorker?1:0),
+ chunkGeometryWorker:bmChunkGeometryWorker?'ready':bmChunkGeometryWorkerDisabled?'disabled':'not-started',
+ tasks:'chunk-face-visibility+ambient-occlusion+solid-chunk-geometry+terrain-heightmap+biome-selection+biome-vegetation-placement+block-update-impact-planning+distant-lod-geometry'
+});
+function bmHandleChunkFaceWorkerError(event){
+ const job=bmChunkFaceWorkerJob;
+ bmChunkFaceWorkerJob=null;bmChunkFaceWorkerBusy=false;bmChunkFaceWorkerDisabled=true;
+ try{bmChunkFaceWorker?.terminate();}catch(_){}
+ bmChunkFaceWorker=null;
+ bmReportCoreError('chunk-face-worker-failed',new Error(event&&event.message||'Worker failed'));
+ if(!job)return;
+ const chunk=chunks.get(job.chunkKey);
+ if(!chunk)return;
+ if((chunk._meshRevision||0)!==job.revision)bmEnqueueChunkMesh(job.chunkKey,false);
+ else bmRunChunkMeshBuild(chunk,null);
+}
+
+// Worker 2: deterministic terrain-column precomputation. The worker calculates
+// exact surface heights, biome selections and special-dimension island data.
+// Voxel-map mutation, structures, entities, edits and Three.js objects remain
+// on the main thread to preserve the existing world-state ownership model.
+let bmTerrainWorker=null,bmTerrainWorkerDisabled=false,bmTerrainWorkerStarting=false;
+let bmTerrainWorkerReady=false,bmTerrainWorkerBusy=false,bmTerrainWorkerJob=null,bmTerrainWorkerSeq=0;
+function bmCurrentTerrainDimension(){
+ return isEclipseDimension()?'eclipse':isSkylandsDimension()?'skylands':'overworld';
+}
+function bmEnsureTerrainWorker(){
+ if(bmTerrainWorkerDisabled)return false;
+ if(bmTerrainWorkerReady&&bmTerrainWorker)return true;
+ if(bmTerrainWorkerStarting)return null;
+ if(typeof Worker==='undefined'){bmTerrainWorkerDisabled=true;return false;}
+ try{
+  bmTerrainWorkerStarting=true;
+  const workerUrl=new URL('workers/terrain-column.worker.js',document.baseURI);
+  bmTerrainWorker=new Worker(workerUrl);
+  bmTerrainWorker.onmessage=bmHandleTerrainWorkerMessage;
+  bmTerrainWorker.onerror=bmHandleTerrainWorkerError;
+  bmTerrainWorker.postMessage({type:'init',config:{
+   worldSeed:WORLD_SEED,worldSize:WORLD_SIZE,worldBottom:WORLD_BOTTOM,worldCenter:WORLD_CENTER,
+   biomeSize:BIOME_SIZE,biomeTransitionWidth:BIOME_TRANSITION_WIDTH,
+   oceanGrid:OCEAN_GRID,pondGrid:POND_GRID,biomeList:BIOME_LIST,
+   biomes:(()=>{const copy={};for(const name of BIOME_LIST)copy[name]=BIOMES[name];return copy;})(),
+   eclipseBiome:ECLIPSE_BIOME,oceanBiome:OCEAN_BIOME,chunkSize:CHUNK_SIZE
+  }});
+  return null;
+ }catch(error){
+  bmTerrainWorkerStarting=false;bmTerrainWorkerDisabled=true;
+  try{bmTerrainWorker?.terminate();}catch(_){}
+  bmTerrainWorker=null;bmReportCoreError('terrain-worker-unavailable',error);
+  return false;
+ }
+}
+
+// Worker 4 prepares deterministic tree trunks/canopies from an immutable snapshot.
+// Biome selection and all world mutations remain owned by the main thread.
+let bmVegetationWorker=null,bmVegetationWorkerDisabled=false,bmVegetationWorkerBusy=false;
+let bmVegetationWorkerJob=null,bmVegetationWorkerSeq=0;
+function bmEnsureVegetationWorker(){
+ if(bmVegetationWorkerDisabled)return false;
+ if(bmVegetationWorker)return true;
+ if(typeof Worker==='undefined'){bmVegetationWorkerDisabled=true;return false;}
+ try{
+  bmVegetationWorker=new Worker(new URL('workers/biome-vegetation.worker.js',document.baseURI));
+  bmVegetationWorker.onmessage=bmHandleVegetationWorkerMessage;
+  bmVegetationWorker.onerror=bmHandleVegetationWorkerError;
+  return true;
+ }catch(error){
+  bmVegetationWorkerDisabled=true;
+  bmReportCoreError('vegetation-worker-unavailable',error);
+  return false;
+ }
+}
+function bmCreateVegetationSnapshot(cx,cz){
+ const x0=cx*CHUNK_SIZE,z0=cz*CHUNK_SIZE,trees=[];
+ for(let tx=Math.max(0,x0-3);tx<Math.min(WORLD_SIZE,x0+CHUNK_SIZE+3);tx++){
+  for(let tz=Math.max(0,z0-3);tz<Math.min(WORLD_SIZE,z0+CHUNK_SIZE+3);tz++){
+   if(!treeAt(tx,tz))continue;
+   const biome=treeBiomeAt(tx,tz);
+   trees.push({x:tx,z:tz,surface:surfaceHeight(tx,tz),trunk:treeTrunkHeight(tx,tz),
+    biome:biome.id||'',wood:biome.woodType||'wood',leaves:biome.leavesType||'leaves'});
+  }
+ }
+ return trees;
+}
+function bmQueueVegetationPlan(item,terrainData){
+ if(!bmEnsureVegetationWorker()||bmVegetationWorkerBusy)return false;
+ const trees=bmCreateVegetationSnapshot(item.cx,item.cz),jobId=++bmVegetationWorkerSeq;
+ bmVegetationWorkerJob={id:jobId,item:{...item},terrainData,dimension:bmCurrentTerrainDimension(),worldSeed:WORLD_SEED};
+ bmVegetationWorkerBusy=true;
+ try{
+  bmVegetationWorker.postMessage({type:'plan-vegetation',jobId,cx:item.cx,cz:item.cz,
+   dimension:bmVegetationWorkerJob.dimension,worldSeed:WORLD_SEED,trees});
+  return true;
+ }catch(error){
+  bmVegetationWorkerJob=null;bmVegetationWorkerBusy=false;bmVegetationWorkerDisabled=true;
+  try{bmVegetationWorker.terminate();}catch(_){}
+  bmVegetationWorker=null;bmReportCoreError('vegetation-worker-dispatch',error,{cx:item.cx,cz:item.cz});
+  return false;
+ }
+}
+function bmHandleVegetationWorkerMessage(event){
+ const data=event.data||{},job=bmVegetationWorkerJob;
+ if(!job||data.jobId!==job.id)return;
+ bmVegetationWorkerJob=null;bmVegetationWorkerBusy=false;
+ const ck=chunkKey(job.item.cx,job.item.cz);
+ const valid=data.type==='vegetation-plan'&&data.cx===job.item.cx&&data.cz===job.item.cz&&
+  data.worldSeed===job.worldSeed&&data.dimension===job.dimension&&Array.isArray(data.placements);
+ if(!valid||WORLD_SEED!==job.worldSeed||bmCurrentTerrainDimension()!==job.dimension){
+  chunkGenerationPending.delete(ck);
+  if(!chunks.has(ck))bmCommitGeneratedChunk(job.item,job.terrainData);
+  return;
+ }
+ const pcx=Math.floor(player.x/CHUNK_SIZE),pcz=Math.floor(player.z/CHUNK_SIZE);
+ if(Math.abs(job.item.cx-pcx)>CHUNK_RADIUS||Math.abs(job.item.cz-pcz)>CHUNK_RADIUS){
+  chunkGenerationPending.delete(ck);return;
+ }
+ chunkGenerationPending.delete(ck);
+ bmCommitGeneratedChunk(job.item,job.terrainData,data.placements);
+}
+function bmHandleVegetationWorkerError(event){
+ const job=bmVegetationWorkerJob;
+ bmVegetationWorkerJob=null;bmVegetationWorkerBusy=false;bmVegetationWorkerDisabled=true;
+ try{bmVegetationWorker?.terminate();}catch(_){}
+ bmVegetationWorker=null;
+ bmReportCoreError('vegetation-worker-failed',new Error(event&&event.message||'Vegetation worker failed'));
+ if(job){
+  const ck=chunkKey(job.item.cx,job.item.cz);chunkGenerationPending.delete(ck);
+  if(!chunks.has(ck))bmCommitGeneratedChunk(job.item,job.terrainData);
+ }
+}
+function bmCommitGeneratedChunk(item,terrainData=null,vegetationPlan=null){
+ const ck=chunkKey(item.cx,item.cz);
+ if(chunks.has(ck))return;
+ let chunk=null;
+ try{
+  chunk=generateChunk(item.cx,item.cz,terrainData,vegetationPlan);
+  bmChunkGenerationRetries.delete(ck);
+  if(!chunk||!Array.isArray(chunk.voxelKeys))throw new Error('Chunk generator returned an invalid chunk');
+  queueChunkMesh(chunk.key);
+  queueChunkMesh(chunkKey(item.cx-1,item.cz));queueChunkMesh(chunkKey(item.cx+1,item.cz));
+  queueChunkMesh(chunkKey(item.cx,item.cz-1));queueChunkMesh(chunkKey(item.cx,item.cz+1));
+ }catch(error){
+  chunk=chunk||chunks.get(ck)||null;
+  if(chunk){
+   for(const voxelKey of chunk.voxelKeys||[])voxelMap.delete(voxelKey);
+   for(const mesh of chunk.meshes||[]){try{scene.remove(mesh);mesh.geometry?.dispose?.();}catch(_){}}
+   if(chunk.waterMesh){try{scene.remove(chunk.waterMesh);chunk.waterMesh.geometry?.dispose?.();}catch(_){}}
+   chunks.delete(ck);
+  }
+  if(!bmRetryChunkGeneration(item,error))bmReportCoreError('chunk-generation-failed',error,{cx:item.cx,cz:item.cz,retries:BM_CHUNK_MAX_RETRIES});
+ }
+}
+function bmQueueTerrainWorkerJob(item){
+ const status=bmEnsureTerrainWorker();
+ if(status!==true)return status;
+ if(bmTerrainWorkerBusy)return null;
+ const jobId=++bmTerrainWorkerSeq,dimension=bmCurrentTerrainDimension();
+ bmTerrainWorkerJob={id:jobId,item:{...item},dimension,worldSeed:WORLD_SEED};
+ bmTerrainWorkerBusy=true;chunkGenerationPending.add(chunkKey(item.cx,item.cz));
+ try{
+  bmTerrainWorker.postMessage({type:'build',jobId,cx:item.cx,cz:item.cz,
+   chunkSize:CHUNK_SIZE,dimension});
+  return true;
+ }catch(error){
+  bmTerrainWorkerJob=null;bmTerrainWorkerBusy=false;bmTerrainWorkerDisabled=true;
+  try{bmTerrainWorker?.terminate();}catch(_){}
+  bmTerrainWorker=null;bmReportCoreError('terrain-worker-dispatch',error,{cx:item.cx,cz:item.cz});
+  return false;
+ }
+}
+function bmHandleTerrainWorkerMessage(event){
+ const data=event.data||{};
+ if(data.type==='ready'){
+  bmTerrainWorkerStarting=false;bmTerrainWorkerReady=true;
+  return;
+ }
+ if(data.type==='init-error'){
+  bmTerrainWorkerStarting=false;bmTerrainWorkerDisabled=true;
+  try{bmTerrainWorker?.terminate();}catch(_){}
+  bmTerrainWorker=null;bmReportCoreError('terrain-worker-init',new Error(data.error||'Terrain worker initialisation failed'));
+  return;
+ }
+ const job=bmTerrainWorkerJob;
+ if(!job||data.jobId!==job.id)return;
+ bmTerrainWorkerJob=null;bmTerrainWorkerBusy=false;
+ const ck=chunkKey(job.item.cx,job.item.cz);
+ const currentDimension=bmCurrentTerrainDimension();
+ const valid=data.type==='terrain-columns'&&data.cx===job.item.cx&&data.cz===job.item.cz&&
+  data.chunkSize===CHUNK_SIZE&&data.count===CHUNK_SIZE*CHUNK_SIZE&&
+  data.dimension===job.dimension&&data.worldSeed===job.worldSeed&&
+  data.heights&&data.heights.length===CHUNK_SIZE*CHUNK_SIZE&&
+  data.biomeIndices&&data.biomeIndices.length===CHUNK_SIZE*CHUNK_SIZE&&
+  data.islandMask&&data.islandMask.length===CHUNK_SIZE*CHUNK_SIZE&&
+  data.islandTop&&data.islandTop.length===CHUNK_SIZE*CHUNK_SIZE&&
+  data.islandBottom&&data.islandBottom.length===CHUNK_SIZE*CHUNK_SIZE&&
+  data.islandEdge&&data.islandEdge.length===CHUNK_SIZE*CHUNK_SIZE&&
+  data.islandCentral&&data.islandCentral.length===CHUNK_SIZE*CHUNK_SIZE;
+ if(!valid){
+  chunkGenerationPending.delete(ck);
+  bmTerrainWorkerDisabled=true;
+  try{bmTerrainWorker?.terminate();}catch(_){}
+  bmTerrainWorker=null;bmTerrainWorkerReady=false;
+  bmReportCoreError('terrain-worker-result',new Error(data.error||'Invalid terrain-column result'),{chunk:ck});
+  if(!chunks.has(ck))bmCommitGeneratedChunk(job.item,null);
+  return;
+ }
+ if(currentDimension!==job.dimension||WORLD_SEED!==job.worldSeed){
+  chunkGenerationPending.delete(ck);
+  return;
+ }
+ const pcx=Math.floor(player.x/CHUNK_SIZE),pcz=Math.floor(player.z/CHUNK_SIZE);
+ if(Math.abs(job.item.cx-pcx)>CHUNK_RADIUS||Math.abs(job.item.cz-pcz)>CHUNK_RADIUS){
+  chunkGenerationPending.delete(ck);
+  return;
+ }
+ const terrainData={
+  chunkSize:data.chunkSize,dimension:data.dimension,worldSeed:data.worldSeed,
+  heights:data.heights,biomeIndices:data.biomeIndices,
+  islandMask:data.islandMask,islandTop:data.islandTop,islandBottom:data.islandBottom,
+  islandEdge:data.islandEdge,islandCentral:data.islandCentral
+ };
+ // Queue vegetation planning before committing the chunk; this keeps the
+ // expensive canopy expansion off the render thread. Fallback preserves old path.
+ if(bmQueueVegetationPlan(job.item,terrainData))return;
+ chunkGenerationPending.delete(ck);
+ bmCommitGeneratedChunk(job.item,terrainData);
+}
+function bmHandleTerrainWorkerError(event){
+ const job=bmTerrainWorkerJob;
+ bmTerrainWorkerJob=null;bmTerrainWorkerBusy=false;bmTerrainWorkerStarting=false;
+ bmTerrainWorkerReady=false;bmTerrainWorkerDisabled=true;
+ try{bmTerrainWorker?.terminate();}catch(_){}
+ bmTerrainWorker=null;
+ bmReportCoreError('terrain-worker-failed',new Error(event&&event.message||'Terrain worker failed'));
+ if(job){
+  const ck=chunkKey(job.item.cx,job.item.cz);chunkGenerationPending.delete(ck);
+  if(!chunks.has(ck))bmCommitGeneratedChunk(job.item,null);
+ }
+}
+
 const chunkGenerationQueue=[];
 const chunkGenerationPending=new Set();
 const bmChunkGenerationRetries=new Map();
 const bmChunkMeshRetries=new Map();
 const BM_CHUNK_MAX_RETRIES=3;
 const lodTerrainMaterial=new THREE.MeshBasicMaterial({vertexColors:true,fog:true});
-function generateLodChunk(cx,cz){
+// Worker 6 prepares distant LOD terrain geometry. It runs only when nearby
+// generation/meshing queues are quiet, keeping critical player work ahead of scenery.
+let bmLodWorker=null,bmLodWorkerDisabled=false,bmLodWorkerStarting=false,bmLodWorkerReady=false;
+let bmLodWorkerBusy=false,bmLodWorkerJob=null,bmLodWorkerSeq=0;
+const bmLodWorkerQueue=[];
+function bmCreateLodWorkerConfig(){
+ const copy={};for(const name of BIOME_LIST)copy[name]=BIOMES[name];
+ return {worldSeed:WORLD_SEED,worldSize:WORLD_SIZE,worldBottom:WORLD_BOTTOM,worldCenter:WORLD_CENTER,
+  biomeSize:BIOME_SIZE,biomeTransitionWidth:BIOME_TRANSITION_WIDTH,oceanGrid:OCEAN_GRID,pondGrid:POND_GRID,
+  biomeList:BIOME_LIST,biomes:copy,biomeOverrides:bmBiomeOverrides||{},
+  eclipseBiome:ECLIPSE_BIOME,oceanBiome:OCEAN_BIOME,chunkSize:CHUNK_SIZE};
+}
+function bmEnsureLodWorker(){
+ if(bmLodWorkerDisabled)return false;
+ if(bmLodWorkerReady&&bmLodWorker)return true;
+ if(bmLodWorkerStarting)return null;
+ if(typeof Worker==='undefined'){bmLodWorkerDisabled=true;return false;}
+ try{
+  bmLodWorkerStarting=true;
+  bmLodWorker=new Worker(new URL('workers/distant-lod.worker.js',document.baseURI));
+  bmLodWorker.onmessage=bmHandleLodWorkerMessage;bmLodWorker.onerror=bmHandleLodWorkerError;
+  bmLodWorker.postMessage({type:'init',config:bmCreateLodWorkerConfig()});
+  return null;
+ }catch(error){
+  bmLodWorkerStarting=false;bmLodWorkerDisabled=true;try{bmLodWorker?.terminate();}catch(_){}bmLodWorker=null;
+  bmReportCoreError('distant-lod-worker-unavailable',error);return false;
+ }
+}
+function bmCreateLodDynamicWaterSnapshot(cx,cz){
+ const x0=cx*CHUNK_SIZE,z0=cz*CHUNK_SIZE,out=[];
+ for(const [keyValue,top] of bmFluidColumns){
+  const p=keyValue.split(',').map(Number);if(p.length!==2||!p.every(Number.isFinite))continue;
+  if(p[0]>=x0-1&&p[0]<=x0+CHUNK_SIZE&&p[1]>=z0-1&&p[1]<=z0+CHUNK_SIZE)out.push([p[0],p[1],top]);
+ }
+ return out;
+}
+function bmLodSurfaceColors(){
+ const colors={};for(const [id,meta] of Object.entries(ITEM_META||{}))if(meta&&typeof meta.color==='string')colors[id]=meta.color;
+ return colors;
+}
+function bmQueueLodWorkerJob(item){
+ const status=bmEnsureLodWorker();if(status===false)return false;
+ const ck=chunkKey(item.cx,item.cz);
+ if(bmLodWorkerJob&&bmLodWorkerJob.chunkKey===ck)return true;
+ if(bmLodWorkerQueue.some(q=>chunkKey(q.cx,q.cz)===ck))return true;
+ bmLodWorkerQueue.push({...item});chunkGenerationPending.add(ck);
+ bmPumpLodWorkerQueue();return true;
+}
+function bmPumpLodWorkerQueue(){
+ if(!bmLodWorkerReady||!bmLodWorker||bmLodWorkerBusy||bmLodWorkerDisabled||!bmLodWorkerQueue.length)return;
+ // Do not spend CPU on distant scenery while nearby chunks or meshes are waiting.
+ const hasNearGeneration=chunkGenerationQueue.some(q=>Math.max(Math.abs(q.cx-Math.floor(player.x/CHUNK_SIZE)),Math.abs(q.cz-Math.floor(player.z/CHUNK_SIZE)))<=CHUNK_DETAIL_RADIUS);
+ if(hasNearGeneration||meshBuildQueue.length||bmTerrainWorkerBusy||bmChunkFaceWorkerBusy||bmChunkGeometryWorkerBusy||bmVegetationWorkerBusy||bmBlockUpdateWorkerBusy)return;
+ const pcx=Math.floor(player.x/CHUNK_SIZE),pcz=Math.floor(player.z/CHUNK_SIZE);
+ for(let i=bmLodWorkerQueue.length-1;i>=0;i--){
+  const q=bmLodWorkerQueue[i],ck=chunkKey(q.cx,q.cz);
+  if(Math.abs(q.cx-pcx)>CHUNK_RADIUS||Math.abs(q.cz-pcz)>CHUNK_RADIUS||chunks.has(ck)){
+   bmLodWorkerQueue.splice(i,1);chunkGenerationPending.delete(ck);
+  }
+ }
+ if(!bmLodWorkerQueue.length)return;
+ bmLodWorkerQueue.sort((a,b)=>bmChunkPriority(a,pcx,pcz)-bmChunkPriority(b,pcx,pcz));
+ const item=bmLodWorkerQueue.shift(),ck=chunkKey(item.cx,item.cz);
+ if(chunks.has(ck)){chunkGenerationPending.delete(ck);bmPumpLodWorkerQueue();return;}
+ const id=++bmLodWorkerSeq,dimension=bmCurrentTerrainDimension();
+ bmLodWorkerJob={id,item:{...item},chunkKey:ck,dimension,worldSeed:WORLD_SEED};bmLodWorkerBusy=true;
+ try{
+  bmLodWorker.postMessage({type:'build-lod',jobId:id,cx:item.cx,cz:item.cz,chunkSize:CHUNK_SIZE,
+   dimension,worldSeed:WORLD_SEED,biomeOverrides:bmBiomeOverrides||{},surfaceColors:bmLodSurfaceColors(),waterColor:'#168bd8',fallbackColor:'#659e45',
+   dynamicWater:bmCreateLodDynamicWaterSnapshot(item.cx,item.cz)});
+ }catch(error){
+  bmLodWorkerBusy=false;bmLodWorkerJob=null;bmDisableLodWorker(error,item);
+ }
+}
+function bmDisableLodWorker(error,activeItem=null){
+ bmLodWorkerDisabled=true;bmLodWorkerReady=false;bmLodWorkerStarting=false;bmLodWorkerBusy=false;bmLodWorkerJob=null;
+ try{bmLodWorker?.terminate();}catch(_){}bmLodWorker=null;
+ bmReportCoreError('distant-lod-worker-failed',error);
+ const queued=[];if(activeItem)queued.push(activeItem);while(bmLodWorkerQueue.length)queued.push(bmLodWorkerQueue.shift());
+ for(const item of queued){const ck=chunkKey(item.cx,item.cz);chunkGenerationPending.delete(ck);if(!chunks.has(ck))chunkGenerationQueue.push({...item,retry:0});}
+}
+function bmHandleLodWorkerMessage(event){
+ const data=event.data||{};
+ if(data.type==='ready'){bmLodWorkerStarting=false;bmLodWorkerReady=true;bmPumpLodWorkerQueue();return;}
+ if(data.type==='init-error'){bmDisableLodWorker(new Error(data.error||'Distant LOD worker initialisation failed'));return;}
+ const job=bmLodWorkerJob;if(!job||data.jobId!==job.id)return;
+ bmLodWorkerJob=null;bmLodWorkerBusy=false;
+ const ck=job.chunkKey;
+ const valid=data.type==='lod-geometry'&&data.cx===job.item.cx&&data.cz===job.item.cz&&
+  data.chunkSize===CHUNK_SIZE&&data.dimension===job.dimension&&data.worldSeed===job.worldSeed&&
+  Number.isInteger(data.vertexCount)&&data.vertexCount>=0&&data.positions&&data.positions.length===data.vertexCount*3&&
+  data.colors&&data.colors.length===data.vertexCount*3;
+ if(!valid){bmDisableLodWorker(new Error(data.error||'Invalid distant LOD geometry result'),job.item);return;}
+ chunkGenerationPending.delete(ck);
+ if(WORLD_SEED!==job.worldSeed||bmCurrentTerrainDimension()!==job.dimension){bmPumpLodWorkerQueue();return;}
+ const pcx=Math.floor(player.x/CHUNK_SIZE),pcz=Math.floor(player.z/CHUNK_SIZE);
+ const distance=Math.max(Math.abs(job.item.cx-pcx),Math.abs(job.item.cz-pcz));
+ if(distance>CHUNK_RADIUS){bmPumpLodWorkerQueue();return;}
+ if(distance<=CHUNK_DETAIL_RADIUS){
+  if(!chunks.has(ck)&&!chunkGenerationPending.has(ck)){chunkGenerationPending.add(ck);chunkGenerationQueue.unshift({cx:job.item.cx,cz:job.item.cz,retry:0});}
+ }else if(!chunks.has(ck)){
+  try{generateLodChunk(job.item.cx,job.item.cz,{positions:data.positions,colors:data.colors,dimension:data.dimension,worldSeed:data.worldSeed});bmChunkGenerationRetries.delete(ck);}
+  catch(error){if(!bmRetryChunkGeneration(job.item,error))bmReportCoreError('lod-generation-failed',error,{cx:job.item.cx,cz:job.item.cz});}
+ }
+ bmPumpLodWorkerQueue();
+}
+function bmHandleLodWorkerError(event){
+ const item=bmLodWorkerJob?.item||null;
+ bmDisableLodWorker(new Error(event&&event.message||'Distant LOD worker crashed'),item);
+}
+function generateLodChunk(cx,cz,lodData=null){
  const ck=chunkKey(cx,cz);if(chunks.has(ck))return chunks.get(ck);
  const chunk={cx,cz,key:ck,voxelKeys:[],meshes:[],lodOnly:true,meshReady:true};
- const positions=[],colors=[];
+ const prepared=!!(lodData&&lodData.dimension===bmCurrentTerrainDimension()&&lodData.worldSeed===WORLD_SEED&&
+  lodData.positions&&lodData.colors&&lodData.positions.length===lodData.colors.length&&lodData.positions.length%3===0);
+ const positions=prepared?Array.from(lodData.positions):[],colors=prepared?Array.from(lodData.colors):[];
  const x0=cx*CHUNK_SIZE,z0=cz*CHUNK_SIZE;
- // Sample a one-column halo once. The previous renderer recalculated neighbour
- // heights several times per surface cell and used the wrong axis for skirts.
- const sampleWidth=CHUNK_SIZE+2,heights=new Float32Array(sampleWidth*sampleWidth),water=new Float32Array(sampleWidth*sampleWidth);
+ let heights=null,water=null,sampleWidth=CHUNK_SIZE+2;
  const sampleIndex=(x,z)=>(x-(x0-1))*sampleWidth+(z-(z0-1));
- for(let x=x0-1;x<=x0+CHUNK_SIZE;x++)for(let z=z0-1;z<=z0+CHUNK_SIZE;z++){
-  const idx=sampleIndex(x,z),ws=waterSurfaceAt(x+.5,z+.5);
-  water[idx]=ws===null?NaN:ws+.025;
-  heights[idx]=Number.isFinite(water[idx])?water[idx]:surfaceHeight(x,z);
+ let heightAt=null;
+ if(!prepared){
+  // Synchronous compatibility path if Worker 6 is unavailable.
+  heights=new Float32Array(sampleWidth*sampleWidth);water=new Float32Array(sampleWidth*sampleWidth);
+  for(let x=x0-1;x<=x0+CHUNK_SIZE;x++)for(let z=z0-1;z<=z0+CHUNK_SIZE;z++){
+   const idx=sampleIndex(x,z),ws=waterSurfaceAt(x+.5,z+.5);
+   water[idx]=ws===null?NaN:ws+.025;
+   const dynamic=bmFluidColumns.get(`${x},${z}`);
+   if(dynamic!==undefined)water[idx]=dynamic;
+   heights[idx]=Number.isFinite(water[idx])?water[idx]:surfaceHeight(x,z);
+  }
+  heightAt=(x,z)=>heights[sampleIndex(x,z)];
  }
- const heightAt=(x,z)=>heights[sampleIndex(x,z)];
  const palette=new Map();
  const pushColor=(hex,shade=1)=>{
   let c=palette.get(hex);if(!c){const t=new THREE.Color(hex);c=[t.r,t.g,t.b];palette.set(hex,c);}
@@ -5605,17 +6293,19 @@ function generateLodChunk(cx,cz){
   const al=[a[0],ny,a[2]],bl=[b[0],ny,b[2]];
   emit([a,b,bl,a,bl,al],hex,.76);
  };
- for(let x=x0;x<x0+CHUNK_SIZE;x++)for(let z=z0;z<z0+CHUNK_SIZE;z++){
-  if(x<0||z<0||x>=WORLD_SIZE||z>=WORLD_SIZE)continue;
-  const biome=biomeAt(x,z),ws=water[sampleIndex(x,z)],y=heightAt(x,z);
-  if(isEclipseDimension()&&y<0)continue;
-  const hex=Number.isFinite(ws)?'#168bd8':(ITEM_META[biome.surface]?.color||'#659e45');
-  const a=[x,y,z],b=[x,y,z+1],c=[x+1,y,z+1],d=[x+1,y,z];
-  emit([a,b,c,a,c,d],hex,1);
-  side(x,z,'north',y,heightAt(x,z-1),hex);
-  side(x,z,'south',y,heightAt(x,z+1),hex);
-  side(x,z,'west',y,heightAt(x-1,z),hex);
-  side(x,z,'east',y,heightAt(x+1,z),hex);
+ if(!prepared){
+  for(let x=x0;x<x0+CHUNK_SIZE;x++)for(let z=z0;z<z0+CHUNK_SIZE;z++){
+   if(x<0||z<0||x>=WORLD_SIZE||z>=WORLD_SIZE)continue;
+   const biome=biomeAt(x,z),ws=water[sampleIndex(x,z)],y=heightAt(x,z);
+   if(isEclipseDimension()&&y<0)continue;
+   const hex=Number.isFinite(ws)?'#168bd8':(ITEM_META[biome.surface]?.color||'#659e45');
+   const a=[x,y,z],b=[x,y,z+1],c=[x+1,y,z+1],d=[x+1,y,z];
+   emit([a,b,c,a,c,d],hex,1);
+   side(x,z,'north',y,heightAt(x,z-1),hex);
+   side(x,z,'south',y,heightAt(x,z+1),hex);
+   side(x,z,'west',y,heightAt(x-1,z),hex);
+   side(x,z,'east',y,heightAt(x+1,z),hex);
+  }
  }
  // Preserve distant tree silhouettes when full voxel chunks are demoted to LOD.
  // Emit only the portion owned by this chunk, so adjacent tiles do not duplicate trees.
@@ -5675,8 +6365,7 @@ function generateLodChunk(cx,cz){
  const mesh=new THREE.Mesh(geo,lodTerrainMaterial);mesh.frustumCulled=true;mesh.castShadow=false;mesh.receiveShadow=false;scene.add(mesh);chunk.meshes.push(mesh);chunks.set(ck,chunk);return chunk;
 }
 function queueChunkMesh(chunkKeyValue){
- const existing=chunks.get(chunkKeyValue);if(existing&&existing.lodOnly)return;
- if(!meshBuildPending.has(chunkKeyValue)){meshBuildPending.add(chunkKeyValue);meshBuildQueue.push(chunkKeyValue);}
+ bmEnqueueChunkMesh(chunkKeyValue,true);
 }
 function bmRetryChunkGeneration(item,error){
  const ck=chunkKey(item.cx,item.cz),attempt=(bmChunkGenerationRetries.get(ck)||0)+1;
@@ -5732,22 +6421,20 @@ function processChunkGenerationQueue(limit=1){
   const dx=Math.abs(item.cx-pcx),dz=Math.abs(item.cz-pcz);
   if(dx>CHUNK_RADIUS||dz>CHUNK_RADIUS)continue;
   if(Math.max(dx,dz)>CHUNK_DETAIL_RADIUS){
-   try{generateLodChunk(item.cx,item.cz);bmChunkGenerationRetries.delete(ck);}catch(error){const partial=chunks.get(ck);if(partial){for(const mesh of partial.meshes||[]){try{scene.remove(mesh);mesh.geometry?.dispose?.();}catch(_){}}chunks.delete(ck);}if(!bmRetryChunkGeneration(item,error))bmReportCoreError('lod-generation-failed',error,{cx:item.cx,cz:item.cz,retries:BM_CHUNK_MAX_RETRIES});}
+   if(bmQueueLodWorkerJob(item))continue;
+   try{generateLodChunk(item.cx,item.cz);bmChunkGenerationRetries.delete(ck);}catch(error){const partial=chunks.get(ck);if(partial){for(const mesh of partial.meshes||[]){scene.remove(mesh);mesh.geometry?.dispose?.();}chunks.delete(ck);}if(!bmRetryChunkGeneration(item,error))bmReportCoreError('lod-generation-failed',error,{cx:item.cx,cz:item.cz,retries:BM_CHUNK_MAX_RETRIES});}
    continue;
   }
-  let chunk=null;
-  try{
-   chunk=generateChunk(item.cx,item.cz);
-   bmChunkGenerationRetries.delete(ck);
-   if(!chunk||!Array.isArray(chunk.voxelKeys))throw new Error('Chunk generator returned an invalid chunk');
-   queueChunkMesh(chunk.key);
-   queueChunkMesh(chunkKey(item.cx-1,item.cz));queueChunkMesh(chunkKey(item.cx+1,item.cz));
-   queueChunkMesh(chunkKey(item.cx,item.cz-1));queueChunkMesh(chunkKey(item.cx,item.cz+1));
-  }catch(error){
-   chunk=chunk||chunks.get(ck)||null;
-   if(chunk){for(const voxelKey of chunk.voxelKeys||[])voxelMap.delete(voxelKey);for(const mesh of chunk.meshes||[]){try{scene.remove(mesh);mesh.geometry?.dispose?.();}catch(_){}}if(chunk.waterMesh){try{scene.remove(chunk.waterMesh);chunk.waterMesh.geometry?.dispose?.();}catch(_){}}chunks.delete(ck);}
-   if(!bmRetryChunkGeneration(item,error))bmReportCoreError('chunk-generation-failed',error,{cx:item.cx,cz:item.cz,retries:BM_CHUNK_MAX_RETRIES});
+  const workerStatus=bmQueueTerrainWorkerJob(item);
+  if(workerStatus===true)continue;
+  if(workerStatus===null){
+   chunkGenerationPending.add(ck);
+   chunkGenerationQueue.unshift(item);
+   break;
   }
+  // Worker unavailable/dispatch failed: preserve the original synchronous
+  // generator as a compatibility fallback.
+  bmCommitGeneratedChunk(item,null);
  }
 }
 function processMeshBuildQueue(limit=1){
@@ -5759,47 +6446,72 @@ function processMeshBuildQueue(limit=1){
   return (da-(da?(ax*fx+az*fz)/da*.32:0))-(db-(db?(bx*fx+bz*fz)/db*.32:0));
  });
  for(let i=0;i<limit&&meshBuildQueue.length;i++){
+  if(bmChunkFaceWorkerBusy)break;
   const ck=meshBuildQueue.shift();meshBuildPending.delete(ck);
-  const chunk=chunks.get(ck);if(chunk){try{buildChunkMesh(chunk);bmChunkMeshRetries.delete(ck);}catch(error){chunk.meshReady=false;if(!bmRetryChunkMesh(chunk,error))bmReportCoreError('chunk-mesh-failed',error,{chunk:ck,retries:BM_CHUNK_MAX_RETRIES});}}
+  const chunk=chunks.get(ck);if(!chunk)continue;
+  if(bmEnsureChunkFaceWorker()){
+   try{
+    const snapshot=bmCreateChunkFaceSnapshot(chunk),jobId=++bmChunkFaceWorkerSeq;
+    bmChunkFaceWorkerJob={id:jobId,chunkKey:ck,revision:chunk._meshRevision||0};
+    bmChunkFaceWorkerBusy=true;
+    bmChunkFaceWorker.postMessage({
+     jobId,count:snapshot.count,coords:snapshot.coords,flags:snapshot.flags,
+     externalCoords:snapshot.externalCoords,externalFlags:snapshot.externalFlags
+    },[snapshot.coords.buffer,snapshot.flags.buffer,snapshot.externalCoords.buffer,snapshot.externalFlags.buffer]);
+    continue;
+   }catch(error){
+    bmChunkFaceWorkerJob=null;bmChunkFaceWorkerBusy=false;bmChunkFaceWorkerDisabled=true;
+    try{bmChunkFaceWorker?.terminate();}catch(_){}
+    bmChunkFaceWorker=null;
+    bmReportCoreError('chunk-face-worker-dispatch',error,{chunk:ck});
+   }
+  }
+  bmRunChunkMeshBuild(chunk,null);
  }
  const loading=document.querySelector('#loadingScreen');
  if(loading&&loading.classList.contains('visible')){
-  const remaining=chunkGenerationQueue.length+meshBuildQueue.length;
+  const remaining=chunkGenerationQueue.length+meshBuildQueue.length+(bmChunkFaceWorkerJob?1:0)+(bmTerrainWorkerJob?1:0);
   const fill=document.querySelector('#loadingFill'),detail=document.querySelector('#loadingDetail');
   const pcx=Math.floor(player.x/CHUNK_SIZE),pcz=Math.floor(player.z/CHUNK_SIZE);
   // The player only needs the near-field detailed 3×3 (or configured detail
   // radius) to begin safely. Do not make the first playable frame wait for all
   // 81 visible chunks: distant LOD terrain continues streaming in the render loop.
-  let expectedSpawnChunks=0,readySpawnChunks=0;
-  const chunksPerAxis=WORLD_SIZE/CHUNK_SIZE;
-  for(let dx=-CHUNK_DETAIL_RADIUS;dx<=CHUNK_DETAIL_RADIUS;dx++)for(let dz=-CHUNK_DETAIL_RADIUS;dz<=CHUNK_DETAIL_RADIUS;dz++){
-   const cx=pcx+dx,cz=pcz+dz;
-   // World-edge spawn areas legitimately contain fewer than nine chunks.
-   if(cx<0||cz<0||cx>=chunksPerAxis||cz>=chunksPerAxis)continue;
-   expectedSpawnChunks++;
-   const ch=chunks.get(chunkKey(cx,cz));
-   if(ch&&!ch.lodOnly&&ch.meshReady)readySpawnChunks++;
-  }
-  const spawnReady=expectedSpawnChunks>0&&readySpawnChunks===expectedSpawnChunks;
-  const progress=Math.min(95,readySpawnChunks/Math.max(1,expectedSpawnChunks)*95);
+  // Progressive entry: only the player's current centre chunk must be fully
+  // generated and meshed before gameplay begins. Neighbouring chunks remain in
+  // the normal priority queues and stream in while the player is playing.
+  // This avoids making the player wait for a complete 3×3 ring on slow phones.
+  const centreKey=chunkKey(pcx,pcz);
+  const centreChunk=chunks.get(centreKey);
+  const spawnReady=!!(centreChunk&&!centreChunk.lodOnly&&centreChunk.meshReady);
+  const nearbyReady=(()=>{
+   let expected=0,ready=0;
+   const chunksPerAxis=WORLD_SIZE/CHUNK_SIZE;
+   for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+    const cx=pcx+dx,cz=pcz+dz;
+    if(cx<0||cz<0||cx>=chunksPerAxis||cz>=chunksPerAxis)continue;
+    expected++;
+    const ch=chunks.get(chunkKey(cx,cz));
+    if(ch&&!ch.lodOnly&&ch.meshReady)ready++;
+   }
+   return {expected,ready};
+  })();
+  const progress=spawnReady?100:Math.min(94,nearbyReady.ready/Math.max(1,nearbyReady.expected)*94);
   if(fill)fill.style.width=progress+'%';
   if(detail)detail.textContent=spawnReady
-   ?(remaining?`Nearby terrain ready · streaming ${remaining} surrounding tasks`:'Checking world state…')
-   :chunkGenerationQueue.length?`Generating nearby terrain · ${chunkGenerationQueue.length} queued`:meshBuildQueue.length?`Finishing nearby terrain meshes · ${meshBuildQueue.length} queued`:'Checking spawn area…';
+   ?(remaining?`World ready · loading ${remaining} surrounding tasks in background`:'World ready')
+   :chunkGenerationQueue.length?`Preparing your starting area · ${chunkGenerationQueue.length} queued`:meshBuildQueue.length?`Finishing starting terrain · ${meshBuildQueue.length} queued`:bmChunkFaceWorkerJob?'Preparing starting mesh…':bmTerrainWorkerJob?'Preparing terrain columns…':'Preparing starting chunk…';
   if(!remaining&&!spawnReady){
-   for(let dx=-CHUNK_DETAIL_RADIUS;dx<=CHUNK_DETAIL_RADIUS;dx++)for(let dz=-CHUNK_DETAIL_RADIUS;dz<=CHUNK_DETAIL_RADIUS;dz++){
-    const cx=pcx+dx,cz=pcz+dz,ck=chunkKey(cx,cz),ch=chunks.get(ck);
-    if(!ch&&!chunkGenerationPending.has(ck)){chunkGenerationPending.add(ck);chunkGenerationQueue.push({cx,cz,retry:0});}
-    else if(ch&&!ch.lodOnly&&!ch.meshReady&&!meshBuildPending.has(ck))queueChunkMesh(ck);
-   }
-   if(detail)detail.textContent='Recovering nearby terrain…';
+   if(!centreChunk&&!chunkGenerationPending.has(centreKey)){chunkGenerationPending.add(centreKey);chunkGenerationQueue.unshift({cx:pcx,cz:pcz,retry:0});}
+   else if(centreChunk&&!centreChunk.lodOnly&&!centreChunk.meshReady&&!meshBuildPending.has(centreKey))queueChunkMesh(centreKey);
+   if(detail)detail.textContent='Preparing starting chunk…';
   }
   if(spawnReady){
    if(fill)fill.style.width='100%';
-   if(detail)detail.textContent='Nearby terrain ready · surroundings continue loading';
+   if(detail)detail.textContent=remaining?`World ready · ${nearbyReady.ready}/${nearbyReady.expected} nearby chunks ready; others loading`: 'World ready';
    loading.classList.remove('visible');
   }
  }
+ bmPumpLodWorkerQueue();
 }
 function updateChunks(force=false){
  const pcx=Math.floor(player.x/CHUNK_SIZE),pcz=Math.floor(player.z/CHUNK_SIZE),needed=[];
@@ -5841,10 +6553,127 @@ function updateChunks(force=false){
  if(force)for(const chunk of chunks.values())queueChunkMesh(chunk.key);
  const countNode=document.querySelector('#chunkCount');if(countNode&&countNode.textContent!==String(chunks.size))countNode.textContent=chunks.size;
 }
-function rebuildTouched(x,y,z){
- const cx=Math.floor(x/CHUNK_SIZE),cz=Math.floor(z/CHUNK_SIZE);
- const affected=[chunkKey(cx,cz),chunkKey(cx-1,cz),chunkKey(cx+1,cz),chunkKey(cx,cz-1),chunkKey(cx,cz+1)];
+// Worker 5 coalesces block edits and calculates the exact chunk meshes affected.
+// Interior edits touch one chunk; adjacent chunks are remeshed only at x/z edges.
+let bmBlockUpdateWorker=null,bmBlockUpdateWorkerDisabled=false,bmBlockUpdateWorkerBusy=false;
+let bmBlockUpdateWorkerJob=null,bmBlockUpdateWorkerSeq=0,bmBlockUpdateFlushScheduled=false;
+const bmPendingBlockUpdates=new Map();
+function bmEnsureBlockUpdateWorker(){
+ if(bmBlockUpdateWorkerDisabled)return false;
+ if(bmBlockUpdateWorker)return true;
+ if(typeof Worker==='undefined'){bmBlockUpdateWorkerDisabled=true;return false;}
+ try{
+  bmBlockUpdateWorker=new Worker(new URL('workers/block-update.worker.js',document.baseURI));
+  bmBlockUpdateWorker.onmessage=bmHandleBlockUpdateWorkerMessage;
+  bmBlockUpdateWorker.onerror=bmHandleBlockUpdateWorkerError;
+  return true;
+ }catch(error){
+  bmBlockUpdateWorkerDisabled=true;
+  bmReportCoreError('block-update-worker-unavailable',error);
+  return false;
+ }
+}
+function bmCurrentBlockUpdateDimension(){
+ return typeof bmCurrentTerrainDimension==='function'?bmCurrentTerrainDimension():(isEclipseDimension()?'eclipse':isSkylandsDimension()?'skylands':'overworld');
+}
+function bmResolveBlockUpdatePlan(updates,chunkSize=CHUNK_SIZE,worldSize=WORLD_SIZE){
+ const affected=new Set(),worldChunks=Math.floor(worldSize/chunkSize);
+ const add=(cx,cz)=>{if(cx>=0&&cz>=0&&cx<worldChunks&&cz<worldChunks)affected.add(chunkKey(cx,cz));};
+ for(const edit of updates){
+  if(!edit||!Number.isSafeInteger(edit.x)||!Number.isSafeInteger(edit.y)||!Number.isSafeInteger(edit.z))continue;
+  const {x,z}=edit;if(x<0||z<0||x>=worldSize||z>=worldSize)continue;
+  const cx=Math.floor(x/chunkSize),cz=Math.floor(z/chunkSize),lx=x-cx*chunkSize,lz=z-cz*chunkSize;
+  add(cx,cz);
+  if(lx===0)add(cx-1,cz);
+  if(lx===chunkSize-1)add(cx+1,cz);
+  if(lz===0)add(cx,cz-1);
+  if(lz===chunkSize-1)add(cx,cz+1);
+ }
+ return affected;
+}
+function bmCommitBlockUpdatePlan(affected){
  for(const ck of affected)if(chunks.has(ck))queueChunkMesh(ck);
+}
+function bmTakeBlockUpdateBatch(maxCount=1024){
+ const context={dimension:bmCurrentBlockUpdateDimension(),worldSeed:WORLD_SEED},updates=[];
+ for(const [id,edit] of bmPendingBlockUpdates){
+  if(edit.dimension!==context.dimension||edit.worldSeed!==context.worldSeed){bmPendingBlockUpdates.delete(id);continue;}
+  updates.push({x:edit.x,y:edit.y,z:edit.z});
+  bmPendingBlockUpdates.delete(id);
+  if(updates.length>=maxCount)break;
+ }
+ return {context,updates};
+}
+function bmScheduleBlockUpdateFlush(){
+ if(bmBlockUpdateFlushScheduled||bmBlockUpdateWorkerBusy||!bmPendingBlockUpdates.size)return;
+ bmBlockUpdateFlushScheduled=true;
+ const schedule=typeof queueMicrotask==='function'?queueMicrotask:(fn)=>setTimeout(fn,0);
+ schedule(()=>{bmBlockUpdateFlushScheduled=false;bmFlushBlockUpdateBatch();});
+}
+function bmFlushBlockUpdateBatch(){
+ if(bmBlockUpdateWorkerBusy||!bmPendingBlockUpdates.size)return;
+ const batch=bmTakeBlockUpdateBatch();
+ if(!batch.updates.length){if(bmPendingBlockUpdates.size)bmScheduleBlockUpdateFlush();return;}
+ if(!bmEnsureBlockUpdateWorker()){
+  bmCommitBlockUpdatePlan(bmResolveBlockUpdatePlan(batch.updates));
+  if(bmPendingBlockUpdates.size)bmScheduleBlockUpdateFlush();
+  return;
+ }
+ const jobId=++bmBlockUpdateWorkerSeq;
+ bmBlockUpdateWorkerJob={id:jobId,...batch};
+ bmBlockUpdateWorkerBusy=true;
+ try{
+  bmBlockUpdateWorker.postMessage({type:'plan-block-updates',jobId,
+   dimension:batch.context.dimension,worldSeed:batch.context.worldSeed,
+   chunkSize:CHUNK_SIZE,worldSize:WORLD_SIZE,updates:batch.updates});
+ }catch(error){
+  const job=bmBlockUpdateWorkerJob;bmBlockUpdateWorkerJob=null;bmBlockUpdateWorkerBusy=false;
+  bmDisableBlockUpdateWorker(error);
+  if(job&&job.context.dimension===bmCurrentBlockUpdateDimension()&&job.context.worldSeed===WORLD_SEED)
+   bmCommitBlockUpdatePlan(bmResolveBlockUpdatePlan(job.updates));
+  if(bmPendingBlockUpdates.size)bmScheduleBlockUpdateFlush();
+ }
+}
+function bmDisableBlockUpdateWorker(error){
+ bmBlockUpdateWorkerDisabled=true;
+ try{bmBlockUpdateWorker?.terminate();}catch(_){}
+ bmBlockUpdateWorker=null;bmBlockUpdateWorkerBusy=false;
+ bmReportCoreError('block-update-worker-failed',error);
+}
+function bmHandleBlockUpdateWorkerMessage(event){
+ const data=event.data||{},job=bmBlockUpdateWorkerJob;
+ if(!job||data.jobId!==job.id)return;
+ bmBlockUpdateWorkerJob=null;bmBlockUpdateWorkerBusy=false;
+ const contextStillCurrent=job.context.dimension===bmCurrentBlockUpdateDimension()&&job.context.worldSeed===WORLD_SEED;
+ if(contextStillCurrent){
+  if(data.type==='block-update-plan'&&data.dimension===job.context.dimension&&data.worldSeed===job.context.worldSeed&&
+     Array.isArray(data.affectedChunks)&&data.affectedChunks.length<=job.updates.length*5){
+   bmCommitBlockUpdatePlan(data.affectedChunks);
+  }else{
+   bmReportCoreError('block-update-worker-result',new Error(data.error||'Invalid block-update plan'));
+   bmCommitBlockUpdatePlan(bmResolveBlockUpdatePlan(job.updates));
+  }
+ }
+ if(bmPendingBlockUpdates.size)bmScheduleBlockUpdateFlush();
+}
+function bmHandleBlockUpdateWorkerError(event){
+ const job=bmBlockUpdateWorkerJob;bmBlockUpdateWorkerJob=null;
+ bmDisableBlockUpdateWorker(new Error(event&&event.message||'Block-update worker crashed'));
+ if(job&&job.context.dimension===bmCurrentBlockUpdateDimension()&&job.context.worldSeed===WORLD_SEED)
+  bmCommitBlockUpdatePlan(bmResolveBlockUpdatePlan(job.updates));
+ if(bmPendingBlockUpdates.size)bmScheduleBlockUpdateFlush();
+}
+function bmQueueBlockMeshUpdate(x,y,z){
+ if(!Number.isSafeInteger(x)||!Number.isSafeInteger(y)||!Number.isSafeInteger(z))return;
+ const dimension=bmCurrentBlockUpdateDimension(),worldSeed=WORLD_SEED;
+ const id=dimension+'|'+worldSeed+'|'+x+','+y+','+z;
+ bmPendingBlockUpdates.set(id,{x,y,z,dimension,worldSeed});
+ // Bound memory if a large structure or fluid operation emits many updates.
+ if(bmPendingBlockUpdates.size>8192)bmFlushBlockUpdateBatch();
+ else bmScheduleBlockUpdateFlush();
+}
+function rebuildTouched(x,y,z){
+ bmQueueBlockMeshUpdate(x,y,z);
 }
 function setBlock(x,y,z,type){
  if(!Number.isInteger(x)||!Number.isInteger(y)||!Number.isInteger(z)||typeof type!=='string'||!type.trim())return false;
