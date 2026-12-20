@@ -5,11 +5,11 @@ html = (ROOT / 'app/src/main/assets/index.html').read_text(encoding='utf-8')
 gradle = (ROOT / 'app/build.gradle.kts').read_text(encoding='utf-8')
 
 checks = {
-    'release version is 5.101.12 / code 51022': 'versionName = "5.101.12"' in gradle and 'versionCode = 51022' in gradle,
-    'startup readiness is based on detailed near-field chunks': 'let expectedSpawnChunks=0,readySpawnChunks=0;' in html and 'const spawnReady=expectedSpawnChunks>0&&readySpawnChunks===expectedSpawnChunks;' in html,
+    'release version is 5.101.19 / code 51029': 'versionName = "5.101.19"' in gradle and 'versionCode = 51029' in gradle,
+    'startup readiness requires only the current centre chunk': 'const centreKey=chunkKey(pcx,pcz);' in html and 'const spawnReady=!!(centreChunk&&!centreChunk.lodOnly&&centreChunk.meshReady);' in html,
     'near-field readiness skips out-of-world chunk coordinates': 'if(cx<0||cz<0||cx>=chunksPerAxis||cz>=chunksPerAxis)continue;' in html,
-    'loading overlay can close while outer streaming tasks remain': 'if(spawnReady){' in html and 'loading.classList.remove(\'visible\')' in html,
-    'near-field recovery remains available': 'if(!remaining&&!spawnReady){' in html and 'Recovering nearby terrain…' in html,
+    'loading overlay closes while surrounding chunks stream in background': 'World ready · loading' in html and 'loading.classList.remove(\'visible\')' in html,
+    'centre-chunk recovery remains available': 'if(!remaining&&!spawnReady){' in html and 'Preparing starting chunk…' in html and 'chunkGenerationQueue.unshift({cx:pcx,cz:pcz,retry:0})' in html,
     'crafting quantity is finite integer in 1..999': 'Math.max(1,Math.min(999,Math.floor(parsed)))' in html and 'const target=Math.min(999,Math.floor(requested));' in html,
     'MAX crafting remains supported': 'quantity===Infinity?999:Number(quantity)' in html and "textContent='MAX'" in html,
     'world drops validate metadata/count/coordinates': "!ITEM_META[type]||!Number.isSafeInteger(count)||count<1||![x,y,z].every(Number.isFinite)" in html,

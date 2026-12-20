@@ -10,7 +10,7 @@ guide = (root / "docs/RELEASE_SIGNING_5_101_10.md").read_text(encoding="utf-8")
 
 checks = {
     "package ID remains stable": 'applicationId = "com.blockmania.bedrock"' in gradle,
-    "release version increments": 'versionName = "5.101.12"' in gradle and "versionCode = 51022" in gradle,
+    "release version increments": 'versionName = "5.101.19"' in gradle and "versionCode = 51029" in gradle,
     "release build uses dedicated signing config": 'signingConfig = signingConfigs.getByName("release")' in gradle,
     "signing values are environment supplied": all(f'"{key}"' in gradle for key in ("BLOCKMANIA_KEYSTORE_PATH", "BLOCKMANIA_KEYSTORE_PASSWORD", "BLOCKMANIA_KEY_ALIAS", "BLOCKMANIA_KEY_PASSWORD")),
     "release task fails closed without signing values": "verifyReleaseSigning" in gradle and "missing.isEmpty()" in gradle,

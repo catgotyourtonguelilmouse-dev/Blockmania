@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync(process.argv[2]||'app/src/main/assets/index.html','utf8');
+const start=html.indexOf('function bmResolveBlockUpdatePlan(');
+const end=html.indexOf('\nfunction bmCommitBlockUpdatePlan(',start);
+assert(start>=0&&end>start,'main-thread fallback planner must be packaged');
+const code=html.slice(start,end);
+const ctx={CHUNK_SIZE:16,WORLD_SIZE:64,chunkKey:(x,z)=>x+','+z,Number,Math,Set};
+vm.createContext(ctx);vm.runInContext(code,ctx);
+const run=updates=>Array.from(ctx.bmResolveBlockUpdatePlan(updates)).sort();
+assert.deepStrictEqual(run([{x:4,y:9,z:4},{x:5,y:9,z:4}]),['0,0']);
+assert.deepStrictEqual(run([{x:16,y:9,z:4}]),['0,0','1,0']);
+assert.deepStrictEqual(run([{x:15,y:9,z:15}]),['0,0','0,1','1,0']);
+assert.deepStrictEqual(run([{x:-1,y:0,z:0},{x:64,y:0,z:0},{x:2.5,y:1,z:1},{x:2,y:1,z:2}]),['0,0']);
+console.log('Worker 5 main-thread fallback checks passed');

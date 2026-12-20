@@ -8,7 +8,7 @@ manifest = (root / 'app/src/main/AndroidManifest.xml').read_text(encoding='utf-8
 
 checks = {
     'embedded engine remains Bedrock 5.101.1': '<title>BLOCKMANIA 5.101.1 — Bedrock Edition</title>' in html,
-    'Android wrapper version is 5.101.12': 'versionName = "5.101.12"' in gradle,
+    'Android wrapper version is 5.101.19': 'versionName = "5.101.19"' in gradle,
     'Persistent storage requested': 'navigator.storage.persist' in html,
     'Storage quota monitored': 'navigator.storage.estimate' in html,
     'Snapshot read-back verification': 'Snapshot write could not be verified' in html,
@@ -16,7 +16,7 @@ checks = {
     'Lifecycle flush hooks': 'visibilitychange' in html and 'pagehide' in html,
     'early Android marker runs before game engine': html.index('id="bm-android-early-bootstrap"') < html.index('CHUNK_RADIUS=window.BM_ANDROID_APP?4'),
     'Android 81-chunk streaming retained': 'CHUNK_RADIUS=window.BM_ANDROID_APP?4' in html,
-    'Android LOD halo cache retained': 'const sampleWidth=CHUNK_SIZE+2' in html,
+    'Android LOD halo cache retained': 'sampleWidth=CHUNK_SIZE+2' in html,
     'Android forward chunk priority retained': 'dist<=3.25' in html,
     'Android one-operation frame budgets retained': 'generationBudget=window.BM_ANDROID_APP?1' in html and 'meshBudget=window.BM_ANDROID_APP?1' in html,
     'BM-032 Swamp Mist preference retained': "blockmania_swamp_mist_v1" in html,
