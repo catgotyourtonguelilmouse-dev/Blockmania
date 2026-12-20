@@ -5,7 +5,7 @@ html = (ROOT / "app/src/main/assets/index.html").read_text(encoding="utf-8")
 worker = (ROOT / "app/src/main/assets/workers/block-update.worker.js").read_text(encoding="utf-8")
 gradle = (ROOT / "app/build.gradle.kts").read_text(encoding="utf-8")
 checks = {
-    "wrapper version 5.101.21 / code 51031": 'versionName = "5.101.21"' in gradle and "versionCode = 51031" in gradle,
+    "wrapper version 5.101.22 / code 51032": 'versionName = "5.101.22"' in gradle and "versionCode = 51032" in gradle,
     "block update worker packaged": "workers/block-update.worker.js" in html and "plan-block-updates" in worker,
     "rebuildTouched delegates to batch planner": "function rebuildTouched(x,y,z){\n bmQueueBlockMeshUpdate(x,y,z);\n}" in html,
     "interior edits do not remesh all neighbouring chunks": "const affected=[chunkKey(cx,cz),chunkKey(cx-1,cz),chunkKey(cx+1,cz),chunkKey(cx,cz-1),chunkKey(cx,cz+1)]" not in html,

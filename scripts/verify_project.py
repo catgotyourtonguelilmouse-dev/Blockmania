@@ -16,7 +16,7 @@ assert 'ActivityResultContracts.OpenDocument()' in activity and 'onShowFileChoos
 assert 'ActivityResultContracts.CreateDocument' in activity and 'saveTextFile' in activity, 'Android Save As bridge is missing.'
 assert 'android.permission.READ_EXTERNAL_STORAGE' not in manifest and 'android.permission.WRITE_EXTERNAL_STORAGE' not in manifest, 'Broad storage permissions should not be requested.'
 assert 'bmAndroidSaveTextFile' in html and 'bm-android-file-cancelled' in html, 'Android export/cancel handling missing.'
-assert 'minSdk = 23' in gradle and 'versionName = "5.101.21"' in gradle and 'versionCode = 51031' in gradle
+assert 'minSdk = 23' in gradle and 'versionName = "5.101.22"' in gradle and 'versionCode = 51032' in gradle
 assert 'navigator.storage.persist' in html and 'navigator.storage.estimate' in html, 'Durable storage/quota safeguards missing'
 assert 'Snapshot write could not be verified' in html and 'Could not verify the recovery journal' in html, 'Snapshot/journal verification missing'
 assert 'visibilitychange' in html and 'pagehide' in html, 'Lifecycle save flush hooks missing'
@@ -37,5 +37,5 @@ print('PASS: Bedrock HTML is packaged as app assets')
 print('PASS: Three.js runtime import is local (offline runtime design)')
 print('PASS: Manifest requests no INTERNET permission')
 print('PASS: WebViewAssetLoader and persistent web storage are configured')
-print('PASS: Android minSdk 23 / app version 5.101.21')
+print('PASS: Android minSdk 23 / app version 5.101.22')
 print('PASS: six game scripts plus early Android bootstrap retained')

@@ -61,7 +61,7 @@ helper_names = [
 ]
 
 checks = {
-    "Android wrapper version 5.101.21 / code 51031": 'versionName = "5.101.21"' in gradle and "versionCode = 51031" in gradle,
+    "Android wrapper version 5.101.22 / code 51032": 'versionName = "5.101.22"' in gradle and "versionCode = 51032" in gradle,
     "terrain worker packaged locally": "workers/terrain-column.worker.js" in html and "self.onmessage" in worker,
     "worker has no network dependency": "fetch(" not in worker and "XMLHttpRequest" not in worker,
     "worker computes typed height and biome arrays": "new Int16Array(count)" in worker and "new Uint8Array(count)" in worker,
