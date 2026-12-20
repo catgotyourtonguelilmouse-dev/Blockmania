@@ -6,7 +6,7 @@ worker = (ROOT / 'app/src/main/assets/workers/chunk-face-mask.worker.js').read_t
 gradle = (ROOT / 'app/build.gradle.kts').read_text(encoding='utf-8')
 
 checks = {
-    'Android wrapper bumped to 5.101.19 / code 51029': 'versionName = "5.101.19"' in gradle and 'versionCode = 51029' in gradle,
+    'Android wrapper bumped to 5.101.20 / code 51030': 'versionName = "5.101.20"' in gradle and 'versionCode = 51030' in gradle,
     'packaged local face-mask worker exists': "workers/chunk-face-mask.worker.js" in html and 'self.onmessage' in worker,
     'worker has no network dependency': 'fetch(' not in worker and 'XMLHttpRequest' not in worker,
     'worker validates transferable typed-array snapshots': 'coords.length!==count*3' in worker and 'new Uint8Array(count*24)' in worker and 'aoValues.buffer' in worker,

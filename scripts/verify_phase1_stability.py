@@ -5,7 +5,7 @@ html = (ROOT / 'app/src/main/assets/index.html').read_text(encoding='utf-8')
 gradle = (ROOT / 'app/build.gradle.kts').read_text(encoding='utf-8')
 
 checks = {
-    'release version is 5.101.19 / code 51029': 'versionName = "5.101.19"' in gradle and 'versionCode = 51029' in gradle,
+    'release version is 5.101.20 / code 51030': 'versionName = "5.101.20"' in gradle and 'versionCode = 51030' in gradle,
     'startup readiness requires only the current centre chunk': 'const centreKey=chunkKey(pcx,pcz);' in html and 'const spawnReady=!!(centreChunk&&!centreChunk.lodOnly&&centreChunk.meshReady);' in html,
     'near-field readiness skips out-of-world chunk coordinates': 'if(cx<0||cz<0||cx>=chunksPerAxis||cz>=chunksPerAxis)continue;' in html,
     'loading overlay closes while surrounding chunks stream in background': 'World ready · loading' in html and 'loading.classList.remove(\'visible\')' in html,

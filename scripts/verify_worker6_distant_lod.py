@@ -4,7 +4,7 @@ html=(ROOT/'app/src/main/assets/index.html').read_text(encoding='utf-8')
 worker=(ROOT/'app/src/main/assets/workers/distant-lod.worker.js').read_text(encoding='utf-8')
 gradle=(ROOT/'app/build.gradle.kts').read_text(encoding='utf-8')
 checks={
- 'Android version bumped to 5.101.19 / 51029': 'versionName = "5.101.19"' in gradle and 'versionCode = 51029' in gradle,
+ 'Android version bumped to 5.101.20 / 51030': 'versionName = "5.101.20"' in gradle and 'versionCode = 51030' in gradle,
  'worker 6 packaged': (ROOT/'app/src/main/assets/workers/distant-lod.worker.js').exists(),
  'worker calculates LOD terrain geometry': 'function buildLodGeometry(data)' in worker and "type:'lod-geometry'" in worker,
  'worker validates chunk coordinates': 'cx>=Math.ceil(WORLD_SIZE/size)' in worker,
