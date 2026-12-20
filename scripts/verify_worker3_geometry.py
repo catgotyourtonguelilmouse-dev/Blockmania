@@ -6,8 +6,8 @@ worker = (ROOT / 'app/src/main/assets/workers/chunk-geometry.worker.js').read_te
 gradle = (ROOT / 'app/build.gradle.kts').read_text(encoding='utf-8')
 
 checks = {
-    'Android wrapper bumped to 5.101.20 / code 51030':
-        'versionName = "5.101.20"' in gradle and 'versionCode = 51030' in gradle,
+    'Android wrapper bumped to 5.101.21 / code 51031':
+        'versionName = "5.101.21"' in gradle and 'versionCode = 51031' in gradle,
     'packaged local geometry worker exists':
         "workers/chunk-geometry.worker.js" in html and "self.onmessage" in worker,
     'worker has no network/DOM/Three.js dependency':

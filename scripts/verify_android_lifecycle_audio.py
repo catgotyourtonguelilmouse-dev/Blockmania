@@ -4,7 +4,7 @@ activity = (root / 'app/src/main/java/com/blockmania/bedrock/MainActivity.kt').r
 html = (root / 'app/src/main/assets/index.html').read_text(encoding='utf-8')
 gradle = (root / 'app/build.gradle.kts').read_text(encoding='utf-8')
 checks = {
-    'wrapper version 5.101.20': 'versionName = "5.101.20"' in gradle and 'versionCode = 51030' in gradle,
+    'wrapper version 5.101.21': 'versionName = "5.101.21"' in gradle and 'versionCode = 51031' in gradle,
     'native pause forwards lifecycle event': 'override fun onPause()' in activity and 'window.__bmHandleHostLifecycle?.(true)' in activity,
     'native resume restores WebView and lifecycle': 'override fun onResume()' in activity and 'gameView.onResume()' in activity and 'window.__bmHandleHostLifecycle?.(false)' in activity,
     'screen-on flag clears while paused': 'window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)' in activity,

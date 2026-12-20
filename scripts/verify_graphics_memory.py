@@ -3,7 +3,7 @@ root = Path(__file__).resolve().parents[1]
 html = (root / 'app/src/main/assets/index.html').read_text(encoding='utf-8')
 gradle = (root / 'app/build.gradle.kts').read_text(encoding='utf-8')
 checks = {
-    'wrapper version 5.101.20': 'versionName = "5.101.20"' in gradle and 'versionCode = 51030' in gradle,
+    'wrapper version 5.101.21': 'versionName = "5.101.21"' in gradle and 'versionCode = 51031' in gradle,
     'mobile low-memory tier uses device hints': 'navigator.deviceMemory' in html and 'navigator.hardwareConcurrency' in html and 'bmLowMemoryDevice' in html,
     'mobile requests low-power WebGL preference': "powerPreference:isTouchDevice?'low-power':'high-performance'" in html,
     'conservative mobile pixel ratio at startup': 'bmLowMemoryDevice?.68:.78' in html,

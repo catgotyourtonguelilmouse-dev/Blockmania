@@ -5,7 +5,7 @@ html = (ROOT / 'app/src/main/assets/index.html').read_text(encoding='utf-8')
 gradle = (ROOT / 'app/build.gradle.kts').read_text(encoding='utf-8')
 
 checks = {
-    'release version is 5.101.20 / code 51030': 'versionName = "5.101.20"' in gradle and 'versionCode = 51030' in gradle,
+    'release version is 5.101.21 / code 51031': 'versionName = "5.101.21"' in gradle and 'versionCode = 51031' in gradle,
     'startup readiness requires only the current centre chunk': 'const centreKey=chunkKey(pcx,pcz);' in html and 'const spawnReady=!!(centreChunk&&!centreChunk.lodOnly&&centreChunk.meshReady);' in html,
     'near-field readiness skips out-of-world chunk coordinates': 'if(cx<0||cz<0||cx>=chunksPerAxis||cz>=chunksPerAxis)continue;' in html,
     'loading overlay closes while surrounding chunks stream in background': 'World ready · loading' in html and 'loading.classList.remove(\'visible\')' in html,
@@ -16,6 +16,9 @@ checks = {
     'world drop is removed only after confirmed addItem success': "const pickedUp=addItem(d.type,d.count" in html and 'if(pickedUp){' in html,
     'mobile controls release on pagehide': "addEventListener('pagehide',releaseMobileInputs);" in html,
     'player collision rejects unloaded chunks and world boundary': 'return !!(ch&&!ch.lodOnly);' in html and 'nx<=1||nz<=1||nx>=WORLD_SIZE-1||nz>=WORLD_SIZE-1||!nextChunkReady(nx,nz)' in html,
+    'horizontal collision checks leading capsule edge': 'function bmHorizontalCollisionSamples' in html and 'bmHorizontalCollisionSamples(axis,nx,nz,player.x,player.z,step,radius)' in html,
+    'every chunk touched by capsule must be ready': 'probePoints.every(([px,pz])=>nextChunkReady(px,pz))' in html,
+    'horizontal collision samples full body height': 'lowerBodyProbe=player.y-1.05' in html and 'upperBodyProbe=player.y-.05' in html,
     'block placement validates coordinates and world height': "if(!Number.isInteger(x)||!Number.isInteger(y)||!Number.isInteger(z)||typeof type!=='string'||!type.trim())return false;" in html and 'y<WORLD_BOTTOM||y>128' in html,
 }
 for label, ok in checks.items():
