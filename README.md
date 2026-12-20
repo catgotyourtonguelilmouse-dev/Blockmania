@@ -1,4 +1,4 @@
-# Blockmania Bedrock for Android — 5.101.20
+# Blockmania Bedrock for Android — 5.101.21
 
 This project wraps the **Bedrock 5.101.1** HTML build in a native Android WebView app. It is configured for landscape, immersive full-screen play, persistent WebView storage, and offline runtime after Three.js is bundled.
 
@@ -49,7 +49,7 @@ The Android wrapper now uses the system Storage Access Framework for game file o
 
 World restore still validates the backup and asks for confirmation before replacing save entries; it creates a local safety snapshot first and rolls back if verification fails. Android Save As currently targets JSON exports. Browser/desktop downloads remain unchanged.
 
-Android wrapper version: 5.101.20 (versionCode 51030). Embedded game engine version remains 5.101.1. The wrapper now packages six lazy-started background workers for chunk visibility/AO, terrain columns, solid-block geometry, vegetation placement, block-update planning, and distant LOD geometry preparation. Distant LOD work is scheduled only when nearby generation and mesh queues are quiet; Three.js scene mutation and GPU uploads remain on the main thread. This release integrates the manual v69 block texture pack into the runtime atlas: 192 block IDs now have top, side and bottom tiles; one side tile is reused for all four vertical faces. The 19 additional manual variants (including biome-specific grass, leaves, planks and logs) are registered in the block library. The 22 intentionally empty pack folders are left untouched. Static checks do not replace testing on a physical Android device; verify picker cancellation, JSON restore, add-on import/export, `.mcstructure` import, and Save As destination writing on-device.
+Android wrapper version: 5.101.21 (versionCode 51031). Embedded game engine version remains 5.101.1. The wrapper now packages six lazy-started background workers for chunk visibility/AO, terrain columns, solid-block geometry, vegetation placement, block-update planning, and distant LOD geometry preparation. Distant LOD work is scheduled only when nearby generation and mesh queues are quiet; Three.js scene mutation and GPU uploads remain on the main thread. This release integrates the manual v69 block texture pack into the runtime atlas: 192 block IDs now have top, side and bottom tiles; one side tile is reused for all four vertical faces. The 19 additional manual variants (including biome-specific grass, leaves, planks and logs) are registered in the block library. The 22 intentionally empty pack folders are left untouched. Static checks do not replace testing on a physical Android device; verify picker cancellation, JSON restore, add-on import/export, `.mcstructure` import, and Save As destination writing on-device.
 
 Detailed implementation and verification boundary: `docs/ANDROID_FILE_IMPORT_EXPORT_5_101_4.md`.
 
@@ -155,3 +155,8 @@ A packaged vegetation worker expands immutable tree descriptors into trunk and c
 ## Worker 5 — Block-update impact planning (5.101.20)
 
 A packaged block-update worker batches edit coordinates and returns the exact chunk meshes affected by each edit. Interior block changes remesh only their owning chunk; neighbouring chunk meshes are scheduled only when the changed voxel touches an X/Z chunk boundary. Multiple edits in the same JavaScript turn are coalesced so each affected chunk is queued once. The main thread remains the sole owner of voxel state and mesh/GPU updates. Stale world-dimension/seed results are discarded, and a synchronous fallback preserves operation where workers are unavailable. This reduces unnecessary full neighbouring-chunk rebuilds; it does not yet implement partial section remeshing. Physical Android profiling is required before claiming a measured frame-time improvement.
+
+
+## Player/block collision fix (5.101.21)
+
+Horizontal movement now tests the leading edge of the player capsule, samples the full body height, and waits for detailed collision data in every chunk touched by the capsule. This addresses camera/player penetration into solid block faces visible in the latest gameplay recording. See `docs/PLAYER_BLOCK_COLLISION_FIX_5_101_21.md`.
