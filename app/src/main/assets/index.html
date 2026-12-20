@@ -8847,6 +8847,32 @@ function updateAvatarRigMotion(dt){
  avatarRigGroup.scale.set(1,1,1);
 }
 
+// Sample the leading arc of the player's horizontal collision capsule.
+ // The player centre alone is not a valid wall probe: it lets the camera
+ // penetrate up to one radius into trunks, leaves, terrain and structures.
+function bmHorizontalCollisionSamples(axis,nextX,nextZ,currentX,currentZ,delta,radius){
+ const direction=Math.sign(delta)||1;
+ const side=radius*.5,front=radius*.8660254037844386;
+ if(axis==='x'){
+  const edge=nextX+direction*radius;
+  return [
+   [edge,currentZ],
+   [nextX+direction*front,currentZ-side],
+   [nextX+direction*front,currentZ+side],
+   [nextX+direction*side,currentZ-front],
+   [nextX+direction*side,currentZ+front]
+  ];
+ }
+ const edge=nextZ+direction*radius;
+ return [
+  [currentX,edge],
+  [currentX-side,nextZ+direction*front],
+  [currentX+side,nextZ+direction*front],
+  [currentX-front,nextZ+direction*side],
+  [currentX+front,nextZ+direction*side]
+ ];
+}
+
 function movePlayerStep(dt){
  dt=Number.isFinite(dt)?Math.max(0,Math.min(.05,dt)):0;
  cameraPreviousPose.x=player.x;cameraPreviousPose.y=player.y;cameraPreviousPose.z=player.z;
@@ -8900,7 +8926,8 @@ function movePlayerStep(dt){
   // Collision can use generated voxel data while its GPU mesh is being rebuilt.
   return !!(ch&&!ch.lodOnly);
  };
- const radius=.24,feetProbe=player.y-1.55,bodyProbe=player.y-.55;
+ const radius=.24,feetProbe=player.y-1.55,lowerBodyProbe=player.y-1.05,
+  bodyProbe=player.y-.55,upperBodyProbe=player.y-.05,headProbe=player.y+.48;
  const tryAxis=(axis,delta)=>{
   if(Math.abs(delta)<1e-6)return;
   // Substep horizontal motion to prevent tunnelling through thin walls at low FPS.
@@ -8910,17 +8937,22 @@ function movePlayerStep(dt){
    if(nx<=1||nz<=1||nx>=WORLD_SIZE-1||nz>=WORLD_SIZE-1||!nextChunkReady(nx,nz)){
     if(axis==='x')player.vx=0;else player.vz=0;break;
    }
-   const probePoints=axis==='x'?
-    [[nx,player.z],[nx,player.z-radius*.82],[nx,player.z+radius*.82]]:
-    [[player.x,nz],[player.x-radius*.82,nz],[player.x+radius*.82,nz]];
+   // Test the capsule's leading arc, not its centre. Also wait until every
+   // chunk touched by that arc has detailed voxel data before moving into it.
+   const probePoints=bmHorizontalCollisionSamples(axis,nx,nz,player.x,player.z,step,radius);
+   if(!probePoints.every(([px,pz])=>nextChunkReady(px,pz))){
+    if(axis==='x')player.vx=0;else player.vz=0;break;
+   }
    let low=false,high=false,head=false;
    for(const [px,pz] of probePoints){
     if(isSolid(px,feetProbe,pz))low=true;
-    if(isSolid(px,bodyProbe,pz))high=true;
-    if(isSolid(px,player.y+.48,pz))head=true;
+    if(isSolid(px,lowerBodyProbe,pz)||isSolid(px,bodyProbe,pz)||isSolid(px,upperBodyProbe,pz))high=true;
+    if(isSolid(px,headProbe,pz))head=true;
    }
    if(!low&&!high&&!head){if(axis==='x')player.x=nx;else player.z=nz;continue;}
-   if(low&&!high&&!head&&player.onGround&&tryAutoJumpInto(nx,nz)){
+   const jumpProbeX=axis==='x'?nx+Math.sign(step)*radius:nx;
+   const jumpProbeZ=axis==='z'?nz+Math.sign(step)*radius:nz;
+   if(low&&!high&&!head&&player.onGround&&tryAutoJumpInto(jumpProbeX,jumpProbeZ)){
     if(axis==='x')player.x=nx;else player.z=nz;
    }else if(axis==='x')player.vx=0;else player.vz=0;
    break;
