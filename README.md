@@ -1,4 +1,4 @@
-# Blockmania Bedrock for Android — 5.101.21
+# Blockmania Bedrock for Android — 5.101.22
 
 This project wraps the **Bedrock 5.101.1** HTML build in a native Android WebView app. It is configured for landscape, immersive full-screen play, persistent WebView storage, and offline runtime after Three.js is bundled.
 
@@ -160,3 +160,10 @@ A packaged block-update worker batches edit coordinates and returns the exact ch
 ## Player/block collision fix (5.101.21)
 
 Horizontal movement now tests the leading edge of the player capsule, samples the full body height, and waits for detailed collision data in every chunk touched by the capsule. This addresses camera/player penetration into solid block faces visible in the latest gameplay recording. See `docs/PLAYER_BLOCK_COLLISION_FIX_5_101_21.md`.
+
+## Slotbar texture integration — 5.101.22
+
+- The slotbar, inventory, backpack, and equipment surfaces reuse all 192 block IDs from the embedded manual texture atlas.
+- Six terrain types (Plains, Duskwild, Goldenbark, Blossomveil and Emberleaf grass, plus universal Dirt) use the supplied 32×32 pixel-grid pack as their higher-resolution source.
+- Non-block items such as tools and food retain the existing SVG renderer when no block texture exists.
+- The approved brighter Blockmania Bedrock artwork replaces the prior launcher drawable.
