@@ -1,4 +1,4 @@
-# Blockmania Bedrock for Android — 5.101.12
+# Blockmania Bedrock for Android — 5.101.19
 
 This project wraps the **Bedrock 5.101.1** HTML build in a native Android WebView app. It is configured for landscape, immersive full-screen play, persistent WebView storage, and offline runtime after Three.js is bundled.
 
@@ -49,7 +49,7 @@ The Android wrapper now uses the system Storage Access Framework for game file o
 
 World restore still validates the backup and asks for confirmation before replacing save entries; it creates a local safety snapshot first and rolls back if verification fails. Android Save As currently targets JSON exports. Browser/desktop downloads remain unchanged.
 
-Android wrapper version: 5.101.12 (versionCode 51022). Embedded game engine version remains 5.101.1. This release integrates the manual v69 block texture pack into the runtime atlas: 192 block IDs now have top, side and bottom tiles; one side tile is reused for all four vertical faces. The 19 additional manual variants (including biome-specific grass, leaves, planks and logs) are registered in the block library. The 22 intentionally empty pack folders are left untouched. Static checks do not replace testing on a physical Android device; verify picker cancellation, JSON restore, add-on import/export, `.mcstructure` import, and Save As destination writing on-device.
+Android wrapper version: 5.101.19 (versionCode 51029). Embedded game engine version remains 5.101.1. The wrapper now packages six lazy-started background workers for chunk visibility/AO, terrain columns, solid-block geometry, vegetation placement, block-update planning, and distant LOD geometry preparation. Distant LOD work is scheduled only when nearby generation and mesh queues are quiet; Three.js scene mutation and GPU uploads remain on the main thread. This release integrates the manual v69 block texture pack into the runtime atlas: 192 block IDs now have top, side and bottom tiles; one side tile is reused for all four vertical faces. The 19 additional manual variants (including biome-specific grass, leaves, planks and logs) are registered in the block library. The 22 intentionally empty pack folders are left untouched. Static checks do not replace testing on a physical Android device; verify picker cancellation, JSON restore, add-on import/export, `.mcstructure` import, and Save As destination writing on-device.
 
 Detailed implementation and verification boundary: `docs/ANDROID_FILE_IMPORT_EXPORT_5_101_4.md`.
 
@@ -91,7 +91,7 @@ The Android project now has a dedicated release signing configuration. Release b
 
 GitHub Actions continues to build a debug APK on pushes. A manually dispatched workflow can additionally build a signed release APK when `build_release` is enabled and the four `BLOCKMANIA_*` signing secrets are configured. The workflow verifies the APK signature and removes the temporary keystore from the runner. See `docs/RELEASE_SIGNING_5_101_10.md` before creating or configuring your permanent signing key.
 
-The package ID remains `com.blockmania.bedrock`; Android wrapper version is 5.101.12 (`versionCode` 51022). The embedded Bedrock engine remains 5.101.1. This source-only preparation does not include a compiled APK or signing key.
+At the 5.101.12 release, the package ID was `com.blockmania.bedrock` with wrapper `versionCode` 51022. The embedded Bedrock engine remains 5.101.1. This historical source-only preparation did not include a compiled APK or signing key.
 
 
 ## Phase 1 stability fixes — 5.101.12
@@ -99,3 +99,59 @@ The package ID remains `com.blockmania.bedrock`; Android wrapper version is 5.10
 This stability pass reduces first-playable startup delay by dismissing the loading overlay once every valid near-field detailed chunk is generated and meshed; surrounding chunks continue streaming. The spawn-area readiness calculation accounts for world-edge areas that legitimately contain fewer chunks. Crafting quantity input is normalized to a safe integer from 1 to 999, while the MAX action remains available. World-drop creation validates item counts and coordinates, and a drop is removed only after `addItem` confirms the inventory mutation succeeded. Mobile movement inputs are also released on `pagehide`. Existing world-coordinate, chunk-readiness and collision guards are retained.
 
 Static regression checks cover these changes. A physical Android/WebView run is still required to measure startup time, inspect terrain seams and verify interactions under real device load. This source package does not contain a newly compiled APK. See `docs/PHASE_1_STABILITY_FIXES_5_101_12.md`.
+
+
+## Progressive world entry — 5.101.13
+
+The initial loading overlay now waits only for the player's current centre chunk to be generated and meshed. Once that chunk is ready, gameplay is shown and the surrounding 3×3 area plus the wider visible region continue loading through the existing priority queues in the background. The loading detail reports nearby progress while the overlay is visible and reports background streaming after entry. This reduces the initial playable gate without claiming that all surrounding terrain is ready. Static checks do not replace on-device testing.
+
+
+## Worker 1 — Chunk face visibility and ambient occlusion (5.101.14)
+
+The Android/WebView project now packages `app/src/main/assets/workers/chunk-face-mask.worker.js`.
+This first dedicated worker prepares per-voxel six-face visibility masks and four-corner ambient
+occlusion values from an immutable chunk snapshot. It runs off the rendering thread and returns
+compact typed arrays. Three.js vertex-attribute assembly, geometry creation and GPU uploads remain
+on the main thread. The worker preserves the existing full-cube, partial-shape, door and torch
+rendering rules and includes a one-voxel halo from already-generated neighbouring chunks.
+
+The worker is created lazily and falls back to the original synchronous mesh path if Web Workers
+are unavailable or initialization/dispatch fails. Per-chunk mesh revisions reject stale results
+when the world changes during a job. `window.BM_WORKER_DIAGNOSTICS()` exposes local worker state
+for device QA. This is the first incremental worker, not a six-worker pool or a claim that all mesh
+generation has moved off the main thread. Android device profiling is still required to measure
+its benefit. The runtime worker test can be run with
+`node scripts/test_worker1_runtime.js app/src/main/assets/workers/chunk-face-mask.worker.js`.
+
+
+## Android wrapper 5.101.15 — Worker 2 terrain-column precomputation
+
+Adds a packaged `terrain-column.worker.js` that calculates deterministic per-column surface heights,
+biome selections and special-dimension island descriptors off the WebView render thread. The main
+thread still owns voxel-map mutations, structures, entities, saved edits, Three.js geometry and GPU
+uploads. Worker startup/runtime failures fall back to the original synchronous generator.
+
+Worker 1 (chunk face visibility and ambient-occlusion preparation) remains enabled independently.
+The new increment reduces repeated terrain-height/biome work but does not yet move full cave/ore
+classification or structure generation off-thread. Device performance gains have not yet been
+measured; compile and test the APK on Android before treating this as a verified performance fix.
+
+
+## Worker 3 — solid chunk geometry preparation (5.101.17)
+
+A third packaged Web Worker now builds transferable position, normal, atlas-UV, and vertex-colour buffers for common full-cube blocks using immutable voxel snapshots and Worker 1 visibility/AO results. Three.js geometry creation, special block shapes, water surfaces, scene changes, and GPU uploads remain on the main thread. Chunk revision checks reject stale results. The worker is serialised through a priority-preserving queue and falls back to the original synchronous mesh path if it is unavailable or errors. This is an incremental CPU offload, not a promise of measured FPS improvement; physical Android profiling is still required.
+
+
+For Worker 3 verification, also run `python3 scripts/verify_worker3_geometry.py` and `node scripts/test_worker3_runtime.js app/src/main/assets/workers/chunk-geometry.worker.js
+node scripts/test_worker4_runtime.js app/src/main/assets/workers/biome-vegetation.worker.js
+node scripts/test_worker5_runtime.js app/src/main/assets/workers/block-update.worker.js
+node scripts/test_worker5_main_runtime.js app/src/main/assets/index.html`. The Worker 1 and Worker 2 regression scripts remain part of the release check set.
+
+
+## Worker 4 — Biome vegetation placement (5.101.17)
+
+A packaged vegetation worker expands immutable tree descriptors into trunk and canopy voxel placements. Biome selection, world-state mutation, structures, entities, and GPU work remain on the main thread. Results are checked against the current world seed and dimension; worker failures fall back to the original deterministic tree-generation path. See `docs/WORKER_4_BIOME_VEGETATION_5_101_17.md`.
+
+## Worker 5 — Block-update impact planning (5.101.19)
+
+A packaged block-update worker batches edit coordinates and returns the exact chunk meshes affected by each edit. Interior block changes remesh only their owning chunk; neighbouring chunk meshes are scheduled only when the changed voxel touches an X/Z chunk boundary. Multiple edits in the same JavaScript turn are coalesced so each affected chunk is queued once. The main thread remains the sole owner of voxel state and mesh/GPU updates. Stale world-dimension/seed results are discarded, and a synchronous fallback preserves operation where workers are unavailable. This reduces unnecessary full neighbouring-chunk rebuilds; it does not yet implement partial section remeshing. Physical Android profiling is required before claiming a measured frame-time improvement.
