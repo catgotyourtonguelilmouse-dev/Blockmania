@@ -8727,6 +8727,72 @@ function isSolid(x,y,z){
  return true;
 }
 
+
+// Spawn/chunk safety: a persisted position is not trusted until its detailed
+// voxel chunk exists. This prevents gravity from running against an empty map
+// while terrain is still streaming and ejects stale saves embedded in terrain.
+let bmValidatedPlayerChunkKey=null;
+function bmPlayerCapsuleBlockedAt(x,y,z){
+ const r=.24*.78;
+ const probes=[
+  [x,y-1.55,z],[x-r,y-1.55,z-r],[x+r,y-1.55,z-r],
+  [x-r,y-1.55,z+r],[x+r,y-1.55,z+r],
+  [x,y-.55,z],[x,y+.48,z]
+ ];
+ return probes.some(([px,py,pz])=>isSolid(px,py,pz));
+}
+function bmFindSafeSurfacePosition(originX,originZ,maxRadius=4){
+ for(let radius=0;radius<=maxRadius;radius++){
+  for(let dx=-radius;dx<=radius;dx++)for(let dz=-radius;dz<=radius;dz++){
+   if(radius&&Math.max(Math.abs(dx),Math.abs(dz))!==radius)continue;
+   const x=Math.floor(originX)+dx+.5,z=Math.floor(originZ)+dz+.5;
+   const cx=Math.floor(x/CHUNK_SIZE),cz=Math.floor(z/CHUNK_SIZE);
+   const chunk=chunks.get(chunkKey(cx,cz));
+   if(!chunk||chunk.lodOnly)continue;
+   const surface=findSurface(x,z);
+   if(!Number.isFinite(surface)||surface<=WORLD_BOTTOM+1||surface>=218)continue;
+   const y=surface+2.7;
+   if(!bmPlayerCapsuleBlockedAt(x,y,z))return {x,y,z};
+  }
+ }
+ return null;
+}
+function bmValidatePlayerChunkPosition(){
+ const cx=Math.floor(player.x/CHUNK_SIZE),cz=Math.floor(player.z/CHUNK_SIZE);
+ const currentKey=chunkKey(cx,cz),dimension=bmCurrentTerrainDimension();
+ const validationKey=dimension+':'+currentKey;
+ const chunk=chunks.get(currentKey);
+ // Do not simulate gravity or allow a stale saved position to drift while
+ // this chunk is absent or represented only by non-collidable distant LOD.
+ if(!chunk||chunk.lodOnly){
+  player.vx=player.vy=player.vz=0;
+  return false;
+ }
+ if(bmValidatedPlayerChunkKey===validationKey)return true;
+ if(!bmPlayerCapsuleBlockedAt(player.x,player.y,player.z)){
+  bmValidatedPlayerChunkKey=validationKey;
+  return true;
+ }
+ const safe=bmFindSafeSurfacePosition(player.x,player.z,4);
+ if(safe){
+  player.x=safe.x;player.y=safe.y;player.z=safe.z;
+  player.vx=player.vy=player.vz=0;player.onGround=false;player.coyoteTime=0;
+  cameraPreviousPose.x=player.x;cameraPreviousPose.y=player.y;cameraPreviousPose.z=player.z;
+  bmValidatedPlayerChunkKey=dimension+':'+chunkKey(Math.floor(player.x/CHUNK_SIZE),Math.floor(player.z/CHUNK_SIZE));
+  saveWorldPosition();
+  return true;
+ }
+ // If the saved location is embedded in an unresolvable structure/terrain,
+ // request the deterministic world spawn and wait for its collision chunk.
+ player.x=SPAWN_X;player.z=SPAWN_Z;player.y=findSurface(SPAWN_X,SPAWN_Z)+2.7;
+ player.vx=player.vy=player.vz=0;player.onGround=false;player.coyoteTime=0;
+ cameraPreviousPose.x=player.x;cameraPreviousPose.y=player.y;cameraPreviousPose.z=player.z;
+ bmValidatedPlayerChunkKey=null;
+ updateChunks(true);
+ saveWorldPosition();
+ return false;
+}
+
 function tryAutoJumpInto(nx,nz){
  if(window.BM_EDITION==='bedrock'||!autoJumpEnabled)return false;
  // A one-block obstacle can be climbed with an automatic jump.
@@ -8785,6 +8851,7 @@ function movePlayerStep(dt){
  dt=Number.isFinite(dt)?Math.max(0,Math.min(.05,dt)):0;
  cameraPreviousPose.x=player.x;cameraPreviousPose.y=player.y;cameraPreviousPose.z=player.z;
  const physicsStartX=player.x,physicsStartY=player.y,physicsStartZ=player.z;
+ if(gameStarted&&!bmValidatePlayerChunkPosition()){updateAvatarRigMotion(dt);return;}
 
  const avatarOverlayOpen=document.querySelector('#avatarOverlay')?.classList.contains('open');
  const adventureOverlayOpen=document.querySelector('#adventureOverlay')?.classList.contains('open');
