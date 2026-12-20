@@ -11,8 +11,8 @@ android {
         applicationId = "com.blockmania.bedrock"
         minSdk = 23
         targetSdk = 35
-        versionCode = 51030
-        versionName = "5.101.20"
+        versionCode = 51031
+        versionName = "5.101.21"
     }
 
     signingConfigs {
